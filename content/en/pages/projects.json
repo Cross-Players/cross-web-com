@@ -3,33 +3,53 @@
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Products built by Cross Tech Edu: GPLX driving theory prep, FamHub safe-arrival alerts, FaceFind event photo search and Plant Trees virtual tree care.",
+    "description": "Nine apps built by Cross Tech Edu: GPLX driving theory prep, Fast Notes, FamHub, Gia Phả Việt family tree, Jobs Analysis, Random Ăn and Punch Calm.",
     "breadcrumb": "Products",
-    "updated": "2026-11-09"
+    "updated": "2026-11-25"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Four products built by the Cross Tech Edu team.",
-        "lead": "From driving theory prep to finding event photos with a selfie and caring for a virtual tree, our own team designed and built each of these.",
+        "title": "Nine products built by the Cross Tech Edu team.",
+        "lead": "From driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
         "sub": "Open a product for the details. If you need something similar, tell us about it.",
         "ctas": [
-          {"label": "See the four products", "href": "#products", "style": "primary"},
-          {"label": "Discuss your project", "href": "#contact", "style": "secondary"}
+          {
+            "label": "See the nine products",
+            "href": "#products",
+            "style": "primary"
+          },
+          {
+            "label": "Discuss your project",
+            "href": "#contact",
+            "style": "secondary"
+          }
         ],
         "rate": {
           "label": "Status",
-          "amount": "4 products",
-          "unit": "3 mobile apps · 1 web app",
-          "note": "GPLX is on the App Store, FamHub and Plant Trees are coming soon, and FaceFind is in a pilot with its first event organizers."
+          "amount": "9 products",
+          "unit": "4 mobile apps · 5 web apps",
+          "note": "GPLX and Fast Notes are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; FaceFind is in a pilot; FamHub and Plant Trees are coming soon."
         },
         "stats": [
-          {"value": "600", "label": "Theory questions in GPLX"},
-          {"value": "Free", "label": "GPLX price, with no ads"},
-          {"value": "1 tap", "label": "For a child to check in on FamHub"},
-          {"value": "1 selfie", "label": "Is all a guest needs on FaceFind"}
+          {
+            "value": "600",
+            "label": "Theory questions in GPLX"
+          },
+          {
+            "value": "Free",
+            "label": "GPLX price, with no ads"
+          },
+          {
+            "value": "1 tap",
+            "label": "For a child to check in on FamHub"
+          },
+          {
+            "value": "1 selfie",
+            "label": "Is all a guest needs on FaceFind"
+          }
         ]
       }
     },
@@ -38,11 +58,14 @@
       "data": {
         "id": "products",
         "kicker": "Product list",
-        "title": "GPLX, FamHub, FaceFind and Plant Trees",
-        "intro": "Each card opens the product's own page. FamHub's page is in English; the other three are in Vietnamese for now.",
+        "title": "Mobile and web apps by Cross Tech Edu",
+        "intro": "Cards with a product page open it; web apps open directly in a new tab. Some product pages are in Vietnamese for now.",
         "ui": {
           "open_page": "View details",
-          "cover_alt": "{name} promotional image"
+          "cover_alt": "{name} promotional image",
+          "open_web": "Open web app",
+          "open_in": "Open on {store}",
+          "new_tab": "(opens in a new tab)"
         },
         "items": [
           {
@@ -52,7 +75,30 @@
             "cover": "img/products/gplx/og.jpg",
             "publisher": "Cross Tech Edu",
             "body": "600 questions across 15 license classes from A1 to DE, timed mock tests, road signs and memory tips. Free, with no ads.",
-            "tags": ["On the App Store", "iPhone · iPad", "Page in Vietnamese"]
+            "tags": [
+              "On the App Store",
+              "iPhone · iPad",
+              "Page in Vietnamese"
+            ]
+          },
+          {
+            "name": "Fast Notes",
+            "tagline": "Paste a message, get the appointment",
+            "cover": "img/products/fast-notes-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Paste a chat message, snap a notice or say a sentence: Fast Notes pulls out events, reminders, notes and phone numbers, lunar dates included. The AI runs on your phone.",
+            "tags": [
+              "On the App Store",
+              "iPhone"
+            ],
+            "stores": [
+              {
+                "store": "app_store",
+                "app_name": "Fast Notes: AI Notes & Events",
+                "lang": "en",
+                "url": "https://apps.apple.com/ca/app/fast-notes-ai-notes-events/id6832430862"
+              }
+            ]
           },
           {
             "name": "FamHub",
@@ -61,7 +107,90 @@
             "cover": "img/products/famhub/og-famhub.jpg",
             "publisher": "Cross Tech Edu",
             "body": "Parents get an alert when a child reaches school or leaves home, see live location when the child shares it, and keep daily to-dos on track together.",
-            "tags": ["Coming soon", "App Store · Google Play"]
+            "tags": [
+              "Coming soon",
+              "App Store · Google Play"
+            ]
+          },
+          {
+            "name": "Gia Phả Việt",
+            "tagline": "A Vietnamese family tree app",
+            "cover": "img/products/giaphaviet-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Record a family tree across many generations, get lunar-calendar reminders for death anniversaries and look up how relatives address each other. In Vietnamese.",
+            "tags": [
+              "Live on the web",
+              "Family",
+              "In Vietnamese"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "A Vietnamese family tree app",
+                "lang": "en",
+                "url": "https://giaphaviet.crosstechedu.com/"
+              }
+            ]
+          },
+          {
+            "name": "Jobs Analysis",
+            "tagline": "Vietnam's IT job market at a glance",
+            "cover": "img/products/jobs-analysis-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Open IT jobs in Hanoi, Da Nang and Ho Chi Minh City: median salaries, the mix of roles, the most requested skills and the companies hiring, by city and level.",
+            "tags": [
+              "Live on the web",
+              "Data",
+              "In Vietnamese"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Vietnam's IT job market at a glance",
+                "lang": "en",
+                "url": "https://jobs-analysis.crosstechedu.com/overview"
+              }
+            ]
+          },
+          {
+            "name": "Random Ăn",
+            "tagline": "Can't decide what to eat? Spin the wheel",
+            "cover": "img/products/random-an-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Finds places to eat or drink within 1–5 km, filters by rating, recent reviews and opening hours, then spins a wheel to pick one.",
+            "tags": [
+              "Live on the web",
+              "Food",
+              "In Vietnamese"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Can't decide what to eat? Spin the wheel",
+                "lang": "en",
+                "url": "https://random-an.crosstechedu.com/"
+              }
+            ]
+          },
+          {
+            "name": "Punch Calm",
+            "tagline": "Punch the stress away in one minute",
+            "cover": "img/products/punch-calm-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "A browser game: punch opponents that pop out of boxes, with your real hands through the camera or with a mouse. Camera images stay on your device.",
+            "tags": [
+              "Live on the web",
+              "Game",
+              "In Vietnamese"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Punch the stress away in one minute",
+                "lang": "en",
+                "url": "https://punch-calm.crosstechedu.com/"
+              }
+            ]
           },
           {
             "name": "FaceFind",
@@ -70,7 +199,11 @@
             "cover": "img/articles/facefind.jpg",
             "publisher": "Cross Tech Edu",
             "body": "Organizers paste a Google Drive folder link and share a QR code. Guests take a selfie, then view and download the photos they appear in, with no app to install.",
-            "tags": ["Pilot", "Runs in the browser", "Page in Vietnamese"]
+            "tags": [
+              "Pilot",
+              "Runs in the browser",
+              "Page in Vietnamese"
+            ]
           },
           {
             "name": "Plant Trees",
@@ -79,7 +212,11 @@
             "cover": "img/products/plant-trees/cover.jpg",
             "publisher": "Cross Tech Edu",
             "body": "Water it, feed it, pick off the bugs and watch a virtual tree grow through 6 stages, with nature sounds in the background. No sign-in needed.",
-            "tags": ["Coming soon", "App Store · Google Play", "Page in Vietnamese"]
+            "tags": [
+              "Coming soon",
+              "App Store · Google Play",
+              "Page in Vietnamese"
+            ]
           }
         ]
       }

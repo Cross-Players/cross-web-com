@@ -3,33 +3,53 @@
   "translation_key": "projects",
   "meta": {
     "title": "Sản phẩm tự phát triển | Cross Tech Edu",
-    "description": "Các sản phẩm do Cross Tech Edu tự phát triển: GPLX ôn thi bằng lái, Kigo báo con đến nơi an toàn, FaceFind tìm ảnh sự kiện và Trồng Cây chăm cây ảo.",
+    "description": "Các sản phẩm do Cross Tech Edu tự phát triển: GPLX ôn thi bằng lái, Fast Notes, Kigo, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind và Trồng Cây.",
     "breadcrumb": "Sản phẩm",
-    "updated": "2026-11-09"
+    "updated": "2026-11-25"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Bốn sản phẩm do chính đội Cross Tech Edu làm ra.",
-        "lead": "Từ ứng dụng ôn thi bằng lái đến công cụ tìm ảnh sự kiện và trò chăm cây thư giãn, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
+        "title": "Chín sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "lead": "Từ ứng dụng ôn thi bằng lái, ghi chú bằng AI, gia phả dòng họ đến bảng phân tích thị trường tuyển dụng IT, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
-          {"label": "Xem bốn sản phẩm", "href": "#products", "style": "primary"},
-          {"label": "Trao đổi về dự án của bạn", "href": "#contact", "style": "secondary"}
+          {
+            "label": "Xem chín sản phẩm",
+            "href": "#products",
+            "style": "primary"
+          },
+          {
+            "label": "Trao đổi về dự án của bạn",
+            "href": "#contact",
+            "style": "secondary"
+          }
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "4 sản phẩm",
-          "unit": "3 ứng dụng di động · 1 ứng dụng web",
-          "note": "GPLX đã có trên App Store, Kigo và Trồng Cây sắp ra mắt, FaceFind đang thử nghiệm cùng các đơn vị tổ chức sự kiện đầu tiên."
+          "amount": "9 sản phẩm",
+          "unit": "4 ứng dụng di động · 5 ứng dụng web",
+          "note": "GPLX, Fast Notes đã có trên App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm đang chạy trên web; FaceFind đang thử nghiệm; Kigo và Trồng Cây sắp ra mắt."
         },
         "stats": [
-          {"value": "600 câu", "label": "Câu hỏi lý thuyết trong GPLX"},
-          {"value": "0 đ", "label": "Giá ứng dụng GPLX, không quảng cáo"},
-          {"value": "1 chạm", "label": "Để con check-in với bố mẹ trên Kigo"},
-          {"value": "1 selfie", "label": "Là đủ để khách tìm ảnh trên FaceFind"}
+          {
+            "value": "600 câu",
+            "label": "Câu hỏi lý thuyết trong GPLX"
+          },
+          {
+            "value": "0 đ",
+            "label": "Giá ứng dụng GPLX, không quảng cáo"
+          },
+          {
+            "value": "1 chạm",
+            "label": "Để con check-in với bố mẹ trên Kigo"
+          },
+          {
+            "value": "1 selfie",
+            "label": "Là đủ để khách tìm ảnh trên FaceFind"
+          }
         ]
       }
     },
@@ -38,11 +58,14 @@
       "data": {
         "id": "products",
         "kicker": "Danh sách sản phẩm",
-        "title": "GPLX, Kigo, FaceFind và Trồng Cây",
-        "intro": "Mỗi thẻ mở trang riêng của sản phẩm, nơi bạn xem thêm thông tin và cách bắt đầu.",
+        "title": "Ứng dụng di động và web app của Cross Tech Edu",
+        "intro": "Thẻ có trang riêng mở trang chi tiết; web app mở thẳng ứng dụng trong tab mới.",
         "ui": {
           "open_page": "Xem chi tiết",
-          "cover_alt": "Hình giới thiệu {name}"
+          "cover_alt": "Hình giới thiệu {name}",
+          "open_web": "Mở web app",
+          "open_in": "Mở trên {store}",
+          "new_tab": "(mở trong tab mới)"
         },
         "items": [
           {
@@ -52,7 +75,22 @@
             "cover": "img/products/gplx/og.jpg",
             "publisher": "Cross Tech Edu",
             "body": "600 câu hỏi, 15 hạng bằng từ A1 đến DE, thi thử bấm giờ, biển báo và mẹo ghi nhớ. Miễn phí, không quảng cáo.",
-            "tags": ["Đã có trên App Store", "iPhone · iPad"]
+            "tags": [
+              "Đã có trên App Store",
+              "iPhone · iPad"
+            ]
+          },
+          {
+            "name": "Fast Notes",
+            "page": "/projects/fast-notes/",
+            "tagline": "Dán tin nhắn, ra lịch hẹn",
+            "cover": "img/products/fast-notes-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Dán tin nhắn Zalo, Messenger, chụp tờ thông báo hoặc nói một câu: Fast Notes tách ra lịch hẹn, lời nhắc, ghi chú, số điện thoại, hiểu cả âm lịch. AI chạy ngay trên máy.",
+            "tags": [
+              "Đã có trên App Store",
+              "iPhone"
+            ]
           },
           {
             "name": "Kigo",
@@ -61,7 +99,86 @@
             "cover": "img/products/famhub/cover-kigo.webp",
             "publisher": "Cross Tech Edu",
             "body": "Bố mẹ nhận thông báo khi con đến trường hoặc rời nhà, xem vị trí khi con chia sẻ và cùng con theo dõi việc cần làm mỗi ngày.",
-            "tags": ["Sắp ra mắt", "App Store · Google Play"]
+            "tags": [
+              "Sắp ra mắt",
+              "App Store · Google Play"
+            ]
+          },
+          {
+            "name": "Gia Phả Việt",
+            "tagline": "Gia phả dòng họ, theo cách người Việt",
+            "cover": "img/products/giaphaviet-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Ghi chép cây gia phả nhiều đời, nhắc ngày giỗ theo âm lịch, tra cứu cách xưng hô và lưu phả ký, tộc ước của dòng họ.",
+            "tags": [
+              "Đang chạy trên web",
+              "Gia đình"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Gia phả dòng họ, theo cách người Việt",
+                "lang": "vi",
+                "url": "https://giaphaviet.crosstechedu.com/"
+              }
+            ]
+          },
+          {
+            "name": "Jobs Analysis",
+            "tagline": "Thị trường tuyển dụng IT trong một màn hình",
+            "cover": "img/products/jobs-analysis-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Tin tuyển dụng IT đang mở tại Hà Nội, Đà Nẵng, TP.HCM: lương trung vị, cơ cấu nhóm nghề, kỹ năng được nhắc nhiều và công ty đang tuyển, lọc theo thành phố và cấp bậc.",
+            "tags": [
+              "Đang chạy trên web",
+              "Dữ liệu"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Thị trường tuyển dụng IT trong một màn hình",
+                "lang": "vi",
+                "url": "https://jobs-analysis.crosstechedu.com/overview"
+              }
+            ]
+          },
+          {
+            "name": "Random Ăn",
+            "tagline": "Hôm nay ăn gì? Để vòng quay quyết định",
+            "cover": "img/products/random-an-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Tìm quán ăn, quán nước trong bán kính 1–5 km, lọc theo điểm review, review gần đây và giờ mở cửa, rồi quay vòng để chọn một quán.",
+            "tags": [
+              "Đang chạy trên web",
+              "Ăn uống"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Hôm nay ăn gì? Để vòng quay quyết định",
+                "lang": "vi",
+                "url": "https://random-an.crosstechedu.com/"
+              }
+            ]
+          },
+          {
+            "name": "Punch Calm",
+            "tagline": "Đấm một phút cho nhẹ lòng",
+            "cover": "img/products/punch-calm-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Game trên trình duyệt: đấm đối thủ bật ra từ hộp bằng tay thật qua camera hoặc bằng chuột. Hình ảnh camera chỉ xử lý trên máy bạn.",
+            "tags": [
+              "Đang chạy trên web",
+              "Giải trí"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Đấm một phút cho nhẹ lòng",
+                "lang": "vi",
+                "url": "https://punch-calm.crosstechedu.com/"
+              }
+            ]
           },
           {
             "name": "FaceFind",
@@ -70,7 +187,10 @@
             "cover": "img/articles/facefind.jpg",
             "publisher": "Cross Tech Edu",
             "body": "Ban tổ chức dán link folder Google Drive và đưa mã QR. Khách chụp selfie rồi xem và tải đúng những ảnh có mình, không cần cài ứng dụng.",
-            "tags": ["Bản thử nghiệm", "Chạy trên trình duyệt"]
+            "tags": [
+              "Bản thử nghiệm",
+              "Chạy trên trình duyệt"
+            ]
           },
           {
             "name": "Trồng Cây",
@@ -79,7 +199,10 @@
             "cover": "img/products/plant-trees/cover.jpg",
             "publisher": "Cross Tech Edu",
             "body": "Tưới nước, bón phân, bắt sâu và nhìn cây ảo lớn dần qua 6 giai đoạn, kèm âm thanh thiên nhiên. Không cần đăng nhập, mở ra là chăm cây được ngay.",
-            "tags": ["Sắp ra mắt", "App Store · Google Play"]
+            "tags": [
+              "Sắp ra mắt",
+              "App Store · Google Play"
+            ]
           }
         ]
       }

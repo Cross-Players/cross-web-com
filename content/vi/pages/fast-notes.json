@@ -5,7 +5,7 @@
     "title": "Fast Notes: dán tin nhắn, ra lịch hẹn | Cross Tech Edu",
     "description": "Dán tin nhắn Zalo, Messenger, chụp tờ thông báo hoặc nói một câu. Fast Notes tách ra lịch hẹn, lời nhắc, ghi chú, số điện thoại và thêm vào Lịch, Danh bạ.",
     "breadcrumb": "Fast Notes",
-    "updated": "2026-11-09"
+    "updated": "2026-11-25"
   },
   "blocks": [
     {
@@ -17,9 +17,14 @@
         "sub": "Hiểu \"9 tối\", \"thứ 6 tuần sau\" và âm lịch. AI chạy ngay trên máy, không cần mạng. Dùng thử 3 tháng miễn phí.",
         "ctas": [
           {
+            "label": "Tải trên App Store",
+            "href": "https://apps.apple.com/ca/app/fast-notes-ai-notes-events/id6832430862",
+            "style": "primary"
+          },
+          {
             "label": "Gửi email hỗ trợ",
             "href": "mailto:support@crosstechedu.com",
-            "style": "primary"
+            "style": "secondary"
           },
           {
             "label": "Chính sách bảo mật",

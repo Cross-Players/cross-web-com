@@ -315,7 +315,14 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
     assert f'hreflang="{"en" if lang == "vi" else "vi"}" href="{BASE}{other}"' in html
     for product in (GPLX_PATH, app_path, "/projects/face-find/", TRONG_CAY_PATH):
         assert f'<a class="product__link" href="{product}">' in html, product
-    assert html.count('class="product__link"') == 4
+    for web_app in (
+        "https://giaphaviet.crosstechedu.com/",
+        "https://jobs-analysis.crosstechedu.com/overview",
+        "https://random-an.crosstechedu.com/",
+        "https://punch-calm.crosstechedu.com/",
+    ):
+        assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
+    assert html.count('class="product__link"') == 9
     assert f'<h3 class="product__title">{app_name}</h3>' in html
     assert hidden_name not in html and f'class="product__link" href="{hidden_path}"' not in html
 
