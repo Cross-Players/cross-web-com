@@ -31,7 +31,7 @@
           "label": "Status",
           "amount": "9 products",
           "unit": "4 mobile apps · 5 web apps",
-          "note": "GPLX and Fast Notes are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; FaceFind is in a pilot; FamHub and Plant Trees are coming soon."
+          "note": "GPLX and Fast Notes are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; FaceFind is live; FamHub and Plant Trees are coming soon."
         },
         "stats": [
           {
@@ -200,8 +200,8 @@
             "publisher": "Cross Tech Edu",
             "body": "Organizers paste a Google Drive folder link and share a QR code. Guests take a selfie, then view and download the photos they appear in, with no app to install.",
             "tags": [
-              "Pilot",
-              "Runs in the browser",
+              "Live on the web",
+              "Events",
               "Page in Vietnamese"
             ]
           },

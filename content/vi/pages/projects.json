@@ -31,7 +31,7 @@
           "label": "Trạng thái",
           "amount": "9 sản phẩm",
           "unit": "4 ứng dụng di động · 5 ứng dụng web",
-          "note": "GPLX, Fast Notes đã có trên App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm đang chạy trên web; FaceFind đang thử nghiệm; Kigo và Trồng Cây sắp ra mắt."
+          "note": "GPLX, Fast Notes đã có trên App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm đang chạy trên web; FaceFind đã hoạt động chính thức; Kigo và Trồng Cây sắp ra mắt."
         },
         "stats": [
           {
@@ -188,8 +188,8 @@
             "publisher": "Cross Tech Edu",
             "body": "Ban tổ chức dán link folder Google Drive và đưa mã QR. Khách chụp selfie rồi xem và tải đúng những ảnh có mình, không cần cài ứng dụng.",
             "tags": [
-              "Bản thử nghiệm",
-              "Chạy trên trình duyệt"
+              "Đang chạy trên web",
+              "Sự kiện"
             ]
           },
           {
