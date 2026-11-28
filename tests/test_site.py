@@ -22,6 +22,10 @@ FARM_HUB_STORE = "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id682831
 FAMHUB_PATH = "/projects/fam-hub/"
 KIGO_PATH = "/projects/kigo/"
 KIGO_POLICY_PATH = "/projects/kigo/privacy/"
+KIGO_ENGLISH_PATH = "/projects/kigo-english/"
+EN_KIGO_ENGLISH_PATH = "/en/projects/kigo-english/"
+KIGO_ENGLISH_WEB = "https://kigo.crosstechedu.com/"
+KIGO_ENGLISH_PLAY = "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish"
 TRONG_CAY_PATH = "/projects/plant-trees/"
 TRONG_CAY_POLICY_PATH = "/projects/plant-trees/privacy/"
 TRONG_CAY_SUPPORT_PATH = "/projects/plant-trees/support/"
@@ -86,7 +90,7 @@ def test_home_pages(client, path, lang, h1):
 
 
 def test_titles_and_descriptions_are_seo_sized(client):
-    for path in ("/", "/en/", PRODUCT_PATH, GPLX_PATH, TRONG_CAY_PATH, PROJECTS_PATH, EN_PROJECTS_PATH):
+    for path in ("/", "/en/", PRODUCT_PATH, GPLX_PATH, TRONG_CAY_PATH, PROJECTS_PATH, EN_PROJECTS_PATH, KIGO_ENGLISH_PATH, EN_KIGO_ENGLISH_PATH):
         html = client.get(path).get_data(as_text=True)
         title = re.search(r"<title>(.*?)</title>", html).group(1)
         desc = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
@@ -119,6 +123,8 @@ def test_sitemap(client):
     assert BASE + GPLX_PATH in locs
     assert BASE + GPLX_POLICY_PATH in locs
     assert BASE + FAMHUB_POLICY_PATH in locs
+    assert BASE + KIGO_ENGLISH_PATH in locs
+    assert BASE + EN_KIGO_ENGLISH_PATH in locs
     repo = client.application.extensions["content"]
     extra_pages = sum(
         1 for loc in ("vi", "en")
@@ -313,7 +319,13 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
     html = client.get(path).get_data(as_text=True)
     assert f'<html lang="{lang}">' in html and html.count("<h1") == 1
     assert f'hreflang="{"en" if lang == "vi" else "vi"}" href="{BASE}{other}"' in html
-    for product in (GPLX_PATH, app_path, "/projects/face-find/", TRONG_CAY_PATH):
+    for product in (
+        KIGO_ENGLISH_PATH if lang == "vi" else EN_KIGO_ENGLISH_PATH,
+        GPLX_PATH,
+        app_path,
+        "/projects/face-find/",
+        TRONG_CAY_PATH,
+    ):
         assert f'<a class="product__link" href="{product}">' in html, product
     for web_app in (
         "https://giaphaviet.crosstechedu.com/",
@@ -322,9 +334,38 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         "https://punch-calm.crosstechedu.com/",
     ):
         assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
-    assert html.count('class="product__link"') == 9
+    assert html.count('class="product__link"') == 10
     assert f'<h3 class="product__title">{app_name}</h3>' in html
-    assert hidden_name not in html and f'class="product__link" href="{hidden_path}"' not in html
+    assert f'<h3 class="product__title">{hidden_name}</h3>' not in html and f'class="product__link" href="{hidden_path}"' not in html
+
+
+@pytest.mark.parametrize(
+    "path,lang,other,hub_path,currency",
+    [
+        (KIGO_ENGLISH_PATH, "vi", EN_KIGO_ENGLISH_PATH, PROJECTS_PATH, "VND"),
+        (EN_KIGO_ENGLISH_PATH, "en", KIGO_ENGLISH_PATH, EN_PROJECTS_PATH, "USD"),
+    ],
+)
+def test_kigo_english_landing_page(client, path, lang, other, hub_path, currency):
+    html = client.get(path).get_data(as_text=True)
+    assert f'<html lang="{lang}">' in html
+    assert html.count("<h1") == 1 and "Kigo English" in html
+    assert html.count(f'href="{KIGO_ENGLISH_WEB}" target="_blank" rel="noopener"') == 2
+    assert html.count(f'href="{KIGO_ENGLISH_PLAY}" target="_blank" rel="noopener"') == 2
+    assert html.count('class="shot"') == 6
+    assert f'hreflang="{"en" if lang == "vi" else "vi"}" href="{BASE}{other}"' in html
+    graph = {n["@type"]: n for n in _jsonld(html)["@graph"]}
+    app = graph["MobileApplication"]
+    assert app["name"] == "Kigo English"
+    assert app["url"] == KIGO_ENGLISH_WEB
+    assert app["downloadUrl"] == KIGO_ENGLISH_PLAY
+    assert app["applicationCategory"] == "EducationalApplication"
+    assert app["offers"] == {"@type": "Offer", "price": 0, "priceCurrency": currency}
+    crumbs = [i["item"] for i in graph["BreadcrumbList"]["itemListElement"]]
+    assert crumbs == [f"{BASE}{'/' if lang == 'vi' else '/en/'}", BASE + hub_path, BASE + path]
+    # Linked from home & projects hub
+    home = "/" if lang == "vi" else "/en/"
+    assert f'href="{path}"' in client.get(home).get_data(as_text=True)
 
 
 def test_projects_hub_is_linked_from_the_footer(client):
@@ -454,15 +495,17 @@ def test_product_flip_cards(client, path, title, more):
     backs = re.findall(r'product__face--back">\s*<a class="product__link" href="([^"]+)"', section)
     assert section.count('class="product__toggle" type="checkbox"') == len(backs)
     assert len(backs) == 4  # items with 2 stores
-    assert all(u.startswith("https://apps.apple.com/") for u in fronts if u != PRUDENTIAL_WEB)
+    internal_front_pages = {KIGO_ENGLISH_PATH, EN_KIGO_ENGLISH_PATH, "/projects/face-find/", FAST_NOTES_PATH}
+    assert all(u.startswith("https://apps.apple.com/") for u in fronts if u not in internal_front_pages and u != PRUDENTIAL_WEB)
     # the Prudential web app has one face, opening the site in a new tab
     assert fronts.count(PRUDENTIAL_WEB) == 1
     assert f'href="{PRUDENTIAL_WEB}" target="_blank" rel="noopener"' in section
     assert f'class="btn btn-secondary" href="{more}"' in section
     assert all(u.startswith("https://play.google.com/store/apps/details?id=") for u in backs)
-    # own app first (Kigo in vi, FamHub in en), then VinWonders
-    assert fronts[0] == FARM_HUB_STORE
-    assert "com.vinwonders.app" in backs[0] and "id1590471592" in fronts[1]
+    # Kigo English featured #1, followed by Kigo/FamHub, FaceFind, Fast Notes, then VinWonders
+    assert fronts[0] == (KIGO_ENGLISH_PATH if path == "/" else EN_KIGO_ENGLISH_PATH)
+    assert fronts[1] == FARM_HUB_STORE
+    assert "com.vinwonders.app" in backs[0] and "id1590471592" in fronts[4]
     # case studies sit right under the hero; the old two-app showcase is gone
     assert html.index('id="work"') < html.index('id="services"')
     assert 'id="san-pham"' not in html and 'id="products"' not in html
@@ -504,7 +547,7 @@ def test_prices_are_localized(client):
     assert {"@type": "UnitPriceSpecification", "priceCurrency": "VND", "price": 999000} in specs(vi)
 
 
-@pytest.mark.parametrize("path", ["/", "/en/", PRODUCT_PATH, PRIVACY_PATH, PROJECTS_PATH, EN_PROJECTS_PATH, GPLX_PATH, GPLX_POLICY_PATH, GPLX_SUPPORT_PATH, FAMHUB_PATH, FAMHUB_POLICY_PATH, KIGO_PATH, KIGO_POLICY_PATH, TRONG_CAY_PATH, TRONG_CAY_POLICY_PATH, TRONG_CAY_SUPPORT_PATH, *FAST_NOTES_PATHS, *BLOG_PATHS])
+@pytest.mark.parametrize("path", ["/", "/en/", PRODUCT_PATH, PRIVACY_PATH, PROJECTS_PATH, EN_PROJECTS_PATH, KIGO_ENGLISH_PATH, EN_KIGO_ENGLISH_PATH, GPLX_PATH, GPLX_POLICY_PATH, GPLX_SUPPORT_PATH, FAMHUB_PATH, FAMHUB_POLICY_PATH, KIGO_PATH, KIGO_POLICY_PATH, TRONG_CAY_PATH, TRONG_CAY_POLICY_PATH, TRONG_CAY_SUPPORT_PATH, *FAST_NOTES_PATHS, *BLOG_PATHS])
 def test_on_page_seo_audit(client, path):
     """Mirrors the checks of the external SEO audit (rules live in app/seo_audit.py)."""
     page = client.get(path).get_data(as_text=True)

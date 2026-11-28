@@ -1,5 +1,6 @@
 {% set on_home = page is defined and page.slug == '' %}
-<footer class="site-footer">
+<div class="site-footer-wrap">
+<footer class="site-footer" data-xray="OS::Footer">
   <div>
     <div class="site-footer__brand">
       <img src="{{ asset(site.brand.logo) }}" alt="{{ site.brand.name }}" width="{{ site.brand.logo_width }}" height="{{ site.brand.logo_height }}" loading="lazy">
@@ -49,3 +50,4 @@
   {% endif %}
   <p class="site-footer__legal text-muted">© {{ site.footer.year or "2026" }} {{ site.footer.copyright }}</p>
 </footer>
+</div>

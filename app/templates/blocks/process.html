@@ -1,5 +1,5 @@
 {% set d = block.data %}
-<section id="{{ d.id }}" class="section" aria-labelledby="{{ d.id }}-title">
+<section id="{{ d.id }}" class="section" data-xray="Block::Process" aria-labelledby="{{ d.id }}-title">
   {% include "blocks/_section_head.html" %}
   <ol class="steps">
     {% for s in d.steps %}

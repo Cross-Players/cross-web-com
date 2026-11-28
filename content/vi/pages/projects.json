@@ -3,21 +3,21 @@
   "translation_key": "projects",
   "meta": {
     "title": "Sản phẩm tự phát triển | Cross Tech Edu",
-    "description": "Các sản phẩm do Cross Tech Edu tự phát triển: GPLX ôn thi bằng lái, Fast Notes, Kigo, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind và Trồng Cây.",
+    "description": "Các sản phẩm do Cross Tech Edu tự phát triển: Kigo English, GPLX, Fast Notes, Kigo, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind và Trồng Cây.",
     "breadcrumb": "Sản phẩm",
-    "updated": "2026-11-25"
+    "updated": "2026-11-28"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Chín sản phẩm do chính đội Cross Tech Edu làm ra.",
-        "lead": "Từ ứng dụng ôn thi bằng lái, ghi chú bằng AI, gia phả dòng họ đến bảng phân tích thị trường tuyển dụng IT, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
+        "title": "Mười sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "lead": "Từ ứng dụng học tiếng Anh Kigo English, ôn thi bằng lái, ghi chú bằng AI, gia phả dòng họ đến bảng phân tích thị trường tuyển dụng IT, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem chín sản phẩm",
+            "label": "Xem mười sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,18 +29,18 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "9 sản phẩm",
-          "unit": "4 ứng dụng di động · 5 ứng dụng web",
-          "note": "GPLX, Fast Notes đã có trên App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm đang chạy trên web; FaceFind đã hoạt động chính thức; Kigo và Trồng Cây sắp ra mắt."
+          "amount": "10 sản phẩm",
+          "unit": "5 ứng dụng di động · 5 ứng dụng web",
+          "note": "Kigo English đã chạy trên Web & Google Play; GPLX, Fast Notes và Kigo đã có trên App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm và FaceFind đang chạy trên web; Trồng Cây sắp ra mắt."
         },
         "stats": [
           {
-            "value": "600 câu",
-            "label": "Câu hỏi lý thuyết trong GPLX"
+            "value": "1.400+",
+            "label": "Giọng đọc tiếng Anh trong Kigo English"
           },
           {
-            "value": "0 đ",
-            "label": "Giá ứng dụng GPLX, không quảng cáo"
+            "value": "600 câu",
+            "label": "Câu hỏi lý thuyết trong GPLX, miễn phí"
           },
           {
             "value": "1 chạm",
@@ -63,11 +63,28 @@
         "ui": {
           "open_page": "Xem chi tiết",
           "cover_alt": "Hình giới thiệu {name}",
+          "icon_alt": "Biểu tượng ứng dụng {name}",
           "open_web": "Mở web app",
           "open_in": "Mở trên {store}",
           "new_tab": "(mở trong tab mới)"
         },
         "items": [
+          {
+            "name": "Kigo English",
+            "featured": true,
+            "badge": "Sản phẩm nổi bật · Web & Google Play",
+            "page": "/projects/kigo-english/",
+            "icon": "img/products/kigo-english/icon.png",
+            "tagline": "Học tiếng Anh qua cổ tích Việt & 12 Con Giáp cùng Corgi Kigo",
+            "cover": "img/products/kigo-english/cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Hơn 1.400 giọng đọc phát âm chuẩn, truyện cổ tích & lịch sử Việt Nam bằng tiếng Anh, trò chơi ghép câu 12 Con Giáp, Phonics và vận động TPR. Chạy trực tiếp trên trình duyệt và Google Play.",
+            "tags": [
+              "Đang chạy trên Web",
+              "Google Play",
+              "EdTech"
+            ]
+          },
           {
             "name": "GPLX",
             "page": "/projects/gplx/",

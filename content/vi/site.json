@@ -7,7 +7,12 @@
     "home_label": "Cross Tech Edu — trang chủ",
     "not_found_title": "Không tìm thấy trang",
     "not_found_body": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
-    "not_found_cta": "Về trang chủ"
+    "not_found_cta": "Về trang chủ",
+    "theme_toggle": "Chuyển giao diện Sáng / Tối",
+    "xray_toggle": "Bật / Tắt chế độ X-Ray Blueprint",
+    "search_label": "Tìm nhanh (Cmd+K)",
+    "search_placeholder": "Tìm sản phẩm, dịch vụ, bảng giá, bài blog...",
+    "search_empty": "Không tìm thấy kết quả phù hợp."
   },
   "nav": [
     {"label": "Dịch vụ", "href": "#services"},
@@ -50,6 +55,7 @@
         "links": [
           {"label": "Sản phẩm đã tham gia", "href": "#work"},
           {"label": "Sản phẩm tự phát triển", "href": "/projects/"},
+          {"label": "Ứng dụng Kigo English", "href": "/projects/kigo-english/"},
           {"label": "Trợ lý AI bất động sản", "href": "/san-pham/tro-ly-bds-43/"},
           {"label": "Ứng dụng ôn thi GPLX", "href": "/projects/gplx/"},
           {"label": "Ứng dụng Kigo", "href": "/projects/kigo/"},

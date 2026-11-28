@@ -1,0 +1,245 @@
+{
+  "slug": "projects/kigo-english",
+  "translation_key": "kigo-english",
+  "meta": {
+    "title": "Kigo English: Learn English via Folktales | Cross Tech Edu",
+    "description": "Kigo English helps kids learn English naturally with Kigo the Corgi through Vietnamese folktales, zodiac puzzles, phonics and TPR songs on Web and Android.",
+    "breadcrumb": "Kigo English",
+    "updated": "2026-11-28",
+    "og_image": "img/products/kigo-english/og-en.jpg",
+    "app": {
+      "type": "MobileApplication",
+      "name": "Kigo English",
+      "alternate_name": "Kigo English — Learn English with Kigo the Corgi",
+      "description": "An interactive kids English learning app with Kigo the Corgi featuring Vietnamese folktales, 12-zodiac sentence puzzles, phonics and TPR movement lessons.",
+      "url": "https://kigo.crosstechedu.com/",
+      "category": "EducationalApplication",
+      "operating_system": "Web, Android",
+      "download_url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
+      "price": 0,
+      "currency": "USD"
+    }
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "EdTech Product · Kigo English",
+        "title": "Kigo English: learn English naturally with Vietnamese folktales.",
+        "lead": "Kigo English pairs young learners with Kigo the Corgi to explore English every day through beloved Vietnamese folktales, 12-zodiac jigsaw puzzles, phonics and playful TPR movement activities.",
+        "sub": "Over 1,400 voice recordings with clear pronunciation — start instantly in any browser at kigo.crosstechedu.com or install on Android via Google Play.",
+        "ctas": [
+          {
+            "label": "Start learning on Web",
+            "href": "https://kigo.crosstechedu.com/",
+            "style": "primary",
+            "external": true
+          },
+          {
+            "label": "Download on Google Play",
+            "href": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
+            "style": "secondary",
+            "external": true
+          }
+        ],
+        "rate": {
+          "label": "Platforms",
+          "amount": "Web & Android",
+          "unit": "Instant access",
+          "note": "Play right away on desktop, tablet or mobile browsers, or download the Android app from Google Play."
+        },
+        "stats": [
+          {
+            "value": "1,400+",
+            "label": "Spoken English phrases and vocabulary audio clips"
+          },
+          {
+            "value": "12 Zodiacs",
+            "label": "Interactive jigsaw and sentence-building stages"
+          },
+          {
+            "value": "14+ themes",
+            "label": "Vietnamese folktales, legends, phonics and TPR"
+          },
+          {
+            "value": "Web + App",
+            "label": "Built with Flutter for Web and Google Play"
+          }
+        ]
+      }
+    },
+    {
+      "type": "banner",
+      "data": {
+        "image": "img/products/kigo-english/banner.webp",
+        "alt": "Kigo English showcase featuring Kigo the Corgi alongside Banh Chung, Saint Giong and Dragon & Fairy story illustrations",
+        "width": 1600,
+        "height": 440
+      }
+    },
+    {
+      "type": "screenshots",
+      "data": {
+        "id": "lessons",
+        "kicker": "Lesson Showcase",
+        "title": "Stories kids already love, retold in friendly English.",
+        "intro": "Instead of rote flashcard drills, children listen to animated folktales, build English sentences through puzzles and move along with Kigo the Corgi.",
+        "list_label": "Featured lessons in Kigo English, scroll horizontally to explore",
+        "width": 640,
+        "height": 360,
+        "items": [
+          {
+            "image": "img/products/kigo-english/01_banh-chung.webp",
+            "alt": "Legend of Banh Chung English story lesson with Kigo the Corgi",
+            "title": "Legend of Bánh Chưng",
+            "body": "Classic Lunar New Year storytelling with short, memorable English lines."
+          },
+          {
+            "image": "img/products/kigo-english/02_thanh-giong.webp",
+            "alt": "Saint Giong English folktale illustration in Kigo English",
+            "title": "Saint Gióng",
+            "body": "Action vocabulary and heroic storytelling designed for young ears."
+          },
+          {
+            "image": "img/products/kigo-english/03_son-tinh.webp",
+            "alt": "Son Tinh Thuy Tinh mountain and river legend illustration",
+            "title": "Sơn Tinh Thủy Tinh",
+            "body": "Nature, mountains and weather words woven into an iconic Vietnamese tale."
+          },
+          {
+            "image": "img/products/kigo-english/04_con-rong-chau-tien.webp",
+            "alt": "Children of the Dragon and Fairy English story scene",
+            "title": "Dragon & Fairy",
+            "body": "Celebrates Vietnamese heritage while nurturing early English comprehension."
+          },
+          {
+            "image": "img/products/kigo-english/05_phonics-zoo.webp",
+            "alt": "Phonics Alphabet Zoo lesson scene for early letter sounds",
+            "title": "Phonics Alphabet Zoo",
+            "body": "Foundational letter sounds and pronunciation through friendly animals."
+          },
+          {
+            "image": "img/products/kigo-english/06_tpr-dance.webp",
+            "alt": "TPR Color Dance movement lesson for active English learning",
+            "title": "TPR Color Dance",
+            "body": "Total Physical Response songs that connect words directly to movement."
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "features",
+        "kicker": "Key Features",
+        "title": "Designed for joyful, bite-sized daily English practice.",
+        "intro": "Kigo English blends familiar Vietnamese culture with proven early-childhood language techniques.",
+        "items": [
+          {
+            "title": "Vietnamese folktales & history",
+            "body": "Bánh Chưng, Saint Gióng, Sơn Tinh Thủy Tinh, Starfruit Tree, Hoàn Kiếm Lake, Mai An Tiêm and Dragon & Fairy retold for kids."
+          },
+          {
+            "title": "12-Zodiac jigsaw puzzles",
+            "body": "Progressive puzzles from Mouse to Pig that combine visual matching with English sentence building and Vietnamese meanings."
+          },
+          {
+            "title": "Phonics & TPR movement",
+            "body": "Phonics Alphabet Zoo, Color Dance, Head & Shoulders and Stand Up Sit Down keep active learners engaged."
+          },
+          {
+            "title": "1,400+ audio voice clips",
+            "body": "Clear spoken pronunciation for words and sentences so children pick up natural rhythm and intonation early."
+          },
+          {
+            "title": "Kigo the Corgi companion",
+            "body": "A warm, expressive mascot guides every lesson and makes daily 10-minute sessions something kids look forward to."
+          },
+          {
+            "title": "Seamless Web & Android",
+            "body": "Built from a single Flutter codebase to run smoothly at kigo.crosstechedu.com and on Android devices via Google Play."
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "how-it-works",
+        "kicker": "How it works",
+        "title": "Four simple steps to 10 minutes of fun English a day.",
+        "intro": "No complex setup — parents can launch in a browser immediately or install the Android app.",
+        "steps": [
+          {
+            "title": "Open Web or Google Play",
+            "body": "Visit kigo.crosstechedu.com in any modern browser or download Kigo English on Android.",
+            "duration": "1 minute"
+          },
+          {
+            "title": "Pick a story or puzzle",
+            "body": "Choose a Vietnamese folktale, a 12-Zodiac word puzzle, Phonics Zoo or an energetic TPR song.",
+            "duration": "Kid-led"
+          },
+          {
+            "title": "Listen, tap and speak",
+            "body": "Follow Kigo's voice narration, solve puzzles and repeat short natural English phrases.",
+            "duration": "10 mins"
+          },
+          {
+            "title": "Build a daily habit",
+            "body": "Short, joyful sessions grow vocabulary and listening confidence without screen fatigue.",
+            "duration": "Daily"
+          }
+        ]
+      }
+    },
+    {
+      "type": "channels",
+      "data": {
+        "id": "launch",
+        "kicker": "Try Kigo English",
+        "title": "Learn instantly on the Web or on Android.",
+        "intro": "Pick the platform that works best for your family. Kigo English runs across desktop browsers, tablets and Android phones.",
+        "items": [
+          {
+            "kicker": "Web App",
+            "title": "Play directly in your browser",
+            "body": "No installation required — open kigo.crosstechedu.com on a laptop, tablet or phone and learn with Kigo right away.",
+            "url": "https://kigo.crosstechedu.com/",
+            "host": "kigo.crosstechedu.com",
+            "cta": "Open Kigo English Web"
+          },
+          {
+            "kicker": "Google Play",
+            "title": "Official Android app",
+            "body": "Install Kigo English on Android phones and tablets for fast, full-screen access anytime.",
+            "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
+            "host": "play.google.com",
+            "cta": "View on Google Play"
+          }
+        ],
+        "note": {
+          "text": "Kigo English is an in-house EdTech product designed and engineered by Cross Tech Edu in Hanoi.",
+          "label": "Explore more products by Cross Tech Edu",
+          "href": "/en/projects/"
+        }
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Building an EdTech app or interested in partnering?",
+        "body": "Kigo English is built in-house with Flutter by Cross Tech Edu. Reach out for school partnerships, feedback, or custom mobile & web product development.",
+        "email_label": "Email",
+        "phone_label": "Phone",
+        "zalo_label": "Company Zalo",
+        "zalo_cta": "Message us on Zalo",
+        "zalo_hint": "Scan the QR code with the Zalo app, or tap to open the chat.",
+        "zalo_qr_alt": "Cross Tech Edu Zalo QR code",
+        "office_label": "Office",
+        "office_text": "Hanoi, Vietnam"
+      }
+    }
+  ]
+}

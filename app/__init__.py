@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from datetime import date
 from functools import lru_cache
@@ -84,6 +85,71 @@ def _register_template_helpers(app: Flask) -> None:
     @app.template_global()
     def critical_css() -> Markup:
         return Markup(inline_css("fonts.css", "tokens.css", "site.css"))
+
+    @lru_cache(maxsize=None)
+    def _inline_js(filename: str) -> str:
+        return (static_dir / "js" / filename).read_text(encoding="utf-8").strip()
+
+    inline_js = _inline_js.__wrapped__ if (app.debug or get_debug_flag()) else _inline_js
+
+    @app.template_global()
+    def ui_script() -> Markup:
+        return Markup(inline_js("ui.js"))
+
+    @app.template_global()
+    def spotlight_index(locale: str) -> Markup:
+        """Compact search index (pages + blog articles) for the Cmd+K Spotlight."""
+        from .seo import blog_path, page_path
+
+        repo = app.extensions["content"]
+        default = app.config["DEFAULT_LOCALE"]
+        items: list[dict[str, str]] = []
+        home = page_path(locale, "", default)
+        if locale == "vi":
+            quick = [
+                ("Kigo English — Học tiếng Anh cùng Corgi Kigo", "/projects/kigo-english/", "Sản phẩm"),
+                ("Sản phẩm tự phát triển", "/projects/", "Sản phẩm"),
+                ("Dịch vụ Outsourcing (9 mảng)", home + "#services", "Dịch vụ"),
+                ("Bảng giá SME & Ước lượng MVP", home + "#pricing", "Bảng giá"),
+                ("Quy trình 5 bước", home + "#process", "Quy trình"),
+                ("Liên hệ & Báo giá 48h", home + "#contact", "Liên hệ"),
+                ("Blog AI & Công nghệ", "/blog/", "Blog"),
+            ]
+        else:
+            quick = [
+                ("Kigo English — Learn English with Kigo the Corgi", "/en/projects/kigo-english/", "Product"),
+                ("Our own products", "/en/projects/", "Products"),
+                ("Software Outsourcing Services", home + "#services", "Services"),
+                ("SME Pricing & MVP Estimator", home + "#pricing", "Pricing"),
+                ("5-Step Delivery Process", home + "#process", "Process"),
+                ("Contact & 48h Quote", home + "#contact", "Contact"),
+                ("AI & Tech Blog", "/en/blog/", "Blog"),
+            ]
+        seen: set[str] = set()
+        for title, href, cat in quick:
+            seen.add(href)
+            items.append({"t": title, "u": href, "c": cat})
+        for p in repo.list_pages(locale):
+            if p.meta.get("noindex") or not p.slug:
+                continue
+            if p.meta.get("lang", locale) != locale:
+                continue
+            if any(k in p.slug for k in ("privacy", "policy", "terms", "support", "chinh-sach", "dieu-khoan")):
+                continue
+            href = page_path(locale, p.slug, default)
+            if href in seen:
+                continue
+            seen.add(href)
+            cat = "Sản phẩm" if locale == "vi" and p.slug.startswith(("projects/", "san-pham/")) else ("Product" if p.slug.startswith(("projects/", "san-pham/")) else ("Trang" if locale == "vi" else "Page"))
+            items.append({"t": p.meta.get("breadcrumb") or p.meta.get("title", p.slug), "u": href, "c": cat})
+        for a in repo.list_articles(locale)[:25]:
+            href = blog_path(locale, default, a.slug)
+            if href in seen:
+                continue
+            seen.add(href)
+            items.append({"t": a.title, "u": href, "c": "Blog"})
+        raw = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
+        return Markup(raw.replace("</", "<\\/"))
 
     @app.template_global()
     def home_url(locale: str) -> str:

@@ -3,21 +3,21 @@
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Nine apps built by Cross Tech Edu: GPLX driving theory prep, Fast Notes, FamHub, Gia Phả Việt family tree, Jobs Analysis, Random Ăn and Punch Calm.",
+    "description": "Ten apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Plant Trees.",
     "breadcrumb": "Products",
-    "updated": "2026-11-25"
+    "updated": "2026-11-28"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Nine products built by the Cross Tech Edu team.",
-        "lead": "From driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
+        "title": "Ten products built by the Cross Tech Edu team.",
+        "lead": "From Kigo English for kids, driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
         "sub": "Open a product for the details. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the nine products",
+            "label": "See the ten products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,18 +29,18 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "9 products",
-          "unit": "4 mobile apps · 5 web apps",
-          "note": "GPLX and Fast Notes are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; FaceFind is live; FamHub and Plant Trees are coming soon."
+          "amount": "10 products",
+          "unit": "5 mobile apps · 5 web apps",
+          "note": "Kigo English is live on Web & Google Play; GPLX, Fast Notes and FamHub are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm and FaceFind are live on the web; Plant Trees is coming soon."
         },
         "stats": [
           {
-            "value": "600",
-            "label": "Theory questions in GPLX"
+            "value": "1,400+",
+            "label": "Spoken English clips in Kigo English"
           },
           {
-            "value": "Free",
-            "label": "GPLX price, with no ads"
+            "value": "600",
+            "label": "Theory questions in GPLX, free & ad-free"
           },
           {
             "value": "1 tap",
@@ -63,11 +63,28 @@
         "ui": {
           "open_page": "View details",
           "cover_alt": "{name} promotional image",
+          "icon_alt": "{name} app icon",
           "open_web": "Open web app",
           "open_in": "Open on {store}",
           "new_tab": "(opens in a new tab)"
         },
         "items": [
+          {
+            "name": "Kigo English",
+            "featured": true,
+            "badge": "Featured Product · Web & Google Play",
+            "page": "/en/projects/kigo-english/",
+            "icon": "img/products/kigo-english/icon.png",
+            "tagline": "Learn English with Kigo the Corgi via Vietnamese folktales & 12 Zodiacs",
+            "cover": "img/products/kigo-english/cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "1,400+ spoken English clips, Vietnamese folktales and legends, 12-Zodiac jigsaw puzzles, Phonics and TPR movement songs. Play instantly on Web or Android.",
+            "tags": [
+              "Live on Web",
+              "Google Play",
+              "EdTech"
+            ]
+          },
           {
             "name": "GPLX",
             "page": "/projects/gplx/",

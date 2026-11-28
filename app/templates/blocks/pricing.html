@@ -1,8 +1,8 @@
 {% set d = block.data %}
-<section id="{{ d.id }}" class="section" aria-labelledby="{{ d.id }}-title">
+<section id="{{ d.id }}" class="section" data-xray="Block::Pricing" aria-labelledby="{{ d.id }}-title">
   {% include "blocks/_section_head.html" %}
   {% for g in d.groups %}
-  <div class="subhead"><h3>{{ g.title }}</h3></div>
+  <div class="subhead"><p class="subhead__title">{{ g.title }}</p></div>
   <ul class="grid-3 grid-3--tight">
     {% for t in g['items'] %}
     <li class="tier tier--{{ g.kind }}{% if t.featured %} tier--featured{% endif %}">
@@ -13,6 +13,70 @@
     {% endfor %}
   </ul>
   {% endfor %}
+
+  {% if page is defined and page.slug == '' %}
+  <div class="scope-box" data-scope-estimator data-unit="{{ 'triệu đ' if locale == 'vi' else 'USD' }}" data-week-unit="{{ 'tuần' if locale == 'vi' else 'weeks' }}" data-sprint-tpl="{{ '{n} sprint (2 tuần)' if locale == 'vi' else '{n} two-week sprints' }}" data-fmt="{{ 'vi' if locale == 'vi' else 'en' }}" data-xray="Widget::ScopeBuilder">
+    <div class="scope-box__head">
+      <div>
+        <span class="eyebrow">{{ 'Công cụ ước lượng MVP' if locale == 'vi' else 'Interactive MVP Estimator' }}</span>
+        <p class="scope-box__title">{{ 'Ước tính nhanh thời gian & ngân sách sản phẩm' if locale == 'vi' else 'Estimate your MVP timeline & indicative budget' }}</p>
+        <p class="scope-box__sub text-muted">{{ 'Chọn nền tảng và các tính năng bạn cần — ước tính tự động cập nhật theo bảng giá SME của Cross Tech Edu.' if locale == 'vi' else 'Pick your platform and key modules — indicative timeline and budget update live.' }}</p>
+      </div>
+    </div>
+    <div class="scope-box__grid">
+      <div>
+        <p class="scope-label">{{ '1. Chọn nền tảng' if locale == 'vi' else '1. Choose platform' }}</p>
+        <div class="scope-platforms" role="group" aria-label="{{ 'Nền tảng' if locale == 'vi' else 'Platform' }}">
+          {% if locale == 'vi' %}
+          <button type="button" class="scope-pill" data-platform="web" data-min-w="3" data-max-w="5" data-min-b="6" data-max-b="18" aria-pressed="false">Web App / ERP<small>3–5 tuần cơ bản</small></button>
+          <button type="button" class="scope-pill" data-platform="mobile" data-min-w="5" data-max-w="8" data-min-b="25" data-max-b="45" aria-pressed="true">Mobile App (Flutter)<small>iOS & Android 1 codebase</small></button>
+          <button type="button" class="scope-pill" data-platform="ecosystem" data-min-w="7" data-max-w="11" data-min-b="40" data-max-b="75" aria-pressed="false">Hệ sinh thái + AI<small>Web + Mobile + Backend</small></button>
+          {% else %}
+          <button type="button" class="scope-pill" data-platform="web" data-min-w="3" data-max-w="5" data-min-b="230" data-max-b="700" aria-pressed="false">Web App / ERP<small>3–5 weeks base</small></button>
+          <button type="button" class="scope-pill" data-platform="mobile" data-min-w="5" data-max-w="8" data-min-b="1150" data-max-b="2200" aria-pressed="true">Mobile App (Flutter)<small>iOS & Android 1 codebase</small></button>
+          <button type="button" class="scope-pill" data-platform="ecosystem" data-min-w="7" data-max-w="11" data-min-b="1800" data-max-b="3500" aria-pressed="false">Full Ecosystem + AI<small>Web + Mobile + Backend</small></button>
+          {% endif %}
+        </div>
+        <p class="scope-label">{{ '2. Chọn module bổ sung' if locale == 'vi' else '2. Select optional modules' }}</p>
+        <div class="scope-modules" role="group" aria-label="{{ 'Tính năng' if locale == 'vi' else 'Modules' }}">
+          {% if locale == 'vi' %}
+          <button type="button" class="scope-chip" data-w="1" data-min-b="4" data-max-b="8" aria-pressed="true">UI/UX Figma</button>
+          <button type="button" class="scope-chip" data-w="1" data-min-b="4" data-max-b="7" aria-pressed="true">Đăng nhập & phân quyền</button>
+          <button type="button" class="scope-chip" data-w="2" data-min-b="8" data-max-b="16" aria-pressed="false">Admin Dashboard</button>
+          <button type="button" class="scope-chip" data-w="2" data-min-b="10" data-max-b="22" aria-pressed="false">Tích hợp AI / RAG</button>
+          <button type="button" class="scope-chip" data-w="1" data-min-b="5" data-max-b="10" aria-pressed="false">Thanh toán / Subscription</button>
+          <button type="button" class="scope-chip" data-w="1" data-min-b="3" data-max-b="6" aria-pressed="true">Publish App Store & Play</button>
+          {% else %}
+          <button type="button" class="scope-chip" data-w="1" data-min-b="180" data-max-b="350" aria-pressed="true">UI/UX Figma</button>
+          <button type="button" class="scope-chip" data-w="1" data-min-b="180" data-max-b="320" aria-pressed="true">Auth & Roles</button>
+          <button type="button" class="scope-chip" data-w="2" data-min-b="350" data-max-b="700" aria-pressed="false">Admin Dashboard</button>
+          <button type="button" class="scope-chip" data-w="2" data-min-b="450" data-max-b="950" aria-pressed="false">AI / RAG Integration</button>
+          <button type="button" class="scope-chip" data-w="1" data-min-b="220" data-max-b="450" aria-pressed="false">Payments & Billing</button>
+          <button type="button" class="scope-chip" data-w="1" data-min-b="140" data-max-b="280" aria-pressed="true">Store Publishing</button>
+          {% endif %}
+        </div>
+      </div>
+      <div class="scope-result" aria-live="polite">
+        <div class="scope-result__row">
+          <span class="scope-result__k">{{ 'Ngân sách tham khảo' if locale == 'vi' else 'Indicative budget' }}</span>
+          <span class="scope-result__v scope-result__v--accent" data-scope-budget>{{ '36–66 triệu đ' if locale == 'vi' else '1,650–3,150 USD' }}</span>
+        </div>
+        <div class="scope-result__row">
+          <span class="scope-result__k">{{ 'Thời gian dự kiến' if locale == 'vi' else 'Estimated timeline' }}</span>
+          <span class="scope-result__v" data-scope-weeks>{{ '7–11 tuần' if locale == 'vi' else '7–11 weeks' }}</span>
+        </div>
+        <div class="scope-result__row">
+          <span class="scope-result__k">{{ 'Nhịp bàn giao' if locale == 'vi' else 'Delivery cadence' }}</span>
+          <span class="scope-result__v" data-scope-sprints>{{ '4 sprint (2 tuần)' if locale == 'vi' else '4 two-week sprints' }}</span>
+        </div>
+        <div class="scope-result__actions">
+          <a class="btn btn-primary" data-scope-send href="#contact">{{ 'Gửi cấu hình để chốt giá 48h' if locale == 'vi' else 'Send scope for a 48h quote' }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
   {% if d.cta %}
   <div class="pricing-cta">
     <a class="btn btn-primary" href="{{ d.cta.href }}">{{ d.cta.label }}</a>

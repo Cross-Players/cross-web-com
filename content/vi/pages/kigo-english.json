@@ -1,0 +1,245 @@
+{
+  "slug": "projects/kigo-english",
+  "translation_key": "kigo-english",
+  "meta": {
+    "title": "Kigo English: Học tiếng Anh qua cổ tích Việt | Cross Tech Edu",
+    "description": "Kigo English giúp trẻ học tiếng Anh cùng chú chó Corgi Kigo qua cổ tích Việt Nam, 12 con giáp, phonics và vận động TPR. Học ngay trên Web và Android.",
+    "breadcrumb": "Kigo English",
+    "updated": "2026-11-28",
+    "og_image": "img/products/kigo-english/og.jpg",
+    "app": {
+      "type": "MobileApplication",
+      "name": "Kigo English",
+      "alternate_name": "Kigo English — Learn English with Kigo the Corgi",
+      "description": "Ứng dụng học tiếng Anh tự nhiên cho trẻ em cùng chú chó Corgi Kigo qua truyện cổ tích Việt Nam, trò chơi ghép hình 12 con giáp, phonics và vận động TPR.",
+      "url": "https://kigo.crosstechedu.com/",
+      "category": "EducationalApplication",
+      "operating_system": "Web, Android",
+      "download_url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
+      "price": 0,
+      "currency": "VND"
+    }
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "Sản phẩm EdTech · Kigo English",
+        "title": "Kigo English: học tiếng Anh tự nhiên qua cổ tích Việt.",
+        "lead": "Kigo English đồng hành cùng bé và chú chó Corgi Kigo khám phá tiếng Anh mỗi ngày qua truyện cổ tích Việt Nam, trò chơi ghép hình 12 con giáp, phonics và vận động TPR đầy hào hứng.",
+        "sub": "Hơn 1.400 bản thu phát âm rõ ràng, học ngay trên trình duyệt tại kigo.crosstechedu.com hoặc tải ứng dụng Android trên Google Play.",
+        "ctas": [
+          {
+            "label": "Học ngay trên Web",
+            "href": "https://kigo.crosstechedu.com/",
+            "style": "primary",
+            "external": true
+          },
+          {
+            "label": "Tải trên Google Play",
+            "href": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
+            "style": "secondary",
+            "external": true
+          }
+        ],
+        "rate": {
+          "label": "Nền tảng",
+          "amount": "Web & Android",
+          "unit": "Mở học ngay",
+          "note": "Trải nghiệm trực tiếp trên trình duyệt máy tính, máy tính bảng, điện thoại hoặc cài app Android từ Google Play."
+        },
+        "stats": [
+          {
+            "value": "1.400+",
+            "label": "Câu và từ vựng có giọng đọc phát âm chuẩn"
+          },
+          {
+            "value": "12 Con Giáp",
+            "label": "Trò chơi ghép hình và ghép câu tiếng Anh"
+          },
+          {
+            "value": "14+ chủ đề",
+            "label": "Cổ tích Việt Nam, lịch sử, phonics và TPR"
+          },
+          {
+            "value": "Web + App",
+            "label": "Chạy mượt trên trình duyệt và Google Play"
+          }
+        ]
+      }
+    },
+    {
+      "type": "banner",
+      "data": {
+        "image": "img/products/kigo-english/banner.webp",
+        "alt": "Giao diện minh họa Kigo English với chú chó Corgi Kigo cùng truyện Sự tích Bánh Chưng, Thánh Gióng và Con Rồng Cháu Tiên",
+        "width": 1600,
+        "height": 440
+      }
+    },
+    {
+      "type": "screenshots",
+      "data": {
+        "id": "chu-de-hoc",
+        "kicker": "Thế giới bài học / Lessons",
+        "title": "Học tiếng Anh qua câu chuyện quen thuộc của trẻ em Việt.",
+        "intro": "Thay vì học thuộc từ rời rạc, trẻ nghe kể chuyện cổ tích Việt Nam bằng tiếng Anh, chơi ghép câu và vận động theo nhịp điệu cùng Kigo the Corgi.",
+        "list_label": "Các chủ đề bài học nổi bật trong Kigo English, vuốt ngang để xem thêm",
+        "width": 640,
+        "height": 360,
+        "items": [
+          {
+            "image": "img/products/kigo-english/01_banh-chung.webp",
+            "alt": "Minh họa truyện tiếng Anh Sự tích Bánh Chưng cùng Kigo the Corgi",
+            "title": "Sự tích Bánh Chưng",
+            "body": "Kể chuyện cổ tích Tết Việt bằng câu tiếng Anh ngắn gọn, dễ ghi nhớ."
+          },
+          {
+            "image": "img/products/kigo-english/02_thanh-giong.webp",
+            "alt": "Minh họa truyện tiếng Anh Thánh Gióng cưỡi ngựa sắt phun lửa",
+            "title": "Thánh Gióng",
+            "body": "Học từ vựng hành động và lòng dũng cảm qua truyền thuyết quen thuộc."
+          },
+          {
+            "image": "img/products/kigo-english/03_son-tinh.webp",
+            "alt": "Minh họa truyện tiếng Anh Sơn Tinh Thủy Tinh trong Kigo English",
+            "title": "Sơn Tinh Thủy Tinh",
+            "body": "Khám phá từ vựng thiên nhiên, núi rừng và thời tiết qua minh họa sinh động."
+          },
+          {
+            "image": "img/products/kigo-english/04_con-rong-chau-tien.webp",
+            "alt": "Minh họa truyền thuyết Con Rồng Cháu Tiên bằng tiếng Anh",
+            "title": "Con Rồng Cháu Tiên",
+            "body": "Nuôi dưỡng niềm tự hào văn hóa Việt song song với khả năng phản xạ tiếng Anh."
+          },
+          {
+            "image": "img/products/kigo-english/05_phonics-zoo.webp",
+            "alt": "Bài học Phonics Alphabet Zoo nhận diện bảng chữ cái và âm tiếng Anh",
+            "title": "Phonics Alphabet Zoo",
+            "body": "Làm quen âm chữ cái và cách đánh vần cơ bản qua thế giới động vật."
+          },
+          {
+            "image": "img/products/kigo-english/06_tpr-dance.webp",
+            "alt": "Bài học vận động TPR Color Dance giúp bé vừa nhảy vừa học tiếng Anh",
+            "title": "TPR Color Dance",
+            "body": "Phương pháp phản xạ toàn thân giúp bé nghe hiểu và làm theo ngay không cần dịch."
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "tinh-nang",
+        "kicker": "Điểm nổi bật / Features",
+        "title": "Thiết kế cho trẻ tự tin nghe nói tiếng Anh mỗi ngày.",
+        "intro": "Kigo English kết hợp văn hóa Việt Nam gần gũi với phương pháp học ngôn ngữ tự nhiên cho lứa tuổi mầm non và tiểu học.",
+        "items": [
+          {
+            "title": "Cổ tích & lịch sử Việt bằng tiếng Anh",
+            "body": "Bánh Chưng, Thánh Gióng, Sơn Tinh Thủy Tinh, Cây Khế, Hồ Hoàn Kiếm, Mai An Tiêm, Cóc Kiện Trời và Con Rồng Cháu Tiên."
+          },
+          {
+            "title": "Ghép hình & ghép câu 12 Con Giáp",
+            "body": "Lộ trình 12 con giáp từ Tuổi Tý đến Tuổi Hợi giúp bé vừa xếp hình vui nhộn vừa ráp câu tiếng Anh có nghĩa tiếng Việt đi kèm."
+          },
+          {
+            "title": "Phonics & vận động TPR",
+            "body": "Các bài Phonics Alphabet Zoo, Color Dance, Head & Shoulders và Stand Up Sit Down giúp trẻ ghi nhớ bằng cả tai, mắt và vận động."
+          },
+          {
+            "title": "Hơn 1.400 bản thu giọng đọc",
+            "body": "Từng câu thoại, từ vựng và hướng dẫn đều có âm thanh phát âm rõ ràng giúp bé bắt chước ngữ điệu chuẩn từ sớm."
+          },
+          {
+            "title": "Bạn đồng hành Corgi Kigo",
+            "body": "Nhân vật chú chó Corgi Kigo xuất hiện xuyên suốt từng bài học, tạo cảm giác vui vẻ để trẻ tự giác mở ứng dụng mỗi ngày."
+          },
+          {
+            "title": "Học liền mạch trên Web & Android",
+            "body": "Xây dựng trên Flutter nên trải nghiệm đồng nhất giữa trình duyệt tại kigo.crosstechedu.com và ứng dụng Android."
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "cach-hoc",
+        "kicker": "Cách bắt đầu / How it works",
+        "title": "Bốn bước để bé học vui trong 10 phút mỗi ngày.",
+        "intro": "Không cần chuẩn bị phức tạp — phụ huynh có thể mở ngay trên trình duyệt hoặc cài ứng dụng Android cho bé.",
+        "steps": [
+          {
+            "title": "Mở Web hoặc cài Android",
+            "body": "Truy cập kigo.crosstechedu.com trên bất kỳ trình duyệt nào hoặc tải Kigo English từ Google Play.",
+            "duration": "1 phút"
+          },
+          {
+            "title": "Chọn chủ đề bé yêu thích",
+            "body": "Bắt đầu với truyện cổ tích Việt Nam, thử thách 12 con giáp, bảng chữ cái Phonics hay bài hát vận động TPR.",
+            "duration": "Tự chọn"
+          },
+          {
+            "title": "Nghe, chạm và tương tác",
+            "body": "Bé nghe giọng đọc chuẩn, ghép hình hoàn thành câu tiếng Anh và vận động theo hướng dẫn của Kigo.",
+            "duration": "10 phút"
+          },
+          {
+            "title": "Duy trì thói quen mỗi ngày",
+            "body": "Mỗi bài ngắn gọn vừa đủ tập trung, giúp trẻ tích lũy vốn từ vựng và phản xạ tiếng Anh tự nhiên.",
+            "duration": "Mỗi ngày"
+          }
+        ]
+      }
+    },
+    {
+      "type": "channels",
+      "data": {
+        "id": "trai-nghiem",
+        "kicker": "Trải nghiệm ngay / Launch",
+        "title": "Học trực tiếp trên Web hoặc tải trên Google Play.",
+        "intro": "Chọn nền tảng thuận tiện nhất cho gia đình bạn. Kigo English hoạt động tốt trên cả máy tính, máy tính bảng và điện thoại Android.",
+        "items": [
+          {
+            "kicker": "Web App",
+            "title": "Học ngay trên trình duyệt",
+            "body": "Không cần cài đặt, mở trình duyệt trên máy tính, iPad hoặc điện thoại là bé có thể bắt đầu học cùng Kigo the Corgi ngay lập tức.",
+            "url": "https://kigo.crosstechedu.com/",
+            "host": "kigo.crosstechedu.com",
+            "cta": "Mở Kigo English Web"
+          },
+          {
+            "kicker": "Google Play",
+            "title": "Ứng dụng cho Android",
+            "body": "Cài đặt ứng dụng Kigo English chính thức trên điện thoại và máy tính bảng Android để học thuận tiện mọi lúc mọi nơi.",
+            "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
+            "host": "play.google.com",
+            "cta": "Xem trên Google Play"
+          }
+        ],
+        "note": {
+          "text": "Kigo English là sản phẩm EdTech do đội ngũ Cross Tech Edu thiết kế và phát triển tại Hà Nội.",
+          "label": "Xem thêm các sản phẩm khác của Cross Tech Edu",
+          "href": "/projects/"
+        }
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Muốn hợp tác trường học hoặc làm app EdTech tương tự?",
+        "body": "Kigo English do Cross Tech Edu tự phát triển bằng Flutter đa nền tảng. Liên hệ với chúng tôi nếu bạn muốn góp ý cho Kigo English, hợp tác giảng dạy hoặc xây dựng ứng dụng giáo dục riêng.",
+        "email_label": "Email",
+        "phone_label": "Điện thoại",
+        "zalo_label": "Zalo công ty",
+        "zalo_cta": "Nhắn tin qua Zalo",
+        "zalo_hint": "Quét mã QR bằng ứng dụng Zalo hoặc bấm để mở chat.",
+        "zalo_qr_alt": "Mã QR Zalo của Cross Tech Edu",
+        "office_label": "Văn phòng",
+        "office_text": "Hà Nội, Việt Nam"
+      }
+    }
+  ]
+}

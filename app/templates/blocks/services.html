@@ -1,5 +1,5 @@
 {% set d = block.data %}
-<section id="{{ d.id }}" class="section" aria-labelledby="{{ d.id }}-title">
+<section id="{{ d.id }}" class="section" data-xray="Block::Services" aria-labelledby="{{ d.id }}-title">
   {% include "blocks/_section_head.html" %}
   <ul class="grid-3">
     {% for s in d['items'] %}

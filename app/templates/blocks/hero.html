@@ -1,7 +1,9 @@
 {% set d = block.data %}
-<section id="top" class="hero" aria-labelledby="hero-title">
-  <div class="hero__main">
-    <p class="eyebrow">{{ d.kicker }}</p>
+{% set on_home = (page is defined and page.slug == '') %}
+{% set is_vi = (locale == 'vi') %}
+<section id="top" class="hero{% if on_home %} hero--bento{% endif %}" data-xray="Block::Hero" aria-labelledby="hero-title">
+  <div class="hero__main" data-xray="WidgetA::HeroManifesto">
+    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>{{ d.kicker }}</p>
     <h1 id="hero-title">{{ d.title }}</h1>
     <p class="hero__lead">{{ d.lead }}</p>
     {% if d.sub %}<p class="hero__sub text-muted"{% if d.sub_lang %} lang="{{ d.sub_lang }}"{% endif %}>{{ d.sub }}</p>{% endif %}
@@ -10,11 +12,60 @@
       <a class="btn btn-{{ cta.style }}" href="{{ cta.href }}"{% if cta.external %} target="_blank" rel="noopener"{% endif %}>{{ cta.label }}</a>
       {% endfor %}
     </div>
+    {% if on_home %}
+    <div class="os-hero-launchers" aria-label="CrossOS quick apps">
+      <span class="os-hero-launchers__label">{{ 'Mở ứng dụng:' if is_vi else 'Open apps:' }}</span>
+      <button type="button" class="os-launch-pill" data-os-open="products"><span class="os-launch-pill__dot" style="background:#e63926"></span>Products.app</button>
+      <button type="button" class="os-launch-pill" data-os-open="scope"><span class="os-launch-pill__dot" style="background:#0ea5e9"></span>ScopeBuilder.app</button>
+      <button type="button" class="os-launch-pill" data-os-open="process"><span class="os-launch-pill__dot" style="background:#10b981"></span>Process.sh</button>
+      <button type="button" class="os-launch-pill" data-os-open="quote"><span class="os-launch-pill__dot" style="background:#f97316"></span>QuoteMail.app</button>
+    </div>
+    {% endif %}
   </div>
-  <div class="hero__aside">
-    <div class="rate">
-      <p class="eyebrow eyebrow--muted">{{ d.rate.label }}</p>
-      <p class="rate__figure"><span class="rate__amount">{{ d.rate.amount }}</span><span class="rate__unit">{{ d.rate.unit }}</span></p>
+
+  {% if on_home %}
+  {# Widget C: Kigo English Interactive Desktop Preview Widget (Priority #1 Product) #}
+  <div class="kigo-widget" data-kigo-widget data-xray="WidgetC::KigoEnglish">
+    <div class="kigo-widget__top">
+      <div class="kigo-widget__brand">
+        <img src="{{ asset('img/products/kigo-english/icon.png') }}" alt="Kigo English Corgi mascot" width="44" height="44" class="kigo-widget__icon">
+        <div>
+          <p class="kigo-widget__name">Kigo English</p>
+          <p class="kigo-widget__sub">{{ 'Học tiếng Anh cùng Corgi Kigo' if is_vi else 'Learn English with Kigo the Corgi' }}</p>
+        </div>
+      </div>
+      <span class="kigo-widget__live"><span class="kigo-widget__pulse" aria-hidden="true"></span>LIVE</span>
+    </div>
+
+    <div class="kigo-widget__screen">
+      <img data-kigo-img src="{{ asset('img/products/kigo-english/01_banh-chung.webp') }}" alt="{{ 'Minh họa bài học tiếng Anh Kigo English — Sự tích Bánh Chưng' if is_vi else 'Kigo English lesson preview — Legend of Banh Chung' }}" width="640" height="360">
+      <div class="kigo-widget__caption">
+        <span class="kigo-widget__phrase" data-kigo-phrase>"Happy New Year with Bánh Chưng!"</span>
+        <span class="kigo-widget__meta" data-kigo-meta>{{ '1.400+ giọng đọc bản ngữ' if is_vi else '1,400+ spoken voice clips' }}</span>
+      </div>
+    </div>
+
+    <div class="kigo-widget__tabs" role="group" aria-label="{{ 'Chọn bài học Kigo English' if is_vi else 'Preview Kigo English lessons' }}">
+      <button type="button" class="kigo-tab" aria-pressed="true" data-kigo-src="{{ asset('img/products/kigo-english/01_banh-chung.webp') }}" data-kigo-text='"Happy New Year with Bánh Chưng!"' data-kigo-sub="{{ 'Cổ tích Tết Việt · Kể chuyện' if is_vi else 'Vietnamese Folktale · Story' }}">{{ 'Bánh Chưng' if is_vi else 'Bánh Chưng' }}</button>
+      <button type="button" class="kigo-tab" aria-pressed="false" data-kigo-src="{{ asset('img/products/kigo-english/02_thanh-giong.webp') }}" data-kigo-text='"Saint Gióng rides the iron horse!"' data-kigo-sub="{{ 'Truyền thuyết · Từ vựng hành động' if is_vi else 'Legend · Action vocabulary' }}">{{ 'Thánh Gióng' if is_vi else 'Saint Gióng' }}</button>
+      <button type="button" class="kigo-tab" aria-pressed="false" data-kigo-src="{{ asset('img/products/kigo-english/05_phonics-zoo.webp') }}" data-kigo-text='"A is for Alligator · Phonics Zoo"' data-kigo-sub="{{ 'Phonics & 12 Con Giáp · TPR' if is_vi else 'Phonics · 12 Zodiacs & TPR' }}">Phonics</button>
+    </div>
+
+    <div class="kigo-widget__actions">
+      <button type="button" class="btn btn-primary kigo-widget__btn" data-os-ext="https://kigo.crosstechedu.com/">{{ 'Học ngay Web App' if is_vi else 'Launch Web App' }} ↗</button>
+      <button type="button" class="btn btn-secondary kigo-widget__btn" data-os-nav="{{ '/projects/kigo-english/' if is_vi else '/en/projects/kigo-english/' }}">{{ 'Chi tiết' if is_vi else 'Details' }} →</button>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="hero__aside{% if on_home %} hero__aside--bento{% endif %}">
+    <div class="rate" data-xray="WidgetB::RateCard">
+      <div class="rate__top">
+        <div>
+          <p class="eyebrow eyebrow--muted">{{ d.rate.label }}</p>
+          <p class="rate__figure"><span class="rate__amount">{{ d.rate.amount }}</span><span class="rate__unit">{{ d.rate.unit }}</span></p>
+        </div>
+      </div>
       <p class="rate__note">{{ d.rate.note }}</p>
       {% if d.rate.options %}
       <ul class="rate__options">
@@ -27,7 +78,7 @@
       </ul>
       {% endif %}
     </div>
-    <dl class="stats">
+    <dl class="stats" data-xray="WidgetD::Metrics">
       {% for s in d.stats %}
       <div class="stat"><dt>{{ s.value|nl2br }}</dt><dd class="text-muted">{{ s.label }}</dd></div>
       {% endfor %}

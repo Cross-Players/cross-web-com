@@ -58,6 +58,22 @@
         "more": {"label": "Xem thêm sản phẩm", "href": "/projects/"},
         "items": [
           {
+            "name": "Kigo English",
+            "featured": true,
+            "badge": "Sản phẩm nổi bật · Web & Google Play",
+            "icon": "img/products/kigo-english/icon.png",
+            "cover": "img/products/kigo-english/cover.webp",
+            "page": "/projects/kigo-english/",
+            "tagline": "Học tiếng Anh tự nhiên cùng chú chó Corgi Kigo qua cổ tích Việt & 12 Con Giáp",
+            "publisher": "Cross Tech Edu",
+            "body": "Ứng dụng học tiếng Anh cho trẻ em với hơn 1.400 giọng đọc chuẩn, truyện cổ tích & lịch sử Việt Nam (Bánh Chưng, Thánh Gióng, Con Rồng Cháu Tiên), ghép hình 12 Con Giáp, Phonics và vận động TPR. Chạy trực tiếp trên Web và Google Play.",
+            "tags": [
+              "Đang chạy trên Web",
+              "Google Play",
+              "EdTech · Flutter"
+            ]
+          },
+          {
             "name": "Kigo",
             "icon": "img/products/famhub/icon.png",
             "cover": "img/products/famhub/cover-kigo.webp",
@@ -76,6 +92,30 @@
                 "lang": "en",
                 "url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
               }
+            ]
+          },
+          {
+            "name": "FaceFind",
+            "cover": "img/articles/facefind.jpg",
+            "page": "/projects/face-find/",
+            "tagline": "Tìm ảnh sự kiện bằng một tấm selfie, không cần cài app",
+            "publisher": "Cross Tech Edu",
+            "body": "Ban tổ chức dán link folder Google Drive và đưa mã QR. Khách chụp selfie trên trình duyệt rồi xem, tải ngay đúng những bức ảnh có mình.",
+            "tags": [
+              "Đang chạy trên Web",
+              "AI · Nhận diện khuôn mặt"
+            ]
+          },
+          {
+            "name": "Fast Notes",
+            "cover": "img/products/fast-notes-cover.webp",
+            "page": "/projects/fast-notes/",
+            "tagline": "Dán tin nhắn Zalo, Messenger — AI tự tách lịch hẹn & âm lịch",
+            "publisher": "Cross Tech Edu",
+            "body": "Chụp tờ thông báo, dán tin nhắn hoặc nói một câu: Fast Notes tự tạo lịch hẹn, lời nhắc, danh bạ và đổi lịch âm ngay trên điện thoại không cần mạng.",
+            "tags": [
+              "App Store · On-device AI",
+              "Tiện ích · iPhone"
             ]
           },
           {

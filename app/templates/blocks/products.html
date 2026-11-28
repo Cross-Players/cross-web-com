@@ -1,17 +1,16 @@
 {# Flip cards: front face = App Store, back face = Google Play.
    Flipping is pure CSS (a visually hidden checkbox + <label>), so it works
    without JavaScript and from the keyboard (Tab to the card's toggle, Space).
-   A product not on the stores yet has `page` instead: one face linking to it.
-   A web app is a store entry with `"store": "web"`: one face, opens in a new tab.
-   `more` ({label, href}) adds a link below the grid, e.g. to /projects/. #}
+   A product with `page` links internally to its SEO landing page.
+   A product with `featured: true` spans full width at the top of the grid. #}
 {% set d = block.data %}
 {% set store_names = {'app_store': 'App Store', 'google_play': 'Google Play', 'web': 'Web app'} %}
-<section id="{{ d.id }}" class="section" aria-labelledby="{{ d.id }}-title">
+<section id="{{ d.id }}" class="section" data-xray="Block::Products" aria-labelledby="{{ d.id }}-title">
   {% include "blocks/_section_head.html" %}
   <ul class="product-grid">
     {% for p in d['items'] %}
     {% set flip_id = 'flip-' ~ loop.index %}
-    <li class="product">
+    <li class="product{% if p.featured %} product--featured{% endif %}">
       {% if p.stores|length > 1 %}<input class="product__toggle" type="checkbox" id="{{ flip_id }}" aria-label="{{ d.ui.flip_label|replace('{name}', p.name) }}">{% endif %}
       <div class="product__card">
         {% for s in p.stores or [{'url': p.page, 'app_name': p.tagline}] %}
@@ -22,6 +21,7 @@
             <span class="product__cover"><img src="{{ asset(p.cover) }}" alt="{{ d.ui.cover_alt|replace('{name}', p.name) }}" width="960" height="480" loading="lazy" decoding="async"></span>
             {% endif %}
             <span class="product__content">
+              {% if p.badge and loop.first %}<span class="product__badge">{{ p.badge }}</span>{% endif %}
               <span class="product__head">
                 {% if p.icon %}<img class="product__icon" src="{{ asset(p.icon) }}" alt="{{ d.ui.icon_alt|replace('{name}', p.name) }}" width="128" height="128" loading="lazy" decoding="async">{% endif %}
                 <span>
@@ -45,7 +45,7 @@
                 {% for t in p.tags %}<span class="tag tag-neutral">{{ t }}</span>{% endfor %}
               </span>
               {% if store %}<span class="product__cta">{{ d.ui.open_web if s.store == 'web' else d.ui.open_in|replace('{store}', store) }} <span aria-hidden="true">↗</span><span class="sr-only"> {{ d.ui.new_tab }}</span></span>
-              {% else %}<span class="product__cta">{{ d.ui.open_page }}</span>{% endif %}
+              {% else %}<span class="product__cta">{{ d.ui.open_page }} <span aria-hidden="true">→</span></span>{% endif %}
             </span>
           </a>
           {% if store and p.stores|length > 1 %}<label class="product__flip" for="{{ flip_id }}" aria-hidden="true">

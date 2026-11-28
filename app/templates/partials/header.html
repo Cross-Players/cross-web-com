@@ -1,28 +1,45 @@
 {% set on_home = page is defined and page.slug == '' %}
-<header class="site-header">
-  <a class="brand" href="{{ home_url(locale) }}" aria-label="{{ site.ui.home_label }}">
-    <img src="{{ asset(site.brand.logo) }}" alt="{{ site.brand.name }}" width="{{ site.brand.logo_width }}" height="{{ site.brand.logo_height }}">
-    <span>{{ site.brand.wordmark }}<span class="brand__dot">.</span></span>
-  </a>
-  <nav class="site-nav" aria-label="{{ site.ui.menu_label }}">
-    <ul>
-      {% for item in site.nav %}
-      <li><a href="{{ section_link(item.href, locale, on_home) }}">{{ item.label }}</a></li>
-      {% endfor %}
-    </ul>
-  </nav>
-  <div class="header-actions">
-    <nav class="lang-switch" aria-label="{{ site.ui.language_label }}">
-      {% set langs = alternates if alternates is defined else {'vi': home_url('vi'), 'en': home_url('en')} %}
-      {% for loc, path in langs.items() %}
-      {% if not loop.first %}<span class="lang-switch__sep"> / </span>{% endif %}
-      {% if loc == locale %}
-      <span aria-current="page" lang="{{ loc }}">{{ loc|upper }}</span>
-      {% else %}
-      <a href="{{ path }}" hreflang="{{ loc }}" lang="{{ loc }}">{{ loc|upper }}</a>
-      {% endif %}
-      {% endfor %}
+<header class="site-header" data-xray="OS::MenuBar">
+  <div class="site-header__inner">
+    <a class="brand" href="{{ home_url(locale) }}" aria-label="{{ site.ui.home_label }}">
+      <img src="{{ asset(site.brand.logo) }}" alt="{{ site.brand.name }}" width="{{ site.brand.logo_width }}" height="{{ site.brand.logo_height }}">
+      <span>{{ site.brand.wordmark }}<span class="brand__dot">.</span></span>
+    </a>
+    <span class="os-menubar-app" id="os-active-app" aria-hidden="true">CrossOS</span>
+    <nav class="site-nav" aria-label="{{ site.ui.menu_label }}">
+      <ul>
+        {% for item in site.nav %}
+        <li><a href="{{ section_link(item.href, locale, on_home) }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
     </nav>
-    <a class="btn btn-primary" href="{{ section_link(site.header_cta.href, locale, on_home) }}">{{ site.header_cta.label }}</a>
+    <div class="header-actions">
+      <button type="button" class="os-tool-btn" data-spotlight-open aria-label="{{ site.ui.search_label }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button type="button" class="os-tool-btn os-tool-btn--icon os-tool-btn--sfx" data-sfx-toggle aria-label="{{ 'Bật / Tắt âm thanh giao diện' if locale == 'vi' else 'Toggle UI sound effects' }}" aria-pressed="true" title="SFX">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <button type="button" class="os-tool-btn os-tool-btn--icon" data-theme-toggle aria-label="{{ site.ui.theme_toggle }}" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="os-tool-btn os-tool-btn--icon os-tool-btn--xray" data-xray-toggle aria-label="{{ site.ui.xray_toggle }}" aria-pressed="false" title="X-Ray Blueprint">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+      </button>
+      <nav class="lang-switch" aria-label="{{ site.ui.language_label }}">
+        {% set langs = alternates if alternates is defined else {'vi': home_url('vi'), 'en': home_url('en')} %}
+        {% for loc, path in langs.items() %}
+        {% if not loop.first %}<span class="lang-switch__sep"> / </span>{% endif %}
+        {% if loc == locale %}
+        <span aria-current="page" lang="{{ loc }}">{{ loc|upper }}</span>
+        {% else %}
+        <a href="{{ path }}" hreflang="{{ loc }}" lang="{{ loc }}">{{ loc|upper }}</a>
+        {% endif %}
+        {% endfor %}
+      </nav>
+      <span class="os-clock" id="os-clock" aria-hidden="true">--:--</span>
+      <a class="btn btn-primary" href="{{ section_link(site.header_cta.href, locale, on_home) }}">{{ site.header_cta.label }}</a>
+    </div>
   </div>
 </header>

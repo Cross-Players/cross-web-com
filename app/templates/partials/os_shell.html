@@ -1,0 +1,298 @@
+{# CrossOS macOS Shell: Floating Dock + Draggable macOS App Windows (Desktop) / iOS Sheets (Mobile).
+   Uses zero <h1..h6> tags and zero external <a> links so page SEO budgets (headings <= 30,
+   external links <= 20, unique anchor text) stay 100% intact on every route. #}
+{% set is_vi = (locale == 'vi') %}
+{% set on_home = (page is defined and page.slug == '') %}
+
+{# ─── Draggable macOS App Windows ─── #}
+<div class="os-windows-layer" id="os-windows" aria-live="polite">
+
+  {# 1. Products & Kigo English Window #}
+  <section class="os-win" data-os-window="products" data-default-x="90" data-default-y="68" data-default-w="780" data-default-h="560" hidden role="dialog" aria-label="{{ 'Kigo English & Sản phẩm — Products.app' if is_vi else 'Kigo English & Products — Products.app' }}">
+    <div class="os-win__bar" data-os-drag>
+      <div class="os-lights">
+        <button type="button" class="os-light os-light--close" data-os-close="products" aria-label="Close"></button>
+        <button type="button" class="os-light os-light--min" data-os-min="products" aria-label="Minimize"></button>
+        <button type="button" class="os-light os-light--max" data-os-max="products" aria-label="Maximize"></button>
+      </div>
+      <div class="os-win__title"><span class="os-win__dot" style="background:#e63926"></span><span>Products.app · {{ 'Kigo English & Sản phẩm' if is_vi else 'Kigo English & Products' }}</span></div>
+      <div class="os-win__z" data-os-z>z:60</div>
+    </div>
+    <div class="os-win__body">
+      <div class="os-app-banner os-app-banner--kigo">
+        <img src="{{ asset('img/products/kigo-english/icon.png') }}" alt="Kigo English Corgi icon" width="72" height="72" class="os-app-banner__icon" loading="lazy">
+        <div class="os-app-banner__copy">
+          <span class="os-pill os-pill--hot">{{ 'Ưu tiên #1 · EdTech Web & Android' if is_vi else 'Featured #1 · EdTech Web & Android' }}</span>
+          <p class="os-app-title">Kigo English — {{ 'Học tiếng Anh cùng Corgi Kigo' if is_vi else 'Learn English with Kigo the Corgi' }}</p>
+          <p class="os-app-desc">{{ '1.400+ giọng đọc chuẩn, truyện cổ tích Việt Nam (Bánh Chưng, Thánh Gióng, Con Rồng Cháu Tiên), ghép hình 12 Con Giáp, Phonics & vận động TPR.' if is_vi else '1,400+ spoken English clips, Vietnamese folktales, 12-Zodiac puzzles, Phonics & TPR movement songs on Web and Google Play.' }}</p>
+          <div class="os-app-actions">
+            <button type="button" class="btn btn-primary" data-os-nav="{{ '/projects/kigo-english/' if is_vi else '/en/projects/kigo-english/' }}">{{ 'Xem trang Kigo English' if is_vi else 'Explore Kigo English' }} →</button>
+            <button type="button" class="btn btn-secondary" data-os-ext="https://kigo.crosstechedu.com/">{{ 'Mở Web App ngay' if is_vi else 'Launch Web App' }} ↗</button>
+            {% if on_home or (page is defined and 'kigo-english' in page.slug) %}
+            <button type="button" class="btn btn-secondary" data-os-ext="https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish">Google Play ↗</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <p class="os-section-label">{{ 'Các sản phẩm nổi bật khác của Cross Tech Edu' if is_vi else 'More flagship products by Cross Tech Edu' }}</p>
+      <div class="os-mini-grid">
+        <button type="button" class="os-mini-card" data-os-nav="{{ '/projects/kigo/' if is_vi else '/projects/fam-hub/' }}">
+          <span class="os-mini-card__tag">iOS · Family</span>
+          <strong>{{ 'Kigo (FamHub)' if is_vi else 'FamHub' }}</strong>
+          <span>{{ '3 vùng an toàn, check-in 1 chạm & giao việc cho con.' if is_vi else '3 safe zones, one-tap check-ins & daily kids tasks.' }}</span>
+        </button>
+        <button type="button" class="os-mini-card" data-os-nav="/projects/face-find/">
+          <span class="os-mini-card__tag">Web · AI</span>
+          <strong>FaceFind</strong>
+          <span>{{ 'Chụp 1 tấm selfie để tìm ảnh sự kiện trên Google Drive.' if is_vi else 'Find event photos from Google Drive with one selfie.' }}</span>
+        </button>
+        <button type="button" class="os-mini-card" data-os-nav="/projects/fast-notes/">
+          <span class="os-mini-card__tag">iOS · On-Device AI</span>
+          <strong>Fast Notes</strong>
+          <span>{{ 'Dán tin nhắn Zalo/Messenger, tự tách lịch hẹn & âm lịch.' if is_vi else 'Paste chat messages to extract events & reminders offline.' }}</span>
+        </button>
+        <button type="button" class="os-mini-card" data-os-nav="/projects/gplx/">
+          <span class="os-mini-card__tag">iOS · EdTech</span>
+          <strong>GPLX</strong>
+          <span>{{ '600 câu hỏi ôn thi bằng lái xe, 15 hạng bằng, không quảng cáo.' if is_vi else '600 driving theory questions across 15 classes, ad-free.' }}</span>
+        </button>
+      </div>
+      <div class="os-win__foot">
+        <button type="button" class="btn btn-secondary" data-os-nav="{{ '/projects/' if is_vi else '/en/projects/' }}">{{ 'Xem toàn bộ 10 sản phẩm' if is_vi else 'View all 10 products' }} →</button>
+        <button type="button" class="btn btn-primary" data-os-open="scope">{{ 'Ước tính chi phí làm app tương tự' if is_vi else 'Estimate a similar app' }}</button>
+      </div>
+    </div>
+  </section>
+
+  {# 2. ScopeBuilder Window #}
+  <section class="os-win" data-os-window="scope" data-default-x="150" data-default-y="86" data-default-w="760" data-default-h="540" hidden role="dialog" aria-label="ScopeBuilder.app">
+    <div class="os-win__bar" data-os-drag>
+      <div class="os-lights">
+        <button type="button" class="os-light os-light--close" data-os-close="scope" aria-label="Close"></button>
+        <button type="button" class="os-light os-light--min" data-os-min="scope" aria-label="Minimize"></button>
+        <button type="button" class="os-light os-light--max" data-os-max="scope" aria-label="Maximize"></button>
+      </div>
+      <div class="os-win__title"><span class="os-win__dot" style="background:#0ea5e9"></span><span>ScopeBuilder.app · {{ 'Ước lượng MVP & Báo giá SME' if is_vi else 'MVP Scope & SME Estimator' }}</span></div>
+      <div class="os-win__z" data-os-z>z:60</div>
+    </div>
+    <div class="os-win__body" data-scope-estimator data-unit="{{ 'triệu đ' if is_vi else 'USD' }}" data-week-unit="{{ 'tuần' if is_vi else 'weeks' }}" data-sprint-tpl="{{ '{n} sprint (2 tuần)' if is_vi else '{n} two-week sprints' }}" data-fmt="{{ 'vi' if is_vi else 'en' }}">
+      <p class="os-app-title">{{ 'Cấu hình sản phẩm của bạn' if is_vi else 'Configure your MVP product scope' }}</p>
+      <p class="os-app-desc">{{ 'Không phí ẩn, không phí khởi tạo — nhận phạm vi công việc & báo giá chốt trong 48 giờ.' if is_vi else 'Zero hidden or setup fees — receive a concrete scope and fixed quote within 48 hours.' }}</p>
+
+      <p class="scope-label">{{ '1. Chọn nền tảng' if is_vi else '1. Choose platform' }}</p>
+      <div class="scope-platforms" role="group">
+        {% if is_vi %}
+        <button type="button" class="scope-pill" data-platform="web" data-label="Web App / ERP" data-min-w="3" data-max-w="5" data-min-b="6" data-max-b="18" aria-pressed="false">Web App / ERP<small>3–5 tuần cơ bản</small></button>
+        <button type="button" class="scope-pill" data-platform="mobile" data-label="Mobile App (Flutter)" data-min-w="5" data-max-w="8" data-min-b="25" data-max-b="45" aria-pressed="true">Mobile App (Flutter)<small>iOS & Android 1 codebase</small></button>
+        <button type="button" class="scope-pill" data-platform="ecosystem" data-label="Hệ sinh thái + AI" data-min-w="7" data-max-w="11" data-min-b="40" data-max-b="75" aria-pressed="false">Hệ sinh thái + AI<small>Web + Mobile + Backend</small></button>
+        {% else %}
+        <button type="button" class="scope-pill" data-platform="web" data-label="Web App / ERP" data-min-w="3" data-max-w="5" data-min-b="230" data-max-b="700" aria-pressed="false">Web App / ERP<small>3–5 weeks base</small></button>
+        <button type="button" class="scope-pill" data-platform="mobile" data-label="Mobile App (Flutter)" data-min-w="5" data-max-w="8" data-min-b="1150" data-max-b="2200" aria-pressed="true">Mobile App (Flutter)<small>iOS & Android 1 codebase</small></button>
+        <button type="button" class="scope-pill" data-platform="ecosystem" data-label="Full Ecosystem + AI" data-min-w="7" data-max-w="11" data-min-b="1800" data-max-b="3500" aria-pressed="false">Full Ecosystem + AI<small>Web + Mobile + Backend</small></button>
+        {% endif %}
+      </div>
+
+      <p class="scope-label">{{ '2. Chọn module bổ sung' if is_vi else '2. Select optional modules' }}</p>
+      <div class="scope-modules" role="group">
+        {% if is_vi %}
+        <button type="button" class="scope-chip" data-w="1" data-min-b="4" data-max-b="8" aria-pressed="true">UI/UX Figma</button>
+        <button type="button" class="scope-chip" data-w="1" data-min-b="4" data-max-b="7" aria-pressed="true">Đăng nhập & phân quyền</button>
+        <button type="button" class="scope-chip" data-w="2" data-min-b="8" data-max-b="16" aria-pressed="false">Admin Dashboard</button>
+        <button type="button" class="scope-chip" data-w="2" data-min-b="10" data-max-b="22" aria-pressed="false">Tích hợp AI / RAG</button>
+        <button type="button" class="scope-chip" data-w="1" data-min-b="5" data-max-b="10" aria-pressed="false">Thanh toán / Subscription</button>
+        <button type="button" class="scope-chip" data-w="1" data-min-b="3" data-max-b="6" aria-pressed="true">Publish App Store & Play</button>
+        {% else %}
+        <button type="button" class="scope-chip" data-w="1" data-min-b="180" data-max-b="350" aria-pressed="true">UI/UX Figma</button>
+        <button type="button" class="scope-chip" data-w="1" data-min-b="180" data-max-b="320" aria-pressed="true">Auth & Roles</button>
+        <button type="button" class="scope-chip" data-w="2" data-min-b="350" data-max-b="700" aria-pressed="false">Admin Dashboard</button>
+        <button type="button" class="scope-chip" data-w="2" data-min-b="450" data-max-b="950" aria-pressed="false">AI / RAG Integration</button>
+        <button type="button" class="scope-chip" data-w="1" data-min-b="220" data-max-b="450" aria-pressed="false">Payments & Billing</button>
+        <button type="button" class="scope-chip" data-w="1" data-min-b="140" data-max-b="280" aria-pressed="true">Store Publishing</button>
+        {% endif %}
+      </div>
+
+      <div class="os-scope-summary">
+        <div>
+          <span class="scope-result__k">{{ 'Ngân sách tham khảo' if is_vi else 'Indicative budget' }}</span>
+          <strong class="scope-result__v scope-result__v--accent" data-scope-budget>{{ '36–66 triệu đ' if is_vi else '1,650–3,150 USD' }}</strong>
+        </div>
+        <div>
+          <span class="scope-result__k">{{ 'Thời gian dự kiến' if is_vi else 'Estimated timeline' }}</span>
+          <strong class="scope-result__v" data-scope-weeks>{{ '7–11 tuần' if is_vi else '7–11 weeks' }}</strong>
+        </div>
+        <div>
+          <span class="scope-result__k">{{ 'Nhịp bàn giao' if is_vi else 'Delivery cadence' }}</span>
+          <strong class="scope-result__v" data-scope-sprints>{{ '4 sprint (2 tuần)' if is_vi else '4 two-week sprints' }}</strong>
+        </div>
+      </div>
+
+      <div class="os-win__foot">
+        <button type="button" class="btn btn-secondary" data-os-nav="{{ '/bang-gia/' if is_vi else '/en/pricing-sme/' }}">{{ 'Xem bảng giá chi tiết' if is_vi else 'See detailed pricing' }}</button>
+        <button type="button" class="btn btn-primary" data-os-send-quote>{{ 'Chuyển sang QuoteMail.app' if is_vi else 'Send to QuoteMail.app' }} →</button>
+      </div>
+    </div>
+  </section>
+
+  {# 3. Capabilities Window #}
+  <section class="os-win" data-os-window="capabilities" data-default-x="210" data-default-y="74" data-default-w="740" data-default-h="520" hidden role="dialog" aria-label="Capabilities.app">
+    <div class="os-win__bar" data-os-drag>
+      <div class="os-lights">
+        <button type="button" class="os-light os-light--close" data-os-close="capabilities" aria-label="Close"></button>
+        <button type="button" class="os-light os-light--min" data-os-min="capabilities" aria-label="Minimize"></button>
+        <button type="button" class="os-light os-light--max" data-os-max="capabilities" aria-label="Maximize"></button>
+      </div>
+      <div class="os-win__title"><span class="os-win__dot" style="background:#10b981"></span><span>Capabilities.app · {{ '9 Mảng Kỹ Thuật Chuyên Sâu' if is_vi else '9 Engineering Capabilities' }}</span></div>
+      <div class="os-win__z" data-os-z>z:60</div>
+    </div>
+    <div class="os-win__body">
+      <p class="os-app-title">{{ 'Một đội ngũ product-first cho cả sản phẩm lẫn outsourcing' if is_vi else 'One product-first engineering team across 9 core disciplines' }}</p>
+      <p class="os-app-desc">{{ 'Thuê trọn gói theo sản phẩm hoặc dedicated developer full-time 160h/tháng, bảo hành code 12 tháng.' if is_vi else 'Fixed-scope turnkey delivery or full-time 160h/month dedicated developers with 12-month warranty.' }}</p>
+      <div class="os-cap-grid">
+        {% set caps = [
+          ('01', 'Web Development', 'Next.js, React, Flask, Laravel — từ website giới thiệu tới ERP nội bộ.' if is_vi else 'Next.js, React, Flask, Laravel — from landing pages to multi-role ERPs.'),
+          ('02', 'Mobile App', 'Flutter & React Native — 1 codebase cho iOS/Android, hỗ trợ publish store.' if is_vi else 'Flutter & React Native — single codebase for iOS & Android with store submission.'),
+          ('03', 'Backend & API', 'Node.js, Go, .NET, Python, PostgreSQL — REST/GraphQL kèm tài liệu API.' if is_vi else 'Node.js, Go, .NET, Python, PostgreSQL — REST/GraphQL with full API docs.'),
+          ('04', 'AI / RAG & Data', 'Tích hợp LLM, RAG dữ liệu doanh nghiệp, chatbot Zalo OA & dashboard.' if is_vi else 'LLM integration, internal RAG pipelines, chatbots & analytics dashboards.'),
+          ('05', 'UI/UX Design', 'Figma, Design System & clickable prototype trước khi viết dòng code đầu.' if is_vi else 'Figma design systems and clickable prototypes before writing code.'),
+          ('06', 'DevOps & Cloud', 'AWS, GCP, Docker, Kubernetes, CI/CD & tối ưu chi phí vận hành.' if is_vi else 'AWS, GCP, Docker, Kubernetes, CI/CD & cloud cost optimization.'),
+          ('07', 'QA / Testing', 'Test thủ công & tự động chặn merge, báo cáo kiểm thử sau mỗi sprint.' if is_vi else 'Manual & automated QA gates with sprint quality reports.'),
+          ('08', 'Dedicated Team', 'Nhân sự làm theo giờ JST/KST/CET, miễn phí PM & QA từ 3 dev.' if is_vi else 'Dedicated devs in JST/KST/CET time zones, free PM & QA from 3 devs.'),
+          ('09', 'Bảo trì & SLA' if is_vi else 'Maintenance & SLA', 'Phản hồi trong 4 giờ, hotfix trong ngày, hỗ trợ vận hành 24/7.' if is_vi else '4-hour response SLA, same-day hotfixes, optional 24/7 on-call.')
+        ] %}
+        {% for num, title, desc in caps %}
+        <div class="os-cap-item">
+          <span class="os-cap-num">{{ num }}</span>
+          <strong>{{ title }}</strong>
+          <span>{{ desc }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="os-win__foot">
+        <button type="button" class="btn btn-secondary" data-os-open="process">{{ 'Chạy thử quy trình Process.sh' if is_vi else 'Run Process.sh pipeline' }}</button>
+        <button type="button" class="btn btn-primary" data-os-open="scope">{{ 'Ước lượng dự án ngay' if is_vi else 'Estimate project now' }}</button>
+      </div>
+    </div>
+  </section>
+
+  {# 4. Process.sh Interactive Terminal Window #}
+  <section class="os-win os-win--terminal" data-os-window="process" data-default-x="170" data-default-y="96" data-default-w="740" data-default-h="500" hidden role="dialog" aria-label="Process.sh">
+    <div class="os-win__bar" data-os-drag>
+      <div class="os-lights">
+        <button type="button" class="os-light os-light--close" data-os-close="process" aria-label="Close"></button>
+        <button type="button" class="os-light os-light--min" data-os-min="process" aria-label="Minimize"></button>
+        <button type="button" class="os-light os-light--max" data-os-max="process" aria-label="Maximize"></button>
+      </div>
+      <div class="os-win__title"><span class="os-win__dot" style="background:#34d399"></span><span>Process.sh — crosstech@hanoi:~/product-pipeline</span></div>
+      <div class="os-win__z" data-os-z>z:60</div>
+    </div>
+    <div class="os-win__body os-term" data-term-locale="{{ locale }}">
+      <div class="os-term__head">
+        <div>
+          <p class="os-term__prompt">crosstech@hanoi:~/product-pipeline · zsh</p>
+          <p class="os-term__sub">{{ '5 bước đưa ý tưởng thành sản phẩm chạy thật trên Web, App Store & Google Play.' if is_vi else '5 deterministic steps from first brief to Web, App Store & Google Play launch.' }}</p>
+        </div>
+        <button type="button" class="os-term__run" data-term-run>▶ {{ 'Chạy ./launch-product.sh' if is_vi else 'Run ./launch-product.sh' }}</button>
+      </div>
+      <div class="os-term__steps">
+        <div class="os-term__step" data-term-step="0"><span>01</span><strong>{{ 'Tư vấn & báo giá (48h)' if is_vi else 'Consult & Quote (48h)' }}</strong></div>
+        <div class="os-term__step" data-term-step="1"><span>02</span><strong>{{ 'Chốt scope & hợp đồng (3 ngày)' if is_vi else 'Scope & Contract (3d)' }}</strong></div>
+        <div class="os-term__step" data-term-step="2"><span>03</span><strong>{{ 'Sprint 2 tuần lên staging' if is_vi else '2-Week Staging Sprints' }}</strong></div>
+        <div class="os-term__step" data-term-step="3"><span>04</span><strong>{{ 'QA & bàn giao source (1 tuần)' if is_vi else 'QA & Handover (1w)' }}</strong></div>
+        <div class="os-term__step" data-term-step="4"><span>05</span><strong>{{ 'Bảo hành 12 tháng' if is_vi else '12-Month Warranty' }}</strong></div>
+      </div>
+      <pre class="os-term__log" data-term-log>$ ./launch-product.sh --studio crosstech-edu --warranty 12m
+{{ '# Bấm "Chạy ./launch-product.sh" để xem mô phỏng quy trình bàn giao thực tế...' if is_vi else '# Click "Run ./launch-product.sh" to simulate our 5-step delivery pipeline...' }}</pre>
+    </div>
+  </section>
+
+  {# 5. QuoteMail Compose Window #}
+  <section class="os-win" data-os-window="quote" data-default-x="230" data-default-y="88" data-default-w="680" data-default-h="520" hidden role="dialog" aria-label="QuoteMail.app">
+    <div class="os-win__bar" data-os-drag>
+      <div class="os-lights">
+        <button type="button" class="os-light os-light--close" data-os-close="quote" aria-label="Close"></button>
+        <button type="button" class="os-light os-light--min" data-os-min="quote" aria-label="Minimize"></button>
+        <button type="button" class="os-light os-light--max" data-os-max="quote" aria-label="Maximize"></button>
+      </div>
+      <div class="os-win__title"><span class="os-win__dot" style="background:#e63926"></span><span>QuoteMail.app · {{ 'Nhận báo giá trong 48 giờ' if is_vi else '48-Hour Product Quote' }}</span></div>
+      <div class="os-win__z" data-os-z>z:60</div>
+    </div>
+    <div class="os-win__body">
+      <div class="os-mail-meta">
+        <div><span>{{ 'Gửi tới' if is_vi else 'To' }}:</span><strong>{{ site.contact.email }}</strong></div>
+        <div><span>{{ 'Hotline' if is_vi else 'Phone' }}:</span><strong>{{ site.contact.phone_display }}</strong></div>
+      </div>
+      <label class="os-field">
+        <span>{{ 'Tiêu đề yêu cầu' if is_vi else 'Subject' }}</span>
+        <input type="text" id="os-quote-subject" value="{{ 'Yêu cầu báo giá sản phẩm 48h — Cross Tech Edu' if is_vi else '48h Product Quote Request — Cross Tech Edu' }}">
+      </label>
+      <label class="os-field">
+        <span>{{ 'Mô tả ý tưởng / cấu hình từ ScopeBuilder' if is_vi else 'Product brief / ScopeBuilder summary' }}</span>
+        <textarea id="os-quote-body" rows="5" placeholder="{{ 'Mô tả ngắn sản phẩm bạn muốn xây dựng, mốc thời gian và mục tiêu...' if is_vi else 'Describe your product goals, target timeline and key features...' }}"></textarea>
+      </label>
+      <div class="os-mail-zalo">
+        <img src="{{ asset(site.contact.zalo_qr) }}" alt="Zalo QR Cross Tech Edu" width="76" height="76" loading="lazy">
+        <div>
+          <strong>{{ 'Hoặc chat trực tiếp qua Zalo công ty' if is_vi else 'Or chat directly via Company Zalo' }}</strong>
+          <p class="text-muted">{{ 'Quét mã QR hoặc mở Zalo để trao đổi trực tiếp với tech lead tại Hà Nội.' if is_vi else 'Scan QR or open Zalo to talk directly with our Hanoi engineering leads.' }}</p>
+        </div>
+        <button type="button" class="btn btn-secondary" data-os-ext="{{ site.contact.zalo_url }}">Zalo ↗</button>
+      </div>
+      <div class="os-win__foot">
+        <button type="button" class="btn btn-secondary" data-os-copy-email="{{ site.contact.email }}">{{ 'Copy Email' if is_vi else 'Copy Email' }}</button>
+        <button type="button" class="btn btn-primary" data-os-mailto="{{ site.contact.email }}">{{ 'Mở ứng dụng Email để gửi' if is_vi else 'Open Mail Client to Send' }} ↗</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+{# ─── Floating macOS Dock (Bottom) ─── #}
+<div class="os-dock-wrap" data-xray="OS::Dock">
+  <nav class="os-dock" id="os-dock" aria-label="CrossOS Dock">
+    <button type="button" class="os-dock__item" data-os-desktop data-tooltip="{{ 'Desktop (Thu gọn cửa sổ)' if is_vi else 'Desktop (Minimize all)' }}" aria-label="Desktop">
+      <span class="os-dock__icon os-dock__icon--desktop">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      <span class="os-dock__dot"></span>
+    </button>
+    <span class="os-dock__sep" aria-hidden="true"></span>
+    <button type="button" class="os-dock__item" data-os-open="products" data-tooltip="Products.app · Kigo English" aria-label="Products.app">
+      <span class="os-dock__icon os-dock__icon--products">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 17 9 5 9-5"/><path d="m3 12 9 5 9-5"/></svg>
+      </span>
+      <span class="os-dock__dot"></span>
+    </button>
+    <button type="button" class="os-dock__item" data-os-open="scope" data-tooltip="ScopeBuilder.app · {{ 'Báo giá MVP' if is_vi else 'MVP Estimator' }}" aria-label="ScopeBuilder.app">
+      <span class="os-dock__icon os-dock__icon--scope">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
+      </span>
+      <span class="os-dock__dot"></span>
+    </button>
+    <button type="button" class="os-dock__item" data-os-open="capabilities" data-tooltip="Capabilities.app · {{ '9 Dịch vụ' if is_vi else '9 Services' }}" aria-label="Capabilities.app">
+      <span class="os-dock__icon os-dock__icon--cap">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 5h3M1 9h3m-3 5h3"/></svg>
+      </span>
+      <span class="os-dock__dot"></span>
+    </button>
+    <button type="button" class="os-dock__item" data-os-open="process" data-tooltip="Process.sh · {{ 'Terminal Quy trình' if is_vi else 'Delivery Terminal' }}" aria-label="Process.sh">
+      <span class="os-dock__icon os-dock__icon--term">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </span>
+      <span class="os-dock__dot"></span>
+    </button>
+    <button type="button" class="os-dock__item" data-os-open="quote" data-tooltip="QuoteMail.app · {{ 'Báo giá 48h' if is_vi else '48h Quote' }}" aria-label="QuoteMail.app">
+      <span class="os-dock__icon os-dock__icon--quote">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+      </span>
+      <span class="os-dock__dot"></span>
+    </button>
+    <button type="button" class="os-dock__item" data-os-nav="{{ '/blog/' if is_vi else '/en/blog/' }}" data-tooltip="Blog.app · {{ 'Bài viết AI & SME' if is_vi else 'AI & Tech Blog' }}" aria-label="Blog.app">
+      <span class="os-dock__icon os-dock__icon--blog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      </span>
+      <span class="os-dock__dot"></span>
+    </button>
+  </nav>
+</div>
+
+<div class="os-toast" id="os-toast" role="status" hidden></div>

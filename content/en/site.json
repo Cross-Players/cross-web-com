@@ -7,7 +7,12 @@
     "home_label": "Cross Tech Edu — home",
     "not_found_title": "Page not found",
     "not_found_body": "The page you are looking for does not exist or has moved.",
-    "not_found_cta": "Back to home"
+    "not_found_cta": "Back to home",
+    "theme_toggle": "Toggle Light / Dark theme",
+    "xray_toggle": "Toggle X-Ray Blueprint mode",
+    "search_label": "Quick search (Cmd+K)",
+    "search_placeholder": "Search products, services, pricing, blog posts...",
+    "search_empty": "No matching results found."
   },
   "nav": [
     {"label": "Services", "href": "#services"},
@@ -50,6 +55,7 @@
         "links": [
           {"label": "Products we built", "href": "#work"},
           {"label": "Our own products", "href": "/en/projects/"},
+          {"label": "Kigo English app", "href": "/en/projects/kigo-english/"},
           {"label": "FamHub app", "href": "/projects/fam-hub/"},
           {"label": "Our clients", "href": "#clients"},
           {"label": "About Cross Tech Edu", "href": "https://www.crosstechedu.site/about"},
