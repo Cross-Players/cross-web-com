@@ -62,8 +62,8 @@
       "permanent": true
     },
     {
-      "source": "/projects/:path*",
-      "destination": "/products/:path*",
+      "source": "/projects/(.*)",
+      "destination": "/products/$1",
       "permanent": true
     },
     {
@@ -72,8 +72,8 @@
       "permanent": true
     },
     {
-      "source": "/en/projects/:path*",
-      "destination": "/en/products/:path*",
+      "source": "/en/projects/(.*)",
+      "destination": "/en/products/$1",
       "permanent": true
     },
     {

@@ -11,13 +11,39 @@
       "type": "MobileApplication",
       "name": "Kigo English",
       "alternate_name": "Kigo English — Learn English with Kigo the Corgi",
-      "description": "An interactive kids English learning app with Kigo the Corgi featuring Vietnamese folktales, 12-zodiac sentence puzzles, phonics and TPR movement lessons.",
+      "description": "A free English learning app for kids aged 3–10 with Kigo the Corgi: Phonics and TPR video lessons, Vietnamese folktales in simple English, word games and a Cambridge Starters, Movers and Flyers path.",
       "url": "https://kigo.crosstechedu.com/",
       "category": "EducationalApplication",
       "operating_system": "Web, iOS, Android",
       "download_url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
       "price": 0,
-      "currency": "USD"
+      "currency": "USD",
+      "same_as": [
+        "https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747",
+        "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish"
+      ],
+      "image": "https://www.crosstechedu.com/static/img/products/kigo-english/og-en.jpg",
+      "screenshots": [
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_01_home.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_02_village.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_03_word-catcher.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_04_tug.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_05_mini-game.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_06_parent-corner.webp"
+      ],
+      "features": [
+        "Phonics, TPR and story video lessons",
+        "Vietnamese folktales told in simple English",
+        "Kigo Village: 5 games, 35 levels by Cambridge level",
+        "Tug-of-Words, Word Catcher and Shape Riddle games",
+        "Little Kigo games for ages 3–7",
+        "1,400+ recorded voice clips",
+        "No ads, no in-app purchases, no account needed"
+      ],
+      "ages": [
+        3,
+        10
+      ]
     }
   },
   "blocks": [
@@ -287,6 +313,41 @@
           "label": "Explore more products by Cross Tech Edu",
           "href": "/en/products/"
         }
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "faq",
+        "kicker": "FAQ",
+        "title": "What do parents ask about Kigo English?",
+        "intro": "What to know before your child starts learning English with Kigo.",
+        "items": [
+          {
+            "q": "Is Kigo English free?",
+            "a": "Yes. Kigo English is free on the Web, the App Store and Google Play, with no ads and no in-app purchases."
+          },
+          {
+            "q": "What age is Kigo English for?",
+            "a": "Children aged 3 to 10. Little Kigo games are made for ages 3–7, while Kigo Village, Tug-of-Words and the video lessons suit primary pupils aged 6–10."
+          },
+          {
+            "q": "Does it follow the Cambridge levels?",
+            "a": "Yes. Video lessons follow Cambridge Pre-A1 Starters, and Kigo Village follows a Starters → A1 Movers → A2 Flyers path, grouped by age."
+          },
+          {
+            "q": "Is Kigo English safe for children?",
+            "a": "No account is needed and learning progress stays on the device. Speech recognition runs on the device; Kigo never records or sends a child's voice. Settings and outside links sit behind a grown-ups check."
+          },
+          {
+            "q": "Which devices does it run on?",
+            "a": "In any browser at kigo.crosstechedu.com, on iPhone and iPad from the App Store, and on Android phones and tablets from Google Play."
+          },
+          {
+            "q": "How long should my child use it each day?",
+            "a": "About 10 minutes a day is enough. Lessons are short, with stars and a daily streak to build the habit, and missed words come back later for review."
+          }
+        ]
       }
     },
     {

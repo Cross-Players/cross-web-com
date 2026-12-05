@@ -184,7 +184,32 @@ def _web_application(app: dict[str, Any], app_id: str, org_id: str, locale: str)
         node["downloadUrl"] = app["download_url"]
     if "price" in app:
         node["offers"] = {"@type": "Offer", "price": app["price"], "priceCurrency": app.get("currency", "VND")}
+    if app.get("image"):
+        node["image"] = app["image"]
+    if app.get("screenshots"):
+        node["screenshot"] = app["screenshots"]
+    if app.get("features"):
+        node["featureList"] = app["features"]
+    if app.get("ages"):
+        lo, hi = app["ages"]
+        node["audience"] = {"@type": "PeopleAudience", "suggestedMinAge": lo, "suggestedMaxAge": hi}
+        node["isFamilyFriendly"] = True
     return node
+
+
+def _faq(page: Page, page_url: str) -> dict[str, Any] | None:
+    """schema.org FAQPage built from the page's ``faq`` block, if any."""
+    faq = page.block("faq")
+    if not faq or not faq.data.get("items"):
+        return None
+    return {
+        "@type": "FAQPage",
+        "@id": page_url + "#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}}
+            for q in faq.data["items"]
+        ],
+    }
 
 
 def jsonld(
@@ -213,6 +238,9 @@ def jsonld(
     graph: list[dict[str, Any]] = [organization, _website(site, site_url), webpage]
     if app:
         graph.append(_web_application(app, app_id, org_id, locale))
+    faq = _faq(page, page_url)
+    if faq:
+        graph.append(faq)
     if crumbs:
         webpage["breadcrumb"] = {"@id": page_url + "#breadcrumb"}
         graph.append(
