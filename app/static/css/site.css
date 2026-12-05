@@ -657,6 +657,18 @@ html.dark .logo-card:hover { background: #ffffff; }
 .channel__title { font-family: var(--font-heading); font-weight: 800; font-size: clamp(20px, 2.2vw, 24px); margin: 0 0 6px; color: var(--color-text); }
 .channels__note { margin: 16px 0 0; padding: 16px 20px; border-radius: var(--radius-md); background: var(--color-surface); border: var(--rule); font-size: 14px; }
 
+/* ─── FAQ ─── */
+.faq { display: grid; gap: 12px; }
+.faq__item { border: var(--rule); border-radius: var(--radius-md); background: var(--color-surface); padding: 0 22px; }
+.faq__item[open] { border-color: var(--color-accent); }
+.faq__item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; font-family: var(--font-mono); font-size: 20px; color: var(--color-accent); flex: none; }
+.faq__item[open] summary::after { content: "−"; }
+.faq__item summary:focus-visible { outline-offset: 4px; }
+.faq__item h3 { margin: 0; font-size: clamp(16px, 1.6vw, 18px); }
+.faq__item p { margin: 0 0 18px; font-size: 14.5px; max-width: 60em; }
+
 /* ─── Product Banner & App Screenshots ─── */
 .banner {
   margin: 0 0 32px; overflow: hidden;

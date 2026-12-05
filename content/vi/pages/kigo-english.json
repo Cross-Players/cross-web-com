@@ -11,13 +11,39 @@
       "type": "MobileApplication",
       "name": "Kigo English",
       "alternate_name": "Kigo English — Learn English with Kigo the Corgi",
-      "description": "Ứng dụng học tiếng Anh tự nhiên cho trẻ em cùng chú chó Corgi Kigo qua truyện cổ tích Việt Nam, trò chơi ghép hình 12 con giáp, phonics và vận động TPR.",
+      "description": "Ứng dụng học tiếng Anh miễn phí cho bé 3–10 tuổi cùng chú Corgi Kigo: video Phonics và TPR, truyện cổ tích Việt Nam bằng tiếng Anh, trò chơi từ vựng và lộ trình Cambridge Starters, Movers, Flyers.",
       "url": "https://kigo.crosstechedu.com/",
       "category": "EducationalApplication",
       "operating_system": "Web, iOS, Android",
       "download_url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
       "price": 0,
-      "currency": "VND"
+      "currency": "VND",
+      "same_as": [
+        "https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747",
+        "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish"
+      ],
+      "image": "https://www.crosstechedu.com/static/img/products/kigo-english/og.jpg",
+      "screenshots": [
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_01_home.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_02_village.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_03_word-catcher.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_04_tug.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_05_mini-game.webp",
+        "https://www.crosstechedu.com/static/img/products/kigo-english/app_06_parent-corner.webp"
+      ],
+      "features": [
+        "Video bài học Phonics, TPR và truyện",
+        "Truyện cổ tích Việt Nam bằng tiếng Anh",
+        "Làng Kigo: 5 trò chơi, 35 màn theo cấp độ Cambridge",
+        "Trò chơi Tug-of-Words, Word Catcher, Shape Riddle",
+        "Little Kigo cho bé 3–7 tuổi",
+        "Hơn 1.400 bản thu giọng đọc",
+        "Không quảng cáo, không mua trong app, không cần tài khoản"
+      ],
+      "ages": [
+        3,
+        10
+      ]
     }
   },
   "blocks": [
@@ -287,6 +313,41 @@
           "label": "Xem thêm các sản phẩm khác của Cross Tech Edu",
           "href": "/products/"
         }
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "hoi-dap",
+        "kicker": "Câu hỏi thường gặp / FAQ",
+        "title": "Phụ huynh thường hỏi gì về Kigo English?",
+        "intro": "Những điều cần biết trước khi cho bé học tiếng Anh cùng Kigo.",
+        "items": [
+          {
+            "q": "Kigo English có miễn phí không?",
+            "a": "Có. Kigo English miễn phí trên Web, App Store và Google Play, không có quảng cáo và không có mua hàng trong ứng dụng."
+          },
+          {
+            "q": "Kigo English phù hợp với bé mấy tuổi?",
+            "a": "Bé từ 3 đến 10 tuổi. Các trò chơi Little Kigo dành cho bé 3–7 tuổi, còn Làng Kigo, Tug-of-Words và video bài học phù hợp với học sinh tiểu học 6–10 tuổi."
+          },
+          {
+            "q": "Nội dung có theo chuẩn Cambridge không?",
+            "a": "Có. Video bài học bám cấp độ Cambridge Pre-A1 Starters, còn Làng Kigo đi theo lộ trình Starters → A1 Movers → A2 Flyers, phân theo từng độ tuổi."
+          },
+          {
+            "q": "Kigo English có an toàn cho trẻ không?",
+            "a": "Không cần tạo tài khoản, tiến độ học lưu ngay trên máy. Nhận dạng giọng nói chạy trên thiết bị, Kigo không ghi âm hay gửi giọng bé đi đâu. Cài đặt và liên kết ngoài nằm sau lớp kiểm tra người lớn."
+          },
+          {
+            "q": "Học Kigo English trên thiết bị nào?",
+            "a": "Trên trình duyệt tại kigo.crosstechedu.com (máy tính, máy tính bảng, điện thoại), trên iPhone và iPad qua App Store, và trên điện thoại, máy tính bảng Android qua Google Play."
+          },
+          {
+            "q": "Mỗi ngày bé nên học bao lâu?",
+            "a": "Khoảng 10 phút mỗi ngày là đủ. Mỗi bài ngắn, có sao thưởng và chuỗi ngày học để bé giữ thói quen, từ bé trả lời sai sẽ được ôn lại sau."
+          }
+        ]
       }
     },
     {

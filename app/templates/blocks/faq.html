@@ -1,0 +1,14 @@
+{# Frequently asked questions: native <details> (no JS). The same items feed
+   the page's FAQPage JSON-LD (app/seo.py). #}
+{% set d = block.data %}
+<section id="{{ d.id }}" class="section" aria-labelledby="{{ d.id }}-title">
+  {% include "blocks/_section_head.html" %}
+  <div class="faq">
+    {% for q in d['items'] %}
+    <details class="faq__item"{% if loop.first %} open{% endif %}>
+      <summary><h3>{{ q.q }}</h3></summary>
+      <p class="text-muted">{{ q.a }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>

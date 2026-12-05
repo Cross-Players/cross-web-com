@@ -385,6 +385,7 @@ def test_kigo_english_landing_page(client, path, lang, other, hub_path, currency
     assert html.count(f'href="{KIGO_ENGLISH_PLAY}" target="_blank" rel="noopener"') == 2
     assert html.count(f'href="{KIGO_ENGLISH_IOS}" target="_blank" rel="noopener"') == 2
     assert html.count('class="shot"') == 12  # 6 iPhone screens + 6 lesson topics
+    assert html.count('class="faq__item"') == 6
     assert f'hreflang="{"en" if lang == "vi" else "vi"}" href="{BASE}{other}"' in html
     graph = {n["@type"]: n for n in _jsonld(html)["@graph"]}
     app = graph["MobileApplication"]
@@ -392,6 +393,9 @@ def test_kigo_english_landing_page(client, path, lang, other, hub_path, currency
     assert app["url"] == KIGO_ENGLISH_WEB
     assert app["downloadUrl"] == KIGO_ENGLISH_PLAY
     assert app["applicationCategory"] == "EducationalApplication"
+    assert app["audience"] == {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 10}
+    assert KIGO_ENGLISH_IOS in app["sameAs"] and len(app["screenshot"]) == 6
+    assert len(graph["FAQPage"]["mainEntity"]) == 6
     assert app["offers"] == {"@type": "Offer", "price": 0, "priceCurrency": currency}
     crumbs = [i["item"] for i in graph["BreadcrumbList"]["itemListElement"]]
     assert crumbs == [f"{BASE}{'/' if lang == 'vi' else '/en/'}", BASE + hub_path, BASE + path]
