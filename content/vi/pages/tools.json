@@ -1,0 +1,51 @@
+{
+  "slug": "tools",
+  "translation_key": "tools",
+  "meta": {
+    "title": "Công cụ | Cross Tech Edu",
+    "description": "Các công cụ nội bộ Cross Tech Edu đang vận hành, trong đó có One Post - Lên Sóng để lên lịch và đăng bài lên nhiều mạng xã hội cùng lúc.",
+    "breadcrumb": "Công cụ",
+    "updated": "2026-12-05"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "Cross Tech Edu · Công cụ",
+        "title": "Các công cụ Cross Tech Edu đang dùng mỗi ngày.",
+        "lead": "Mỗi công cụ chạy trên hạ tầng riêng của Cross Tech Edu. Chọn một công cụ bên dưới để mở.",
+        "ctas": [
+          {
+            "label": "Xem danh sách công cụ",
+            "href": "#cong-cu",
+            "style": "primary"
+          }
+        ],
+        "rate": {
+          "label": "Đang hoạt động",
+          "amount": "1",
+          "unit": "công cụ",
+          "note": "Danh sách sẽ được bổ sung khi có công cụ mới."
+        }
+      }
+    },
+    {
+      "type": "channels",
+      "data": {
+        "id": "cong-cu",
+        "kicker": "Danh sách",
+        "title": "Công cụ",
+        "items": [
+          {
+            "kicker": "Mạng xã hội",
+            "title": "One Post - Lên Sóng",
+            "body": "Soạn một lần, lên lịch và đăng bài lên nhiều mạng xã hội cùng lúc.",
+            "host": "tools.crosstechedu.com/one-post",
+            "url": "https://tools.crosstechedu.com/one-post",
+            "cta": "Mở One Post"
+          }
+        ]
+      }
+    }
+  ]
+}
