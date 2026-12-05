@@ -3,7 +3,7 @@
   "translation_key": "tools",
   "meta": {
     "title": "Công cụ | Cross Tech Edu",
-    "description": "Các công cụ nội bộ Cross Tech Edu đang vận hành, trong đó có One Post - Lên Sóng để lên lịch và đăng bài lên nhiều mạng xã hội cùng lúc.",
+    "description": "Các công cụ Cross Tech Edu đang vận hành: One Post - Lên Sóng để đăng bài lên nhiều mạng xã hội cùng lúc, và FaceFind để khách sự kiện tìm ảnh của mình bằng selfie.",
     "breadcrumb": "Công cụ",
     "updated": "2026-12-05"
   },
@@ -23,7 +23,7 @@
         ],
         "rate": {
           "label": "Đang hoạt động",
-          "amount": "1",
+          "amount": "2",
           "unit": "công cụ",
           "note": "Danh sách sẽ được bổ sung khi có công cụ mới."
         }
@@ -43,6 +43,14 @@
             "host": "tools.crosstechedu.com/one-post",
             "url": "https://tools.crosstechedu.com/one-post",
             "cta": "Mở One Post"
+          },
+          {
+            "kicker": "Sự kiện",
+            "title": "FaceFind",
+            "body": "Khách sự kiện chụp một tấm selfie là thấy ngay các ảnh có mình. Chủ sự kiện chỉ cần dán link Google Drive và đưa mã QR, khách không cần cài ứng dụng.",
+            "host": "face-find.crosstechedu.com",
+            "url": "https://face-find.crosstechedu.com/",
+            "cta": "Mở FaceFind"
           }
         ]
       }
