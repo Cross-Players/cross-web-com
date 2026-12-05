@@ -1,5 +1,5 @@
 {
-  "slug": "projects/fast-notes",
+  "slug": "products/fast-notes",
   "translation_key": "fast-notes",
   "meta": {
     "title": "Fast Notes: dán tin nhắn, ra lịch hẹn | Cross Tech Edu",
@@ -28,7 +28,7 @@
           },
           {
             "label": "Chính sách bảo mật",
-            "href": "/projects/fast-notes/chinh-sach-bao-mat/",
+            "href": "/products/fast-notes/chinh-sach-bao-mat/",
             "style": "secondary"
           }
         ],

@@ -1,5 +1,5 @@
 {
-  "slug": "projects/plant-trees",
+  "slug": "products/plant-trees",
   "translation_key": "trong-cay",
   "meta": {
     "title": "Trồng Cây: chăm cây ảo, thư giãn vài phút | Cross Tech Edu",
@@ -12,7 +12,7 @@
       "name": "Trồng Cây",
       "alternate_name": "Plant Trees",
       "description": "Ứng dụng chăm cây ảo để thư giãn vài phút mỗi ngày, với âm thanh thiên nhiên và không cần tài khoản.",
-      "url": "https://www.crosstechedu.com/projects/plant-trees/",
+      "url": "https://www.crosstechedu.com/products/plant-trees/",
       "category": "LifestyleApplication",
       "operating_system": "iOS, Android"
     }
@@ -27,7 +27,7 @@
         "sub": "Cây trong ứng dụng là cây ảo. Việc đưa cây ra rừng, đối tác và sự kiện hiện là mô phỏng: chưa có cây thật nào được trồng.",
         "ctas": [
           {"label": "Xem ảnh màn hình", "href": "#anh-man-hinh", "style": "primary"},
-          {"label": "Trang hỗ trợ", "href": "/projects/plant-trees/support/", "style": "secondary"}
+          {"label": "Trang hỗ trợ", "href": "/products/plant-trees/support/", "style": "secondary"}
         ],
         "rate": {
           "label": "Trạng thái",
@@ -174,7 +174,7 @@
         "note": {
           "text": "Muốn biết ứng dụng xử lý dữ liệu của bạn thế nào?",
           "label": "Đọc chính sách quyền riêng tư",
-          "href": "/projects/plant-trees/privacy/"
+          "href": "/products/plant-trees/privacy/"
         }
       }
     },

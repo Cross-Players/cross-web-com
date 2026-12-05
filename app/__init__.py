@@ -107,8 +107,8 @@ def _register_template_helpers(app: Flask) -> None:
         home = page_path(locale, "", default)
         if locale == "vi":
             quick = [
-                ("Kigo English — Học tiếng Anh cùng Corgi Kigo", "/projects/kigo-english/", "Sản phẩm"),
-                ("Sản phẩm tự phát triển", "/projects/", "Sản phẩm"),
+                ("Kigo English — Học tiếng Anh cùng Corgi Kigo", "/products/kigo-english/", "Sản phẩm"),
+                ("Sản phẩm tự phát triển", "/products/", "Sản phẩm"),
                 ("Dịch vụ Outsourcing (9 mảng)", home + "#services", "Dịch vụ"),
                 ("Bảng giá SME & Ước lượng MVP", home + "#pricing", "Bảng giá"),
                 ("Quy trình 5 bước", home + "#process", "Quy trình"),
@@ -117,8 +117,8 @@ def _register_template_helpers(app: Flask) -> None:
             ]
         else:
             quick = [
-                ("Kigo English — Learn English with Kigo the Corgi", "/en/projects/kigo-english/", "Product"),
-                ("Our own products", "/en/projects/", "Products"),
+                ("Kigo English — Learn English with Kigo the Corgi", "/en/products/kigo-english/", "Product"),
+                ("Our own products", "/en/products/", "Products"),
                 ("Software Outsourcing Services", home + "#services", "Services"),
                 ("SME Pricing & MVP Estimator", home + "#pricing", "Pricing"),
                 ("5-Step Delivery Process", home + "#process", "Process"),
@@ -140,7 +140,7 @@ def _register_template_helpers(app: Flask) -> None:
             if href in seen:
                 continue
             seen.add(href)
-            cat = "Sản phẩm" if locale == "vi" and p.slug.startswith(("projects/", "san-pham/")) else ("Product" if p.slug.startswith(("projects/", "san-pham/")) else ("Trang" if locale == "vi" else "Page"))
+            cat = "Sản phẩm" if locale == "vi" and p.slug.startswith(("products/", "san-pham/")) else ("Product" if p.slug.startswith(("products/", "san-pham/")) else ("Trang" if locale == "vi" else "Page"))
             items.append({"t": p.meta.get("breadcrumb") or p.meta.get("title", p.slug), "u": href, "c": cat})
         for a in repo.list_articles(locale)[:25]:
             href = blog_path(locale, default, a.slug)

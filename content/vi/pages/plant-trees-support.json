@@ -1,5 +1,5 @@
 {
-  "slug": "projects/plant-trees/support",
+  "slug": "products/plant-trees/support",
   "translation_key": "trong-cay-support",
   "meta": {
     "title": "Hỗ trợ ứng dụng Trồng Cây | Cross Tech Edu",
@@ -23,7 +23,7 @@
           },
           {
             "label": "Đọc chính sách quyền riêng tư",
-            "href": "/projects/plant-trees/privacy/",
+            "href": "/products/plant-trees/privacy/",
             "style": "secondary"
           }
         ],

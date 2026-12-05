@@ -1,5 +1,5 @@
 {
-  "slug": "projects/fam-hub",
+  "slug": "products/fam-hub",
   "translation_key": "famhub",
   "meta": {
     "lang": "en",
@@ -13,7 +13,7 @@
       "name": "FamHub",
       "alternate_name": "Kigo",
       "description": "Family app with safe zone arrival alerts, child-shared live location, one-tap check-ins and daily to-dos.",
-      "url": "https://www.crosstechedu.com/projects/fam-hub/",
+      "url": "https://www.crosstechedu.com/products/fam-hub/",
       "category": "LifestyleApplication",
       "operating_system": "iOS",
       "download_url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
@@ -29,7 +29,7 @@
         "sub": "No ads and no third-party analytics. Accounts link only when both sides agree.",
         "ctas": [
           {"label": "See the app", "href": "#screenshots", "style": "primary"},
-          {"label": "Read the privacy policy", "href": "/projects/fam-hub/privacy/", "style": "secondary"}
+          {"label": "Read the privacy policy", "href": "/products/fam-hub/privacy/", "style": "secondary"}
         ],
         "rate": {
           "label": "Status",
@@ -120,7 +120,7 @@
         "note": {
           "text": "Your child's location is shared only with the parents and guardians linked to their account.",
           "label": "How FamHub handles your data",
-          "href": "/projects/fam-hub/privacy/"
+          "href": "/products/fam-hub/privacy/"
         }
       }
     },

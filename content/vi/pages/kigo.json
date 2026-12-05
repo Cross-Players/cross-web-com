@@ -1,5 +1,5 @@
 {
-  "slug": "projects/kigo",
+  "slug": "products/kigo",
   "translation_key": "famhub",
   "meta": {
     "title": "Kigo: Báo khi con đến nơi an toàn | Cross Tech Edu",
@@ -12,7 +12,7 @@
       "name": "Kigo",
       "alternate_name": "FamHub",
       "description": "Ứng dụng gia đình với cảnh báo vùng an toàn, vị trí trực tiếp do con chia sẻ, check-in một chạm và việc cần làm mỗi ngày.",
-      "url": "https://www.crosstechedu.com/projects/kigo/",
+      "url": "https://www.crosstechedu.com/products/kigo/",
       "category": "LifestyleApplication",
       "operating_system": "iOS",
       "download_url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
@@ -28,7 +28,7 @@
         "sub": "Không quảng cáo, không dùng công cụ phân tích của bên thứ ba. Tài khoản chỉ liên kết khi cả hai bên đồng ý.",
         "ctas": [
           {"label": "Xem ứng dụng", "href": "#anh-man-hinh", "style": "primary"},
-          {"label": "Đọc chính sách quyền riêng tư", "href": "/projects/kigo/privacy/", "style": "secondary"}
+          {"label": "Đọc chính sách quyền riêng tư", "href": "/products/kigo/privacy/", "style": "secondary"}
         ],
         "rate": {
           "label": "Trạng thái",
@@ -119,7 +119,7 @@
         "note": {
           "text": "Vị trí của con chỉ được chia sẻ với bố mẹ và người giám hộ đã liên kết với tài khoản của con.",
           "label": "Xem cách Kigo xử lý dữ liệu",
-          "href": "/projects/kigo/privacy/"
+          "href": "/products/kigo/privacy/"
         }
       }
     },

@@ -55,29 +55,25 @@
           "icon_alt": "Biểu tượng ứng dụng {name}",
           "cover_alt": "Ảnh màn hình ứng dụng {name}"
         },
-        "more": {"label": "Xem thêm sản phẩm", "href": "/projects/"},
+        "more": {"label": "Xem thêm sản phẩm", "href": "/products/"},
         "items": [
           {
             "name": "Kigo English",
             "featured": true,
-            "badge": "Sản phẩm nổi bật · Web & Google Play",
+            "badge": "Sản phẩm nổi bật · Web, App Store, Google Play",
             "icon": "img/products/kigo-english/icon.png",
             "cover": "img/products/kigo-english/cover.webp",
-            "page": "/projects/kigo-english/",
+            "page": "/products/kigo-english/",
             "tagline": "Học tiếng Anh tự nhiên cùng chú chó Corgi Kigo qua cổ tích Việt & 12 Con Giáp",
             "publisher": "Cross Tech Edu",
-            "body": "Ứng dụng học tiếng Anh cho trẻ em với hơn 1.400 giọng đọc chuẩn, truyện cổ tích & lịch sử Việt Nam (Bánh Chưng, Thánh Gióng, Con Rồng Cháu Tiên), ghép hình 12 Con Giáp, Phonics và vận động TPR. Chạy trực tiếp trên Web và Google Play.",
-            "tags": [
-              "Đang chạy trên Web",
-              "Google Play",
-              "EdTech · Flutter"
-            ]
+            "body": "Ứng dụng học tiếng Anh cho trẻ em với hơn 1.400 giọng đọc chuẩn, truyện cổ tích & lịch sử Việt Nam (Bánh Chưng, Thánh Gióng, Con Rồng Cháu Tiên), ghép hình 12 Con Giáp, Phonics và vận động TPR. Có trên Web, App Store và Google Play.",
+            "tags": ["Web", "App Store", "Google Play", "EdTech · Flutter"]
           },
           {
             "name": "Kigo",
             "icon": "img/products/famhub/icon.png",
             "cover": "img/products/famhub/cover-kigo.webp",
-            "page": "/projects/kigo/",
+            "page": "/products/kigo/",
             "tagline": "Vùng an toàn, báo tin 1 chạm và giao việc cho con",
             "publisher": "Cross Tech Edu",
             "body": "Ứng dụng kết nối gia đình (tên quốc tế: FamHub): cảnh báo 3 vùng an toàn, chia sẻ vị trí 60 phút, check-in 1 chạm và giao việc hàng ngày cho con.",
@@ -97,7 +93,7 @@
           {
             "name": "FaceFind",
             "cover": "img/articles/facefind.jpg",
-            "page": "/projects/face-find/",
+            "page": "/products/face-find/",
             "tagline": "Tìm ảnh sự kiện bằng một tấm selfie, không cần cài app",
             "publisher": "Cross Tech Edu",
             "body": "Ban tổ chức dán link folder Google Drive và đưa mã QR. Khách chụp selfie trên trình duyệt rồi xem, tải ngay đúng những bức ảnh có mình.",
@@ -109,7 +105,7 @@
           {
             "name": "Fast Notes",
             "cover": "img/products/fast-notes-cover.webp",
-            "page": "/projects/fast-notes/",
+            "page": "/products/fast-notes/",
             "tagline": "Dán tin nhắn Zalo, Messenger — AI tự tách lịch hẹn & âm lịch",
             "publisher": "Cross Tech Edu",
             "body": "Chụp tờ thông báo, dán tin nhắn hoặc nói một câu: Fast Notes tự tạo lịch hẹn, lời nhắc, danh bạ và đổi lịch âm ngay trên điện thoại không cần mạng.",

@@ -1,11 +1,11 @@
 {
-  "slug": "projects/kigo-english",
+  "slug": "products/kigo-english",
   "translation_key": "kigo-english",
   "meta": {
-    "title": "Kigo English: Học tiếng Anh qua cổ tích Việt | Cross Tech Edu",
-    "description": "Kigo English giúp trẻ học tiếng Anh cùng chú chó Corgi Kigo qua cổ tích Việt Nam, 12 con giáp, phonics và vận động TPR. Học ngay trên Web và Android.",
+    "title": "Kigo English: App học tiếng Anh cho bé 3–10 tuổi | Cross Tech Edu",
+    "description": "Kigo English: app học tiếng Anh cho bé 3–10 tuổi cùng chú Corgi Kigo, theo chuẩn Cambridge Starters, Movers, Flyers. Có trên Web, App Store và Google Play.",
     "breadcrumb": "Kigo English",
-    "updated": "2026-11-28",
+    "updated": "2026-12-05",
     "og_image": "img/products/kigo-english/og.jpg",
     "app": {
       "type": "MobileApplication",
@@ -14,7 +14,7 @@
       "description": "Ứng dụng học tiếng Anh tự nhiên cho trẻ em cùng chú chó Corgi Kigo qua truyện cổ tích Việt Nam, trò chơi ghép hình 12 con giáp, phonics và vận động TPR.",
       "url": "https://kigo.crosstechedu.com/",
       "category": "EducationalApplication",
-      "operating_system": "Web, Android",
+      "operating_system": "Web, iOS, Android",
       "download_url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
       "price": 0,
       "currency": "VND"
@@ -24,15 +24,21 @@
     {
       "type": "hero",
       "data": {
-        "kicker": "Sản phẩm EdTech · Kigo English",
-        "title": "Kigo English: học tiếng Anh tự nhiên qua cổ tích Việt.",
-        "lead": "Kigo English đồng hành cùng bé và chú chó Corgi Kigo khám phá tiếng Anh mỗi ngày qua truyện cổ tích Việt Nam, trò chơi ghép hình 12 con giáp, phonics và vận động TPR đầy hào hứng.",
-        "sub": "Hơn 1.400 bản thu phát âm rõ ràng, học ngay trên trình duyệt tại kigo.crosstechedu.com hoặc tải ứng dụng Android trên Google Play.",
+        "kicker": "Sản phẩm EdTech · Web · iOS · Android",
+        "title": "Kigo English: bé 3–10 tuổi học tiếng Anh vui mỗi ngày cùng Corgi Kigo.",
+        "lead": "Video bài học, trò chơi từ vựng, truyện cổ tích Việt Nam kể bằng tiếng Anh và Làng Kigo với lộ trình Cambridge Starters, Movers, Flyers. Mỗi ngày 10 phút, bé nghe, chạm, nói và nhớ từ mới một cách tự nhiên.",
+        "sub": "Miễn phí, không quảng cáo, không cần tạo tài khoản. Học ngay trên trình duyệt hoặc tải app cho iPhone, iPad và điện thoại Android.",
         "ctas": [
           {
             "label": "Học ngay trên Web",
             "href": "https://kigo.crosstechedu.com/",
             "style": "primary",
+            "external": true
+          },
+          {
+            "label": "Tải trên App Store",
+            "href": "https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747",
+            "style": "secondary",
             "external": true
           },
           {
@@ -44,26 +50,26 @@
         ],
         "rate": {
           "label": "Nền tảng",
-          "amount": "Web & Android",
-          "unit": "Mở học ngay",
-          "note": "Trải nghiệm trực tiếp trên trình duyệt máy tính, máy tính bảng, điện thoại hoặc cài app Android từ Google Play."
+          "amount": "Web · iOS · Android",
+          "unit": "Miễn phí, không quảng cáo",
+          "note": "Mở trên trình duyệt máy tính hay máy tính bảng, hoặc cài app từ App Store (iPhone, iPad) và Google Play (Android)."
         },
         "stats": [
+          {
+            "value": "3–10 tuổi",
+            "label": "Little Kigo cho bé 3–7, Làng Kigo và Tug-of-Words cho bé 6–10"
+          },
+          {
+            "value": "Cambridge",
+            "label": "Lộ trình Pre-A1 Starters → A1 Movers → A2 Flyers"
+          },
           {
             "value": "1.400+",
             "label": "Câu và từ vựng có giọng đọc phát âm chuẩn"
           },
           {
-            "value": "12 Con Giáp",
-            "label": "Trò chơi ghép hình và ghép câu tiếng Anh"
-          },
-          {
-            "value": "14+ chủ đề",
-            "label": "Cổ tích Việt Nam, lịch sử, phonics và TPR"
-          },
-          {
-            "value": "Web + App",
-            "label": "Chạy mượt trên trình duyệt và Google Play"
+            "value": "0 quảng cáo",
+            "label": "Không mua trong app, không cần tài khoản"
           }
         ]
       }
@@ -75,6 +81,56 @@
         "alt": "Giao diện minh họa Kigo English với chú chó Corgi Kigo cùng truyện Sự tích Bánh Chưng, Thánh Gióng và Con Rồng Cháu Tiên",
         "width": 1600,
         "height": 440
+      }
+    },
+    {
+      "type": "screenshots",
+      "data": {
+        "id": "anh-ung-dung",
+        "kicker": "Ảnh ứng dụng / Screenshots",
+        "title": "Một ứng dụng, đủ cả xem, chơi và ôn từ vựng.",
+        "intro": "Màn hình thật của Kigo English trên iPhone: video bài học, Làng Kigo, trò chơi từ vựng và góc phụ huynh.",
+        "list_label": "Ảnh màn hình ứng dụng Kigo English, vuốt ngang để xem thêm",
+        "width": 600,
+        "height": 1304,
+        "items": [
+          {
+            "image": "img/products/kigo-english/app_01_home.webp",
+            "alt": "Màn hình chính Kigo English: video bài học Phonics, TPR, truyện theo cấp độ Cambridge Pre-A1 Starters",
+            "title": "Video bài học",
+            "body": "Phonics, bài hát vận động TPR và truyện, lọc theo cách học và chủ đề."
+          },
+          {
+            "image": "img/products/kigo-english/app_02_village.webp",
+            "alt": "Làng Kigo: các trò chơi theo độ tuổi và cấp độ Cambridge, như Đoàn diễu hành 12 con giáp và Bếp Tết của Lang Liêu",
+            "title": "Làng Kigo",
+            "body": "5 trò chơi, 35 màn chơi cho bé 6–10 tuổi, từ Starters lên Movers và Flyers."
+          },
+          {
+            "image": "img/products/kigo-english/app_03_word-catcher.webp",
+            "alt": "Trò chơi Word Catcher trong Kigo English: nghe câu đố và chọn đúng từ tiếng Anh",
+            "title": "Word Catcher",
+            "body": "Nghe câu đố và bắt đúng từ tiếng Anh để luyện nghe và vốn từ."
+          },
+          {
+            "image": "img/products/kigo-english/app_04_tug.webp",
+            "alt": "Trò chơi Tug-of-Words: kéo co bằng từ tiếng Anh, chơi một mình, cùng bạn hoặc đấu 1v1",
+            "title": "Tug-of-Words",
+            "body": "Kéo co bằng từ vựng: nghe và chạm, đánh vần hoặc nói to để kéo dây."
+          },
+          {
+            "image": "img/products/kigo-english/app_05_mini-game.webp",
+            "alt": "Trò chơi nhỏ Little Kigo cho bé 3–7 tuổi với chú Corgi Kigo",
+            "title": "Little Kigo",
+            "body": "Trò chơi ngắn cho bé 3–7 tuổi, không đếm giờ, không thua cuộc."
+          },
+          {
+            "image": "img/products/kigo-english/app_06_parent-corner.webp",
+            "alt": "Góc phụ huynh trong Kigo English: tiến độ học và cài đặt sau lớp kiểm tra người lớn",
+            "title": "Góc phụ huynh",
+            "body": "Theo dõi sao, chuỗi ngày học và từ bé cần ôn, sau lớp kiểm tra người lớn."
+          }
+        ]
       }
     },
     {
@@ -148,16 +204,16 @@
             "body": "Các bài Phonics Alphabet Zoo, Color Dance, Head & Shoulders và Stand Up Sit Down giúp trẻ ghi nhớ bằng cả tai, mắt và vận động."
           },
           {
-            "title": "Hơn 1.400 bản thu giọng đọc",
-            "body": "Từng câu thoại, từ vựng và hướng dẫn đều có âm thanh phát âm rõ ràng giúp bé bắt chước ngữ điệu chuẩn từ sớm."
+            "title": "Học trên Web, iOS và Android",
+            "body": "Cùng một trải nghiệm trên trình duyệt tại kigo.crosstechedu.com, iPhone, iPad và điện thoại Android."
           },
           {
-            "title": "Bạn đồng hành Corgi Kigo",
-            "body": "Nhân vật chú chó Corgi Kigo xuất hiện xuyên suốt từng bài học, tạo cảm giác vui vẻ để trẻ tự giác mở ứng dụng mỗi ngày."
+            "title": "An toàn cho gia đình",
+            "body": "Không quảng cáo, không mua trong app, không cần tài khoản. Nhận dạng giọng nói chạy ngay trên máy, Kigo không ghi âm hay gửi giọng của bé đi đâu."
           },
           {
-            "title": "Học liền mạch trên Web & Android",
-            "body": "Xây dựng trên Flutter nên trải nghiệm đồng nhất giữa trình duyệt tại kigo.crosstechedu.com và ứng dụng Android."
+            "title": "Làng Kigo, Tug-of-Words & Khám phá 3D",
+            "body": "Các trò chơi theo độ tuổi và cấp độ Cambridge, chơi một mình hoặc cùng bạn, thêm bài học 3D về khủng long, động vật và kỳ quan thế giới."
           }
         ]
       }
@@ -168,11 +224,11 @@
         "id": "cach-hoc",
         "kicker": "Cách bắt đầu / How it works",
         "title": "Bốn bước để bé học vui trong 10 phút mỗi ngày.",
-        "intro": "Không cần chuẩn bị phức tạp — phụ huynh có thể mở ngay trên trình duyệt hoặc cài ứng dụng Android cho bé.",
+        "intro": "Không cần chuẩn bị phức tạp — phụ huynh có thể mở ngay trên trình duyệt hoặc cài app cho bé.",
         "steps": [
           {
-            "title": "Mở Web hoặc cài Android",
-            "body": "Truy cập kigo.crosstechedu.com trên bất kỳ trình duyệt nào hoặc tải Kigo English từ Google Play.",
+            "title": "Mở Web hoặc tải app",
+            "body": "Truy cập kigo.crosstechedu.com, hoặc tải Kigo English trên App Store (iPhone, iPad) và Google Play (Android).",
             "duration": "1 phút"
           },
           {
@@ -198,8 +254,8 @@
       "data": {
         "id": "trai-nghiem",
         "kicker": "Trải nghiệm ngay / Launch",
-        "title": "Học trực tiếp trên Web hoặc tải trên Google Play.",
-        "intro": "Chọn nền tảng thuận tiện nhất cho gia đình bạn. Kigo English hoạt động tốt trên cả máy tính, máy tính bảng và điện thoại Android.",
+        "title": "Học trên Web, App Store hoặc Google Play.",
+        "intro": "Chọn nền tảng thuận tiện nhất cho gia đình bạn. Kigo English chạy trên máy tính, iPad, iPhone và điện thoại Android.",
         "items": [
           {
             "kicker": "Web App",
@@ -208,6 +264,14 @@
             "url": "https://kigo.crosstechedu.com/",
             "host": "kigo.crosstechedu.com",
             "cta": "Mở Kigo English Web"
+          },
+          {
+            "kicker": "App Store",
+            "title": "Ứng dụng cho iPhone & iPad",
+            "body": "Tải Kigo English: English for kids trên App Store. Miễn phí, không quảng cáo, tiến độ học lưu ngay trên máy.",
+            "url": "https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747",
+            "host": "apps.apple.com",
+            "cta": "Xem trên App Store"
           },
           {
             "kicker": "Google Play",
@@ -221,7 +285,7 @@
         "note": {
           "text": "Kigo English là sản phẩm EdTech do đội ngũ Cross Tech Edu thiết kế và phát triển tại Hà Nội.",
           "label": "Xem thêm các sản phẩm khác của Cross Tech Edu",
-          "href": "/projects/"
+          "href": "/products/"
         }
       }
     },

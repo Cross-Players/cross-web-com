@@ -18,47 +18,72 @@
   "redirects": [
     {
       "source": "/gplx/apps/gplx/",
-      "destination": "/projects/gplx/",
+      "destination": "/products/gplx/",
       "permanent": true
     },
     {
       "source": "/gplx/",
-      "destination": "/projects/gplx/",
+      "destination": "/products/gplx/",
       "permanent": true
     },
     {
       "source": "/gplx/policy/",
-      "destination": "/projects/gplx/policy/",
+      "destination": "/products/gplx/policy/",
       "permanent": true
     },
     {
       "source": "/gplx/support/",
-      "destination": "/projects/gplx/support/",
+      "destination": "/products/gplx/support/",
       "permanent": true
     },
     {
       "source": "/kids-care/",
-      "destination": "/projects/kigo/",
+      "destination": "/products/kigo/",
       "permanent": true
     },
     {
       "source": "/farm-hub/",
-      "destination": "/projects/fam-hub/",
+      "destination": "/products/fam-hub/",
       "permanent": true
     },
     {
       "source": "/fam-hub/",
-      "destination": "/projects/fam-hub/",
+      "destination": "/products/fam-hub/",
       "permanent": true
     },
     {
       "source": "/farm-hub/policy/",
-      "destination": "/projects/fam-hub/privacy/",
+      "destination": "/products/fam-hub/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/products/farm-hub/privacy/",
+      "destination": "/products/fam-hub/privacy/",
       "permanent": true
     },
     {
       "source": "/projects/farm-hub/privacy/",
-      "destination": "/projects/fam-hub/privacy/",
+      "destination": "/products/fam-hub/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/products/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/",
+      "destination": "/en/products/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/:path*",
+      "destination": "/en/products/:path*",
       "permanent": true
     },
     {

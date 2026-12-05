@@ -1,23 +1,23 @@
 {
-  "slug": "projects",
+  "slug": "products",
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Ten apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Plant Trees.",
+    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Plant Trees.",
     "breadcrumb": "Products",
-    "updated": "2026-11-28"
+    "updated": "2026-12-05"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Ten products built by the Cross Tech Edu team.",
+        "title": "Eleven products built by the Cross Tech Edu team.",
         "lead": "From Kigo English for kids, driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
         "sub": "Open a product for the details. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the ten products",
+            "label": "See the eleven products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "10 products",
-          "unit": "5 mobile apps · 5 web apps",
-          "note": "Kigo English is live on Web & Google Play; GPLX, Fast Notes and FamHub are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm and FaceFind are live on the web; Plant Trees is coming soon."
+          "amount": "11 products",
+          "unit": "5 mobile apps · 6 web apps",
+          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Event Games are live on the web; Plant Trees is coming soon."
         },
         "stats": [
           {
@@ -72,22 +72,23 @@
           {
             "name": "Kigo English",
             "featured": true,
-            "badge": "Featured Product · Web & Google Play",
-            "page": "/en/projects/kigo-english/",
+            "badge": "Featured Product · Web, App Store, Google Play",
+            "page": "/en/products/kigo-english/",
             "icon": "img/products/kigo-english/icon.png",
             "tagline": "Learn English with Kigo the Corgi via Vietnamese folktales & 12 Zodiacs",
             "cover": "img/products/kigo-english/cover.webp",
             "publisher": "Cross Tech Edu",
-            "body": "1,400+ spoken English clips, Vietnamese folktales and legends, 12-Zodiac jigsaw puzzles, Phonics and TPR movement songs. Play instantly on Web or Android.",
+            "body": "1,400+ spoken English clips, Vietnamese folktales and legends, 12-Zodiac jigsaw puzzles, Phonics and TPR movement songs. On the Web, App Store and Google Play.",
             "tags": [
-              "Live on Web",
+              "Web",
+              "App Store",
               "Google Play",
               "EdTech"
             ]
           },
           {
             "name": "GPLX",
-            "page": "/projects/gplx/",
+            "page": "/products/gplx/",
             "tagline": "Vietnam driving theory test prep",
             "cover": "img/products/gplx/og.jpg",
             "publisher": "Cross Tech Edu",
@@ -119,7 +120,7 @@
           },
           {
             "name": "FamHub",
-            "page": "/projects/fam-hub/",
+            "page": "/products/fam-hub/",
             "tagline": "Know your kids got there safely",
             "cover": "img/products/famhub/og-famhub.jpg",
             "publisher": "Cross Tech Edu",
@@ -211,7 +212,7 @@
           },
           {
             "name": "FaceFind",
-            "page": "/projects/face-find/",
+            "page": "/products/face-find/",
             "tagline": "Find event photos with a selfie",
             "cover": "img/articles/facefind.jpg",
             "publisher": "Cross Tech Edu",
@@ -223,8 +224,20 @@
             ]
           },
           {
+            "name": "Event Games",
+            "page": "/products/event-games/",
+            "tagline": "Interactive games for event organizers",
+            "cover": "img/products/event-games-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "Stage gameshows and lucky draws, the Vietnamese quiz show Ai là Trạng nguyên? and a 3D event floor-plan studio. Guests play on their phones, the MC runs the show, results go to the LED wall.",
+            "tags": [
+              "Live on the web",
+              "Events"
+            ]
+          },
+          {
             "name": "Plant Trees",
-            "page": "/projects/plant-trees/",
+            "page": "/products/plant-trees/",
             "tagline": "Care for a virtual tree, unwind for a few minutes",
             "cover": "img/products/plant-trees/cover.jpg",
             "publisher": "Cross Tech Edu",

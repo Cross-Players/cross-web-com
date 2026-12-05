@@ -1,0 +1,181 @@
+{
+  "slug": "products/event-games",
+  "translation_key": "event-games",
+  "meta": {
+    "title": "Event Games: Game tương tác cho sự kiện | Cross Tech Edu",
+    "description": "Bộ game tương tác cho đơn vị tổ chức sự kiện: gameshow và quay thưởng sân khấu, gameshow tri thức Ai là Trạng nguyên? và phần mềm dựng mặt bằng 3D.",
+    "breadcrumb": "Event Games",
+    "updated": "2026-12-05",
+    "og_image": "img/products/event-games/og.jpg",
+    "app": {
+      "type": "WebApplication",
+      "name": "Event Games",
+      "description": "Bộ game tương tác và công cụ dựng mặt bằng 3D chạy trên trình duyệt cho đơn vị tổ chức sự kiện, gala và team building.",
+      "url": "https://www.crosstechedu.com/products/event-games/",
+      "category": "GameApplication",
+      "operating_system": "Web"
+    }
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "Sản phẩm · Event Games",
+        "title": "Event Games: game tương tác cho gala, year end party và team building.",
+        "lead": "Bộ sản phẩm dành cho đơn vị tổ chức sự kiện: khách chơi ngay trên điện thoại, MC điều khiển trên máy riêng, kết quả chiếu lên màn hình LED sân khấu. Thêm công cụ dựng mặt bằng 3D để chốt phương án với khách hàng.",
+        "sub": "Không cần cài app. Cả ba sản phẩm đang chạy thực tế tại udika.com.vn.",
+        "ctas": [
+          {
+            "label": "Xem ba sản phẩm",
+            "href": "#san-pham",
+            "style": "primary"
+          },
+          {
+            "label": "Liên hệ dùng thử",
+            "href": "#contact",
+            "style": "secondary"
+          }
+        ],
+        "rate": {
+          "label": "Trạng thái",
+          "amount": "Đang hoạt động",
+          "unit": "Chạy trên trình duyệt",
+          "note": "Gameshow Studio, Ai là Trạng nguyên? và Event Studio đã được triển khai cho sự kiện thật. Khách tham gia bằng mã phòng hoặc quét mã QR."
+        },
+        "stats": [
+          {
+            "value": "1.000",
+            "label": "Khán giả chơi cùng lúc trên điện thoại"
+          },
+          {
+            "value": "7 sản phẩm",
+            "label": "Gameshow và quay thưởng trong Gameshow Studio"
+          },
+          {
+            "value": "457",
+            "label": "Mô hình 3D đạo cụ, sân khấu, nhà bạt trong Event Studio"
+          },
+          {
+            "value": "0 cài đặt",
+            "label": "Khách chỉ cần mã phòng hoặc mã QR"
+          }
+        ]
+      }
+    },
+    {
+      "type": "screenshots",
+      "data": {
+        "id": "anh-san-pham",
+        "kicker": "Ảnh màn hình / Screenshots",
+        "title": "Ba sản phẩm cho ba nhu cầu của một chương trình sự kiện.",
+        "intro": "Gameshow trên sân khấu, thi kiến thức theo phòng và dựng mặt bằng trước ngày tổ chức.",
+        "list_label": "Ảnh màn hình các sản phẩm Event Games, vuốt ngang để xem thêm",
+        "width": 960,
+        "height": 600,
+        "items": [
+          {
+            "image": "img/products/event-games/gameshow-studio.webp",
+            "alt": "Trang chủ UDIKA Gameshow Studio: vào phòng thi đấu bằng mã PIN và bàn quay thưởng Lucky Draw",
+            "title": "Gameshow Studio",
+            "body": "Quay thưởng và các game thi đấu nhiều người, vào phòng bằng mã PIN."
+          },
+          {
+            "image": "img/products/event-games/trang-nguyen.webp",
+            "alt": "Trang vào thi của gameshow Ai là Trạng nguyên?: nhập mã phòng 6 số do MC cung cấp",
+            "title": "Ai là Trạng nguyên?",
+            "body": "Gameshow tri thức Việt, nhập mã phòng 6 số và trả lời trên điện thoại."
+          },
+          {
+            "image": "img/products/event-games/event-studio.webp",
+            "alt": "UDIKA Event Studio: mặt bằng 3D buổi team building trên bãi biển với các khu trò chơi được đánh số",
+            "title": "Event Studio",
+            "body": "Dựng mặt bằng 3D và 2D cho team building, gala, xuất ảnh gửi khách hàng."
+          }
+        ]
+      }
+    },
+    {
+      "type": "channels",
+      "data": {
+        "id": "san-pham",
+        "kicker": "Sản phẩm / Products",
+        "title": "Mở thử từng sản phẩm ngay trên trình duyệt.",
+        "intro": "Mỗi sản phẩm có màn hình riêng cho khách chơi, MC và ban tổ chức.",
+        "items": [
+          {
+            "kicker": "Gameshow & quay thưởng",
+            "title": "UDIKA Gameshow Studio",
+            "body": "Quay thưởng Lucky Draw minh bạch (cuộn số, vòng quay, lồng cầu, hộp quà) và các game thi đấu Đua xe, Sinh tồn, Kho báu, Đèn xanh đèn đỏ, Punch Calm, Ô chữ bí mật. Tách riêng màn hình điện thoại, bàn MC và màn LED.",
+            "url": "https://games.udika.com.vn/",
+            "host": "games.udika.com.vn",
+            "cta": "Mở Gameshow Studio"
+          },
+          {
+            "kicker": "Gameshow tri thức",
+            "title": "Ai là Trạng nguyên?",
+            "body": "Trường thi khoa bảng trên điện thoại: MC mở câu, người chơi trả lời đúng và nhanh để lên bảng vàng. Mất mạng vẫn vào lại đúng phòng và giữ nguyên điểm; có chế độ chơi thử với đối thủ ảo.",
+            "url": "https://trangnguyen.udika.com.vn/",
+            "host": "trangnguyen.udika.com.vn",
+            "cta": "Mở Ai là Trạng nguyên?"
+          },
+          {
+            "kicker": "Dựng mặt bằng 3D",
+            "title": "UDIKA Event Studio",
+            "body": "Dựng mặt bằng sự kiện và team building 3D với kho 457 mô hình đạo cụ, sân khấu, nhà bạt, hơn 125 trò chơi có hướng dẫn và 17 phối cảnh. Xem song song 2D, xuất ảnh PNG và file GLB.",
+            "url": "https://studio.udika.com.vn/",
+            "host": "studio.udika.com.vn",
+            "cta": "Mở Event Studio"
+          }
+        ],
+        "note": {
+          "text": "Event Games do đội Cross Tech Edu thiết kế và lập trình.",
+          "label": "Xem các sản phẩm khác của Cross Tech Edu",
+          "href": "/products/"
+        }
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "tinh-nang",
+        "kicker": "Vì sao chọn / Why",
+        "title": "Làm cho sân khấu thật, không phải bản demo.",
+        "intro": "Các sản phẩm được thiết kế cho chương trình có MC, màn LED và hàng trăm khách tham gia cùng lúc.",
+        "items": [
+          {
+            "title": "Chơi ngay không cài app",
+            "body": "Khách quét mã QR hoặc nhập mã phòng trên điện thoại, ghi danh bằng tên hoặc mã nhân viên là vào chơi."
+          },
+          {
+            "title": "Màn hình MC và LED riêng",
+            "body": "MC điều khiển trên máy riêng, kết quả và bảng xếp hạng chiếu lên màn hình LED sân khấu theo thời gian thực."
+          },
+          {
+            "title": "Quay thưởng minh bạch",
+            "body": "Quay số ngẫu nhiên an toàn, tự loại người đã trúng, khóa kết quả bằng mã băm SHA-256 và có chế độ tổng duyệt."
+          },
+          {
+            "title": "Theo nhận diện sự kiện",
+            "body": "Đổi theme, tên chương trình và bộ câu hỏi theo từng khách hàng. Liên hệ để làm game riêng cho sự kiện của bạn."
+          }
+        ]
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Cần game tương tác cho sự kiện sắp tới?",
+        "body": "Cho chúng tôi biết loại chương trình, ngày tổ chức và số khách dự kiến. Cross Tech Edu sẽ gợi ý game phù hợp, đổi giao diện theo thương hiệu hoặc làm game riêng.",
+        "email_label": "Email",
+        "phone_label": "Điện thoại",
+        "zalo_label": "Zalo công ty",
+        "zalo_cta": "Nhắn tin qua Zalo",
+        "zalo_hint": "Quét mã QR bằng ứng dụng Zalo, hoặc bấm để mở cuộc trò chuyện.",
+        "zalo_qr_alt": "Mã QR Zalo của Cross Tech Edu",
+        "office_label": "Văn phòng",
+        "office_text": "Hà Nội, Việt Nam"
+      }
+    }
+  ]
+}
