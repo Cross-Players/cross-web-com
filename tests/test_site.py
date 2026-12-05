@@ -317,13 +317,13 @@ def test_old_projects_urls_redirect_to_products(client):
     sources = [r["source"] for r in redirects]
     for old, new in (
         ("/projects/", "/products/"),
-        ("/projects/:path*", "/products/:path*"),
+        ("/projects/(.*)", "/products/$1"),
         ("/en/projects/", "/en/products/"),
-        ("/en/projects/:path*", "/en/products/:path*"),
+        ("/en/projects/(.*)", "/en/products/$1"),
     ):
         assert {"source": old, "destination": new, "permanent": True} in redirects
     # Vercel applies the first match: specific legacy rules must precede the catch-all.
-    assert sources.index("/projects/farm-hub/privacy/") < sources.index("/projects/:path*")
+    assert sources.index("/projects/farm-hub/privacy/") < sources.index("/projects/(.*)")
     assert all("/projects/" not in r["destination"] for r in redirects)
 
 
