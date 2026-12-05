@@ -1,11 +1,11 @@
 {
-  "slug": "projects/kigo-english",
+  "slug": "products/kigo-english",
   "translation_key": "kigo-english",
   "meta": {
-    "title": "Kigo English: Learn English via Folktales | Cross Tech Edu",
-    "description": "Kigo English helps kids learn English naturally with Kigo the Corgi through Vietnamese folktales, zodiac puzzles, phonics and TPR songs on Web and Android.",
+    "title": "Kigo English: English App for Kids 3–10 | Cross Tech Edu",
+    "description": "Kigo English helps kids aged 3–10 learn English with Kigo the Corgi, following Cambridge Starters, Movers and Flyers. On the Web, App Store and Google Play.",
     "breadcrumb": "Kigo English",
-    "updated": "2026-11-28",
+    "updated": "2026-12-05",
     "og_image": "img/products/kigo-english/og-en.jpg",
     "app": {
       "type": "MobileApplication",
@@ -14,7 +14,7 @@
       "description": "An interactive kids English learning app with Kigo the Corgi featuring Vietnamese folktales, 12-zodiac sentence puzzles, phonics and TPR movement lessons.",
       "url": "https://kigo.crosstechedu.com/",
       "category": "EducationalApplication",
-      "operating_system": "Web, Android",
+      "operating_system": "Web, iOS, Android",
       "download_url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
       "price": 0,
       "currency": "USD"
@@ -24,10 +24,10 @@
     {
       "type": "hero",
       "data": {
-        "kicker": "EdTech Product · Kigo English",
-        "title": "Kigo English: learn English naturally with Vietnamese folktales.",
-        "lead": "Kigo English pairs young learners with Kigo the Corgi to explore English every day through beloved Vietnamese folktales, 12-zodiac jigsaw puzzles, phonics and playful TPR movement activities.",
-        "sub": "Over 1,400 voice recordings with clear pronunciation — start instantly in any browser at kigo.crosstechedu.com or install on Android via Google Play.",
+        "kicker": "EdTech Product · Web · iOS · Android",
+        "title": "Kigo English: kids aged 3–10 learn English every day with Kigo the Corgi.",
+        "lead": "Video lessons, word games, Vietnamese folktales told in simple English and Kigo Village with a Cambridge Starters, Movers and Flyers path. Ten minutes a day to listen, tap, speak and remember new words naturally.",
+        "sub": "Free, no ads and no sign-up. Learn right in the browser or install the app on iPhone, iPad and Android phones.",
         "ctas": [
           {
             "label": "Start learning on Web",
@@ -36,7 +36,13 @@
             "external": true
           },
           {
-            "label": "Download on Google Play",
+            "label": "Download on the App Store",
+            "href": "https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747",
+            "style": "secondary",
+            "external": true
+          },
+          {
+            "label": "Get it on Google Play",
             "href": "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish",
             "style": "secondary",
             "external": true
@@ -44,26 +50,26 @@
         ],
         "rate": {
           "label": "Platforms",
-          "amount": "Web & Android",
-          "unit": "Instant access",
-          "note": "Play right away on desktop, tablet or mobile browsers, or download the Android app from Google Play."
+          "amount": "Web · iOS · Android",
+          "unit": "Free, no ads",
+          "note": "Open it in a desktop or tablet browser, or install the app from the App Store (iPhone, iPad) and Google Play (Android)."
         },
         "stats": [
           {
+            "value": "Ages 3–10",
+            "label": "Little Kigo for ages 3–7, Kigo Village and Tug-of-Words for ages 6–10"
+          },
+          {
+            "value": "Cambridge",
+            "label": "A Pre-A1 Starters → A1 Movers → A2 Flyers path"
+          },
+          {
             "value": "1,400+",
-            "label": "Spoken English phrases and vocabulary audio clips"
+            "label": "Sentences and words with clear recorded voice"
           },
           {
-            "value": "12 Zodiacs",
-            "label": "Interactive jigsaw and sentence-building stages"
-          },
-          {
-            "value": "14+ themes",
-            "label": "Vietnamese folktales, legends, phonics and TPR"
-          },
-          {
-            "value": "Web + App",
-            "label": "Built with Flutter for Web and Google Play"
+            "value": "0 ads",
+            "label": "No in-app purchases, no account needed"
           }
         ]
       }
@@ -75,6 +81,56 @@
         "alt": "Kigo English showcase featuring Kigo the Corgi alongside Banh Chung, Saint Giong and Dragon & Fairy story illustrations",
         "width": 1600,
         "height": 440
+      }
+    },
+    {
+      "type": "screenshots",
+      "data": {
+        "id": "app-screens",
+        "kicker": "Screenshots",
+        "title": "One app to watch, play and review words.",
+        "intro": "Real Kigo English screens on iPhone: video lessons, Kigo Village, word games and the parent corner.",
+        "list_label": "Kigo English app screenshots, swipe sideways to see more",
+        "width": 600,
+        "height": 1304,
+        "items": [
+          {
+            "image": "img/products/kigo-english/app_01_home.webp",
+            "alt": "Kigo English home screen: Phonics, TPR and story video lessons at Cambridge Pre-A1 Starters level",
+            "title": "Video lessons",
+            "body": "Phonics, TPR action songs and stories, filtered by method and topic."
+          },
+          {
+            "image": "img/products/kigo-english/app_02_village.webp",
+            "alt": "Kigo Village: games by age and Cambridge level such as the 12 Zodiac Parade and Lang Lieu's Tet Kitchen",
+            "title": "Kigo Village",
+            "body": "5 games and 35 levels for ages 6–10, from Starters up to Movers and Flyers."
+          },
+          {
+            "image": "img/products/kigo-english/app_03_word-catcher.webp",
+            "alt": "Word Catcher game in Kigo English: listen to a riddle and pick the right English word",
+            "title": "Word Catcher",
+            "body": "Listen to a riddle and catch the right English word."
+          },
+          {
+            "image": "img/products/kigo-english/app_04_tug.webp",
+            "alt": "Tug-of-Words game: pull the rope with English words, solo, co-op or 1v1",
+            "title": "Tug-of-Words",
+            "body": "A tug-of-war word game: listen and tap, spell it or say it out loud."
+          },
+          {
+            "image": "img/products/kigo-english/app_05_mini-game.webp",
+            "alt": "Little Kigo mini-game for ages 3–7 with Kigo the Corgi",
+            "title": "Little Kigo",
+            "body": "Short games for ages 3–7 with no timers and no game over."
+          },
+          {
+            "image": "img/products/kigo-english/app_06_parent-corner.webp",
+            "alt": "Kigo English parent corner: learning progress and settings behind a grown-ups check",
+            "title": "Parent corner",
+            "body": "Stars, daily streak and words to review, behind a grown-ups check."
+          }
+        ]
       }
     },
     {
@@ -148,16 +204,16 @@
             "body": "Phonics Alphabet Zoo, Color Dance, Head & Shoulders and Stand Up Sit Down keep active learners engaged."
           },
           {
-            "title": "1,400+ audio voice clips",
-            "body": "Clear spoken pronunciation for words and sentences so children pick up natural rhythm and intonation early."
+            "title": "Learn on Web, iOS and Android",
+            "body": "The same experience in the browser at kigo.crosstechedu.com, on iPhone, iPad and Android phones."
           },
           {
-            "title": "Kigo the Corgi companion",
-            "body": "A warm, expressive mascot guides every lesson and makes daily 10-minute sessions something kids look forward to."
+            "title": "Safe for families",
+            "body": "No ads, no in-app purchases and no account. Speech recognition runs on the device; Kigo never records or sends a child's voice."
           },
           {
-            "title": "Seamless Web & Android",
-            "body": "Built from a single Flutter codebase to run smoothly at kigo.crosstechedu.com and on Android devices via Google Play."
+            "title": "Kigo Village, Tug-of-Words & 3D Explorer",
+            "body": "Games by age and Cambridge level, solo or with a friend, plus 3D lessons on dinosaurs, animals and world wonders."
           }
         ]
       }
@@ -168,11 +224,11 @@
         "id": "how-it-works",
         "kicker": "How it works",
         "title": "Four simple steps to 10 minutes of fun English a day.",
-        "intro": "No complex setup — parents can launch in a browser immediately or install the Android app.",
+        "intro": "No complex setup — parents can launch it in a browser right away or install the app.",
         "steps": [
           {
-            "title": "Open Web or Google Play",
-            "body": "Visit kigo.crosstechedu.com in any modern browser or download Kigo English on Android.",
+            "title": "Open Web or download the app",
+            "body": "Visit kigo.crosstechedu.com, or download Kigo English on the App Store (iPhone, iPad) or Google Play (Android).",
             "duration": "1 minute"
           },
           {
@@ -198,8 +254,8 @@
       "data": {
         "id": "launch",
         "kicker": "Try Kigo English",
-        "title": "Learn instantly on the Web or on Android.",
-        "intro": "Pick the platform that works best for your family. Kigo English runs across desktop browsers, tablets and Android phones.",
+        "title": "Learn on the Web, App Store or Google Play.",
+        "intro": "Pick the platform that works best for your family. Kigo English runs on desktop browsers, iPad, iPhone and Android phones.",
         "items": [
           {
             "kicker": "Web App",
@@ -208,6 +264,14 @@
             "url": "https://kigo.crosstechedu.com/",
             "host": "kigo.crosstechedu.com",
             "cta": "Open Kigo English Web"
+          },
+          {
+            "kicker": "App Store",
+            "title": "App for iPhone & iPad",
+            "body": "Download Kigo: English for kids on the App Store. Free, no ads, and learning progress stays on the device.",
+            "url": "https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747",
+            "host": "apps.apple.com",
+            "cta": "View on the App Store"
           },
           {
             "kicker": "Google Play",
@@ -221,7 +285,7 @@
         "note": {
           "text": "Kigo English is an in-house EdTech product designed and engineered by Cross Tech Edu in Hanoi.",
           "label": "Explore more products by Cross Tech Edu",
-          "href": "/en/projects/"
+          "href": "/en/products/"
         }
       }
     },

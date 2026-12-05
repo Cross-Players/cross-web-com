@@ -1,5 +1,5 @@
 {
-  "slug": "projects/gplx/support",
+  "slug": "products/gplx/support",
   "translation_key": "gplx-support",
   "meta": {
     "title": "Hỗ trợ ứng dụng ôn thi GPLX | Cross Tech Edu",
@@ -18,7 +18,7 @@
         "sub": "Ứng dụng giúp học và ôn thi lý thuyết giấy phép lái xe tại Việt Nam: 600 câu hỏi, 15 hạng bằng, thi thử bấm giờ, tra biển báo và mẹo ghi nhớ.",
         "ctas": [
           {"label": "Gửi email hỗ trợ", "href": "mailto:support@crosstechedu.com", "style": "primary"},
-          {"label": "Đọc chính sách quyền riêng tư", "href": "/projects/gplx/policy/", "style": "secondary"}
+          {"label": "Đọc chính sách quyền riêng tư", "href": "/products/gplx/policy/", "style": "secondary"}
         ],
         "rate": {
           "label": "Liên hệ",

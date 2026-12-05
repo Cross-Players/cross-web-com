@@ -11,30 +11,32 @@ BASE = "https://example.test"
 PRODUCT_PATH = "/san-pham/tro-ly-bds-43/"
 PRUDENTIAL_WEB = "https://prukhachhang.prudential.com.vn/app/onboarding/welcome"
 PRIVACY_PATH = "/san-pham/tro-ly-bds-43/privacy-policy/"
-GPLX_PATH = "/projects/gplx/"
-GPLX_POLICY_PATH = "/projects/gplx/policy/"
-GPLX_SUPPORT_PATH = "/projects/gplx/support/"
-PROJECTS_PATH = "/projects/"
-EN_PROJECTS_PATH = "/en/projects/"
-FAMHUB_POLICY_PATH = "/projects/fam-hub/privacy/"
+GPLX_PATH = "/products/gplx/"
+GPLX_POLICY_PATH = "/products/gplx/policy/"
+GPLX_SUPPORT_PATH = "/products/gplx/support/"
+PROJECTS_PATH = "/products/"
+EN_PROJECTS_PATH = "/en/products/"
+FAMHUB_POLICY_PATH = "/products/fam-hub/privacy/"
 GPLX_STORE = "https://apps.apple.com/vn/app/driver-license-e-learning/id6751185396"
 FARM_HUB_STORE = "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
-FAMHUB_PATH = "/projects/fam-hub/"
-KIGO_PATH = "/projects/kigo/"
-KIGO_POLICY_PATH = "/projects/kigo/privacy/"
-KIGO_ENGLISH_PATH = "/projects/kigo-english/"
-EN_KIGO_ENGLISH_PATH = "/en/projects/kigo-english/"
+FAMHUB_PATH = "/products/fam-hub/"
+KIGO_PATH = "/products/kigo/"
+KIGO_POLICY_PATH = "/products/kigo/privacy/"
+KIGO_ENGLISH_PATH = "/products/kigo-english/"
+EN_KIGO_ENGLISH_PATH = "/en/products/kigo-english/"
+KIGO_ENGLISH_IOS = "https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747"
+EVENT_GAMES_PATH = "/products/event-games/"
 KIGO_ENGLISH_WEB = "https://kigo.crosstechedu.com/"
 KIGO_ENGLISH_PLAY = "https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish"
-TRONG_CAY_PATH = "/projects/plant-trees/"
-TRONG_CAY_POLICY_PATH = "/projects/plant-trees/privacy/"
-TRONG_CAY_SUPPORT_PATH = "/projects/plant-trees/support/"
-FAST_NOTES_PATH = "/projects/fast-notes/"
-FAST_NOTES_SUPPORT_PATH = "/projects/fast-notes/support/"
-FAST_NOTES_PRIVACY_PATH = "/projects/fast-notes/privacy/"
-FAST_NOTES_PRIVACY_VI_PATH = "/projects/fast-notes/chinh-sach-bao-mat/"
-FAST_NOTES_TERMS_PATH = "/projects/fast-notes/terms/"
-FAST_NOTES_TERMS_VI_PATH = "/projects/fast-notes/dieu-khoan/"
+TRONG_CAY_PATH = "/products/plant-trees/"
+TRONG_CAY_POLICY_PATH = "/products/plant-trees/privacy/"
+TRONG_CAY_SUPPORT_PATH = "/products/plant-trees/support/"
+FAST_NOTES_PATH = "/products/fast-notes/"
+FAST_NOTES_SUPPORT_PATH = "/products/fast-notes/support/"
+FAST_NOTES_PRIVACY_PATH = "/products/fast-notes/privacy/"
+FAST_NOTES_PRIVACY_VI_PATH = "/products/fast-notes/chinh-sach-bao-mat/"
+FAST_NOTES_TERMS_PATH = "/products/fast-notes/terms/"
+FAST_NOTES_TERMS_VI_PATH = "/products/fast-notes/dieu-khoan/"
 FAST_NOTES_PATHS = (FAST_NOTES_PATH, FAST_NOTES_SUPPORT_PATH, FAST_NOTES_PRIVACY_PATH, FAST_NOTES_PRIVACY_VI_PATH, FAST_NOTES_TERMS_PATH, FAST_NOTES_TERMS_VI_PATH)
 
 VI_TOOLS = "/blog/cong-cu-ai-mien-phi-cho-doanh-nghiep-nho/"
@@ -307,6 +309,24 @@ def test_old_gplx_urls_redirect(client, old, new):
     assert {"source": old, "destination": new, "permanent": True} in redirects
 
 
+def test_old_projects_urls_redirect_to_products(client):
+    """Product pages moved from /projects/ to /products/; old links keep working."""
+    assert client.get("/projects/").status_code == 404
+    assert client.get("/products/").status_code == 200
+    redirects = json.loads((Path(__file__).resolve().parent.parent / "vercel.json").read_text())["redirects"]
+    sources = [r["source"] for r in redirects]
+    for old, new in (
+        ("/projects/", "/products/"),
+        ("/projects/:path*", "/products/:path*"),
+        ("/en/projects/", "/en/products/"),
+        ("/en/projects/:path*", "/en/products/:path*"),
+    ):
+        assert {"source": old, "destination": new, "permanent": True} in redirects
+    # Vercel applies the first match: specific legacy rules must precede the catch-all.
+    assert sources.index("/projects/farm-hub/privacy/") < sources.index("/projects/:path*")
+    assert all("/projects/" not in r["destination"] for r in redirects)
+
+
 @pytest.mark.parametrize(
     "path,lang,other,app_path,app_name,hidden_name,hidden_path",
     [
@@ -323,7 +343,8 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         KIGO_ENGLISH_PATH if lang == "vi" else EN_KIGO_ENGLISH_PATH,
         GPLX_PATH,
         app_path,
-        "/projects/face-find/",
+        "/products/face-find/",
+        EVENT_GAMES_PATH,
         TRONG_CAY_PATH,
     ):
         assert f'<a class="product__link" href="{product}">' in html, product
@@ -334,9 +355,19 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         "https://punch-calm.crosstechedu.com/",
     ):
         assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
-    assert html.count('class="product__link"') == 10
+    assert html.count('class="product__link"') == 11
     assert f'<h3 class="product__title">{app_name}</h3>' in html
     assert f'<h3 class="product__title">{hidden_name}</h3>' not in html and f'class="product__link" href="{hidden_path}"' not in html
+
+
+def test_event_games_page(client):
+    html = client.get(EVENT_GAMES_PATH).get_data(as_text=True)
+    assert html.count("<h1") == 1 and "Event Games" in html
+    for site in ("https://games.udika.com.vn/", "https://trangnguyen.udika.com.vn/", "https://studio.udika.com.vn/"):
+        assert f'href="{site}" target="_blank" rel="noopener"' in html, site
+    assert html.count('class="shot"') == 3
+    graph = {n["@type"]: n for n in _jsonld(html)["@graph"]}
+    assert graph["WebApplication"]["name"] == "Event Games"
 
 
 @pytest.mark.parametrize(
@@ -352,7 +383,8 @@ def test_kigo_english_landing_page(client, path, lang, other, hub_path, currency
     assert html.count("<h1") == 1 and "Kigo English" in html
     assert html.count(f'href="{KIGO_ENGLISH_WEB}" target="_blank" rel="noopener"') == 2
     assert html.count(f'href="{KIGO_ENGLISH_PLAY}" target="_blank" rel="noopener"') == 2
-    assert html.count('class="shot"') == 6
+    assert html.count(f'href="{KIGO_ENGLISH_IOS}" target="_blank" rel="noopener"') == 2
+    assert html.count('class="shot"') == 12  # 6 iPhone screens + 6 lesson topics
     assert f'hreflang="{"en" if lang == "vi" else "vi"}" href="{BASE}{other}"' in html
     graph = {n["@type"]: n for n in _jsonld(html)["@graph"]}
     app = graph["MobileApplication"]
@@ -482,7 +514,7 @@ def test_client_logos_link_out(client, path):
 
 @pytest.mark.parametrize(
     "path,title,more",
-    [("/", "Sản phẩm chúng tôi đã tham gia phát triển", "/projects/"), ("/en/", "Products we helped build", "/en/projects/")],
+    [("/", "Sản phẩm chúng tôi đã tham gia phát triển", "/products/"), ("/en/", "Products we helped build", "/en/products/")],
 )
 def test_product_flip_cards(client, path, title, more):
     html = client.get(path).get_data(as_text=True)
@@ -495,7 +527,7 @@ def test_product_flip_cards(client, path, title, more):
     backs = re.findall(r'product__face--back">\s*<a class="product__link" href="([^"]+)"', section)
     assert section.count('class="product__toggle" type="checkbox"') == len(backs)
     assert len(backs) == 4  # items with 2 stores
-    internal_front_pages = {KIGO_ENGLISH_PATH, EN_KIGO_ENGLISH_PATH, "/projects/face-find/", FAST_NOTES_PATH}
+    internal_front_pages = {KIGO_ENGLISH_PATH, EN_KIGO_ENGLISH_PATH, "/products/face-find/", FAST_NOTES_PATH}
     assert all(u.startswith("https://apps.apple.com/") for u in fronts if u not in internal_front_pages and u != PRUDENTIAL_WEB)
     # the Prudential web app has one face, opening the site in a new tab
     assert fronts.count(PRUDENTIAL_WEB) == 1

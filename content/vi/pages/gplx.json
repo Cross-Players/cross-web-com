@@ -1,5 +1,5 @@
 {
-  "slug": "projects/gplx",
+  "slug": "products/gplx",
   "translation_key": "gplx",
   "meta": {
     "title": "Ôn thi GPLX miễn phí: 600 câu, 15 hạng bằng | Cross Tech Edu",
@@ -126,7 +126,7 @@
         "note": {
           "text": "Ứng dụng không thu thập dữ liệu cá nhân, không yêu cầu tài khoản và không chứa công cụ theo dõi.",
           "label": "Đọc chính sách quyền riêng tư",
-          "href": "/projects/gplx/policy/"
+          "href": "/products/gplx/policy/"
         }
       }
     },

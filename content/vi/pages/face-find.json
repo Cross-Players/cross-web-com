@@ -1,5 +1,5 @@
 {
-  "slug": "projects/face-find",
+  "slug": "products/face-find",
   "translation_key": "face-find",
   "meta": {
     "title": "FaceFind: Tìm ảnh sự kiện bằng selfie | Cross Tech Edu",
@@ -11,7 +11,7 @@
       "type": "WebApplication",
       "name": "FaceFind",
       "description": "Ứng dụng web giúp khách sự kiện tìm ảnh có mình trong folder Google Drive bằng một tấm selfie.",
-      "url": "https://www.crosstechedu.com/projects/face-find/",
+      "url": "https://www.crosstechedu.com/products/face-find/",
       "category": "MultimediaApplication",
       "operating_system": "Web"
     }

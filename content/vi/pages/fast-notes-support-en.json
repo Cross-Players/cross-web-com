@@ -1,5 +1,5 @@
 {
-  "slug": "projects/fast-notes/support",
+  "slug": "products/fast-notes/support",
   "translation_key": "fast-notes-support-en",
   "meta": {
     "lang": "en",
@@ -24,7 +24,7 @@
           },
           {
             "label": "Privacy Policy",
-            "href": "/projects/fast-notes/privacy/",
+            "href": "/products/fast-notes/privacy/",
             "style": "secondary"
           }
         ],

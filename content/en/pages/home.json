@@ -52,29 +52,25 @@
           "icon_alt": "{name} app icon",
           "cover_alt": "{name} app screenshots"
         },
-        "more": {"label": "See more products", "href": "/en/projects/"},
+        "more": {"label": "See more products", "href": "/en/products/"},
         "items": [
           {
             "name": "Kigo English",
             "featured": true,
-            "badge": "Featured Product · Web & Google Play",
+            "badge": "Featured Product · Web, App Store, Google Play",
             "icon": "img/products/kigo-english/icon.png",
             "cover": "img/products/kigo-english/cover.webp",
-            "page": "/en/projects/kigo-english/",
+            "page": "/en/products/kigo-english/",
             "tagline": "Learn English naturally with Kigo the Corgi via Vietnamese folktales & 12 Zodiacs",
             "publisher": "Cross Tech Edu",
-            "body": "Interactive kids English learning app with 1,400+ spoken voice clips, Vietnamese folktales & legends (Bánh Chưng, Saint Gióng, Dragon & Fairy), 12-Zodiac puzzles, Phonics and TPR songs. Live on Web and Google Play.",
-            "tags": [
-              "Live on Web",
-              "Google Play",
-              "EdTech · Flutter"
-            ]
+            "body": "Interactive kids English learning app with 1,400+ spoken voice clips, Vietnamese folktales & legends (Bánh Chưng, Saint Gióng, Dragon & Fairy), 12-Zodiac puzzles, Phonics and TPR songs. Live on the Web, App Store and Google Play.",
+            "tags": ["Web", "App Store", "Google Play", "EdTech · Flutter"]
           },
           {
             "name": "FamHub",
             "icon": "img/products/famhub/icon.png",
             "cover": "img/products/famhub/cover-famhub.webp",
-            "page": "/projects/fam-hub/",
+            "page": "/products/fam-hub/",
             "tagline": "Safe zones, one-tap check-ins and daily tasks for kids",
             "publisher": "Cross Tech Edu",
             "body": "Family app: alerts for 3 safe zones, live location shared for 60 minutes, one-tap check-ins and daily tasks for children.",
@@ -94,7 +90,7 @@
           {
             "name": "FaceFind",
             "cover": "img/articles/facefind.jpg",
-            "page": "/projects/face-find/",
+            "page": "/products/face-find/",
             "tagline": "Find event photos with a single selfie — no app required",
             "publisher": "Cross Tech Edu",
             "body": "Organizers paste a Google Drive link and display a QR code. Guests snap a selfie in their browser to view and download every photo they appear in.",
@@ -106,7 +102,7 @@
           {
             "name": "Fast Notes",
             "cover": "img/products/fast-notes-cover.webp",
-            "page": "/projects/fast-notes/",
+            "page": "/products/fast-notes/",
             "tagline": "Paste a chat message — on-device AI extracts events & reminders",
             "publisher": "Cross Tech Edu",
             "body": "Paste messages, snap notices or speak a sentence: Fast Notes extracts events, contacts and lunar dates offline using on-device AI.",

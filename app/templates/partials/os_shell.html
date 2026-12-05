@@ -22,13 +22,14 @@
       <div class="os-app-banner os-app-banner--kigo">
         <img src="{{ asset('img/products/kigo-english/icon.png') }}" alt="Kigo English Corgi icon" width="72" height="72" class="os-app-banner__icon" loading="lazy">
         <div class="os-app-banner__copy">
-          <span class="os-pill os-pill--hot">{{ 'Ưu tiên #1 · EdTech Web & Android' if is_vi else 'Featured #1 · EdTech Web & Android' }}</span>
+          <span class="os-pill os-pill--hot">{{ 'Ưu tiên #1 · EdTech Web · iOS · Android' if is_vi else 'Featured #1 · EdTech Web · iOS · Android' }}</span>
           <p class="os-app-title">Kigo English — {{ 'Học tiếng Anh cùng Corgi Kigo' if is_vi else 'Learn English with Kigo the Corgi' }}</p>
-          <p class="os-app-desc">{{ '1.400+ giọng đọc chuẩn, truyện cổ tích Việt Nam (Bánh Chưng, Thánh Gióng, Con Rồng Cháu Tiên), ghép hình 12 Con Giáp, Phonics & vận động TPR.' if is_vi else '1,400+ spoken English clips, Vietnamese folktales, 12-Zodiac puzzles, Phonics & TPR movement songs on Web and Google Play.' }}</p>
+          <p class="os-app-desc">{{ '1.400+ giọng đọc chuẩn, truyện cổ tích Việt Nam (Bánh Chưng, Thánh Gióng, Con Rồng Cháu Tiên), ghép hình 12 Con Giáp, Phonics & vận động TPR.' if is_vi else '1,400+ spoken English clips, Vietnamese folktales, 12-Zodiac puzzles, Phonics & TPR movement songs on the Web, App Store and Google Play.' }}</p>
           <div class="os-app-actions">
-            <button type="button" class="btn btn-primary" data-os-nav="{{ '/projects/kigo-english/' if is_vi else '/en/projects/kigo-english/' }}">{{ 'Xem trang Kigo English' if is_vi else 'Explore Kigo English' }} →</button>
+            <button type="button" class="btn btn-primary" data-os-nav="{{ '/products/kigo-english/' if is_vi else '/en/products/kigo-english/' }}">{{ 'Xem trang Kigo English' if is_vi else 'Explore Kigo English' }} →</button>
             <button type="button" class="btn btn-secondary" data-os-ext="https://kigo.crosstechedu.com/">{{ 'Mở Web App ngay' if is_vi else 'Launch Web App' }} ↗</button>
             {% if on_home or (page is defined and 'kigo-english' in page.slug) %}
+            <button type="button" class="btn btn-secondary" data-os-ext="https://apps.apple.com/us/app/kigo-english-for-kids/id6839480747">App Store ↗</button>
             <button type="button" class="btn btn-secondary" data-os-ext="https://play.google.com/store/apps/details?id=com.crosstechedu.kigoenglish">Google Play ↗</button>
             {% endif %}
           </div>
@@ -37,29 +38,29 @@
 
       <p class="os-section-label">{{ 'Các sản phẩm nổi bật khác của Cross Tech Edu' if is_vi else 'More flagship products by Cross Tech Edu' }}</p>
       <div class="os-mini-grid">
-        <button type="button" class="os-mini-card" data-os-nav="{{ '/projects/kigo/' if is_vi else '/projects/fam-hub/' }}">
+        <button type="button" class="os-mini-card" data-os-nav="{{ '/products/kigo/' if is_vi else '/products/fam-hub/' }}">
           <span class="os-mini-card__tag">iOS · Family</span>
           <strong>{{ 'Kigo (FamHub)' if is_vi else 'FamHub' }}</strong>
           <span>{{ '3 vùng an toàn, check-in 1 chạm & giao việc cho con.' if is_vi else '3 safe zones, one-tap check-ins & daily kids tasks.' }}</span>
         </button>
-        <button type="button" class="os-mini-card" data-os-nav="/projects/face-find/">
+        <button type="button" class="os-mini-card" data-os-nav="/products/face-find/">
           <span class="os-mini-card__tag">Web · AI</span>
           <strong>FaceFind</strong>
           <span>{{ 'Chụp 1 tấm selfie để tìm ảnh sự kiện trên Google Drive.' if is_vi else 'Find event photos from Google Drive with one selfie.' }}</span>
         </button>
-        <button type="button" class="os-mini-card" data-os-nav="/projects/fast-notes/">
+        <button type="button" class="os-mini-card" data-os-nav="/products/fast-notes/">
           <span class="os-mini-card__tag">iOS · On-Device AI</span>
           <strong>Fast Notes</strong>
           <span>{{ 'Dán tin nhắn Zalo/Messenger, tự tách lịch hẹn & âm lịch.' if is_vi else 'Paste chat messages to extract events & reminders offline.' }}</span>
         </button>
-        <button type="button" class="os-mini-card" data-os-nav="/projects/gplx/">
+        <button type="button" class="os-mini-card" data-os-nav="/products/gplx/">
           <span class="os-mini-card__tag">iOS · EdTech</span>
           <strong>GPLX</strong>
           <span>{{ '600 câu hỏi ôn thi bằng lái xe, 15 hạng bằng, không quảng cáo.' if is_vi else '600 driving theory questions across 15 classes, ad-free.' }}</span>
         </button>
       </div>
       <div class="os-win__foot">
-        <button type="button" class="btn btn-secondary" data-os-nav="{{ '/projects/' if is_vi else '/en/projects/' }}">{{ 'Xem toàn bộ 10 sản phẩm' if is_vi else 'View all 10 products' }} →</button>
+        <button type="button" class="btn btn-secondary" data-os-nav="{{ '/products/' if is_vi else '/en/products/' }}">{{ 'Xem toàn bộ 11 sản phẩm' if is_vi else 'View all 11 products' }} →</button>
         <button type="button" class="btn btn-primary" data-os-open="scope">{{ 'Ước tính chi phí làm app tương tự' if is_vi else 'Estimate a similar app' }}</button>
       </div>
     </div>

@@ -54,11 +54,11 @@
         "title": "Công ty",
         "links": [
           {"label": "Sản phẩm đã tham gia", "href": "#work"},
-          {"label": "Sản phẩm tự phát triển", "href": "/projects/"},
-          {"label": "Ứng dụng Kigo English", "href": "/projects/kigo-english/"},
+          {"label": "Sản phẩm tự phát triển", "href": "/products/"},
+          {"label": "Ứng dụng Kigo English", "href": "/products/kigo-english/"},
           {"label": "Trợ lý AI bất động sản", "href": "/san-pham/tro-ly-bds-43/"},
-          {"label": "Ứng dụng ôn thi GPLX", "href": "/projects/gplx/"},
-          {"label": "Ứng dụng Kigo", "href": "/projects/kigo/"},
+          {"label": "Ứng dụng ôn thi GPLX", "href": "/products/gplx/"},
+          {"label": "Ứng dụng Kigo", "href": "/products/kigo/"},
           {"label": "Khách hàng của chúng tôi", "href": "#clients"},
           {"label": "Giới thiệu Cross Tech Edu", "href": "https://www.crosstechedu.site/about"},
           {"label": "Liên hệ báo giá", "href": "#contact"}

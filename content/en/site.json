@@ -54,9 +54,9 @@
         "title": "Company",
         "links": [
           {"label": "Products we built", "href": "#work"},
-          {"label": "Our own products", "href": "/en/projects/"},
-          {"label": "Kigo English app", "href": "/en/projects/kigo-english/"},
-          {"label": "FamHub app", "href": "/projects/fam-hub/"},
+          {"label": "Our own products", "href": "/en/products/"},
+          {"label": "Kigo English app", "href": "/en/products/kigo-english/"},
+          {"label": "FamHub app", "href": "/products/fam-hub/"},
           {"label": "Our clients", "href": "#clients"},
           {"label": "About Cross Tech Edu", "href": "https://www.crosstechedu.site/about"},
           {"label": "Request a quote", "href": "#contact"}
