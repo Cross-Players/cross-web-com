@@ -3,9 +3,9 @@
   "translation_key": "tools",
   "meta": {
     "title": "Công cụ | Cross Tech Edu",
-    "description": "Các công cụ Cross Tech Edu đang vận hành: One Post - Lên Sóng để đăng bài lên nhiều mạng xã hội cùng lúc, và FaceFind để khách sự kiện tìm ảnh của mình bằng selfie.",
+    "description": "Các công cụ Cross Tech Edu đang vận hành: One Post - Lên Sóng để đăng bài lên nhiều mạng xã hội cùng lúc, FaceFind để khách sự kiện tìm ảnh của mình bằng selfie, và Lingo Sings để học tiếng Trung qua bài hát.",
     "breadcrumb": "Công cụ",
-    "updated": "2026-12-05"
+    "updated": "2026-12-06"
   },
   "blocks": [
     {
@@ -23,7 +23,7 @@
         ],
         "rate": {
           "label": "Đang hoạt động",
-          "amount": "2",
+          "amount": "3",
           "unit": "công cụ",
           "note": "Danh sách sẽ được bổ sung khi có công cụ mới."
         }
@@ -51,6 +51,14 @@
             "host": "face-find.crosstechedu.com",
             "url": "https://face-find.crosstechedu.com/",
             "cta": "Mở FaceFind"
+          },
+          {
+            "kicker": "Học ngoại ngữ",
+            "title": "Lingo Sings",
+            "body": "Học tiếng Trung qua bài hát: nghe nhạc, đọc pinyin, tập viết chữ Hán và ôn từ vựng.",
+            "host": "tools.crosstechedu.com/lingo-sings",
+            "url": "https://tools.crosstechedu.com/lingo-sings",
+            "cta": "Mở Lingo Sings"
           }
         ]
       }
