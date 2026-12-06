@@ -14,6 +14,7 @@ PRIVACY_PATH = "/san-pham/tro-ly-bds-43/privacy-policy/"
 GPLX_PATH = "/products/gplx/"
 GPLX_POLICY_PATH = "/products/gplx/policy/"
 GPLX_SUPPORT_PATH = "/products/gplx/support/"
+GPLX_TERMS_PATH = "/products/gplx/terms/"
 PROJECTS_PATH = "/products/"
 EN_PROJECTS_PATH = "/en/products/"
 FAMHUB_POLICY_PATH = "/products/fam-hub/privacy/"
@@ -176,6 +177,16 @@ def test_gplx_policy_page(client):
     assert '<div lang="en">' in html and "does not collect personal data" in html
     assert "support@crosstechedu.com" in html
 
+
+
+def test_gplx_terms_page(client):
+    html = client.get(GPLX_TERMS_PATH).get_data(as_text=True)
+    assert html.count("<h1") == 1
+    assert "không bảo đảm" in html and "Standard EULA" in html
+    assert '<div lang="en">' in html and "Terms of Service (English)" in html
+    assert f'href="{GPLX_POLICY_PATH}"' in html
+    policy = client.get(GPLX_POLICY_PATH).get_data(as_text=True)
+    assert f'href="{GPLX_TERMS_PATH}"' in policy
 
 def test_famhub_policy_page(client):
     """The App Store listing and the app's Settings screen link to this URL."""
