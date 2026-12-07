@@ -5,6 +5,16 @@
   {% include "blocks/_section_head.html" %}
   <ul class="channels">
     {% for c in d['items'] %}
+    {% if d.card_link and c.url %}
+    {# Whole card is the link: the title's anchor stretches over the card, so
+       screen readers announce just the tool name and the body stays selectable. #}
+    <li class="channel channel--link">
+      <p class="eyebrow">{{ c.kicker }}</p>
+      <h3><a class="channel__link" href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title }}<span class="sr-only"> (mở trong tab mới)</span></a></h3>
+      <p class="text-muted">{{ c.body }}</p>
+      <p class="channel__host">{{ c.host }} <span aria-hidden="true">↗</span></p>
+    </li>
+    {% else %}
     <li class="channel">
       <p class="eyebrow">{{ c.kicker }}</p>
       <h3>{{ c.title }}</h3>
@@ -14,6 +24,7 @@
       <a class="btn btn-{{ 'primary' if loop.first else 'secondary' }}" href="{{ c.url }}" target="_blank" rel="noopener">{{ c.cta }} <span aria-hidden="true">↗</span></a>
       {% endif %}
     </li>
+    {% endif %}
     {% endfor %}
   </ul>
   {% if d.note %}

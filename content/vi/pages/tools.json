@@ -13,7 +13,7 @@
       "data": {
         "kicker": "Cross Tech Edu · Công cụ",
         "title": "Các công cụ Cross Tech Edu đang dùng mỗi ngày.",
-        "lead": "Mỗi công cụ chạy trên hạ tầng riêng của Cross Tech Edu. Chọn một công cụ bên dưới để mở.",
+        "lead": "Mỗi công cụ chạy trên hạ tầng riêng của Cross Tech Edu. Bấm vào một công cụ bên dưới để mở.",
         "ctas": [
           {
             "label": "Xem danh sách công cụ",
@@ -35,30 +35,28 @@
         "id": "cong-cu",
         "kicker": "Danh sách",
         "title": "Công cụ",
+        "card_link": true,
         "items": [
           {
             "kicker": "Mạng xã hội",
             "title": "One Post - Lên Sóng",
             "body": "Soạn một lần, lên lịch và đăng bài lên nhiều mạng xã hội cùng lúc.",
             "host": "tools.crosstechedu.com/one-post",
-            "url": "https://tools.crosstechedu.com/one-post",
-            "cta": "Mở One Post"
+            "url": "https://tools.crosstechedu.com/one-post"
           },
           {
             "kicker": "Sự kiện",
             "title": "FaceFind",
             "body": "Khách sự kiện chụp một tấm selfie là thấy ngay các ảnh có mình. Chủ sự kiện chỉ cần dán link Google Drive và đưa mã QR, khách không cần cài ứng dụng.",
             "host": "face-find.crosstechedu.com",
-            "url": "https://face-find.crosstechedu.com/",
-            "cta": "Mở FaceFind"
+            "url": "https://face-find.crosstechedu.com/"
           },
           {
             "kicker": "Học ngoại ngữ",
             "title": "Lingo Sings",
             "body": "Học tiếng Trung qua bài hát: nghe nhạc, đọc pinyin, tập viết chữ Hán và ôn từ vựng.",
             "host": "tools.crosstechedu.com/lingo-sings",
-            "url": "https://tools.crosstechedu.com/lingo-sings",
-            "cta": "Mở Lingo Sings"
+            "url": "https://tools.crosstechedu.com/lingo-sings"
           }
         ]
       }
