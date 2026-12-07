@@ -655,6 +655,13 @@ html.dark .logo-card:hover { background: #ffffff; }
 .channel__host { margin: auto 0 18px; font-family: var(--font-mono); font-size: 12.5px; color: var(--color-accent-2); word-break: break-all; }
 .channel__img { width: 100%; height: auto; display: block; border-radius: var(--radius-md); object-fit: cover; margin-bottom: 14px; }
 .channel__title { font-family: var(--font-heading); font-weight: 800; font-size: clamp(20px, 2.2vw, 24px); margin: 0 0 6px; color: var(--color-text); }
+/* Whole-card link (tools page): the title anchor's ::after covers the card. */
+.channel--link { position: relative; cursor: pointer; }
+.channel__link { color: inherit; text-decoration: none; }
+.channel__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.channel__link:focus-visible { outline: none; }
+.channel--link:has(.channel__link:focus-visible) { transform: translateY(-2px); border-color: var(--color-accent); box-shadow: var(--shadow-md); outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.channel--link:hover h3, .channel--link:has(.channel__link:focus-visible) h3 { color: var(--color-accent); }
 .channels__note { margin: 16px 0 0; padding: 16px 20px; border-radius: var(--radius-md); background: var(--color-surface); border: var(--rule); font-size: 14px; }
 
 /* ─── FAQ ─── */

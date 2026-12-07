@@ -605,3 +605,14 @@ def test_on_page_seo_audit(client, path):
     for url in ("facebook.com/profile.php?id=61578180279419", "x.com/CrossTechEdu", "linkedin.com/company/cross-tech-edu"):
         assert url in page
     assert page.count('class="share-btn"') == (0 if path in ("/", "/en/") else 3)
+
+
+def test_tools_cards_are_whole_card_links(client):
+    """Tools page: no 'Mở ...' buttons, each card's title link covers the card."""
+    html = client.get("/tools/").get_data(as_text=True)
+    assert html.count('class="channel channel--link"') == 3
+    section = html.split('id="cong-cu"')[1].split("</section>")[0]
+    assert "Mở One Post" not in html and "btn" not in section
+    for url in ("https://tools.crosstechedu.com/one-post", "https://face-find.crosstechedu.com/",
+                "https://tools.crosstechedu.com/lingo-sings"):
+        assert f'class="channel__link" href="{url}" target="_blank" rel="noopener"' in html
