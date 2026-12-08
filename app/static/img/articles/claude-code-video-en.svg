@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="cc-en-title cc-en-desc" font-family="Archivo, Segoe UI, system-ui, sans-serif">
+  <title id="cc-en-title">Workflow for making videos with Claude Code</title>
+  <desc id="cc-en-desc">Four steps to turn kigo.crosstechedu.com into an MP4 video with Claude Code: inspect the page, capture UI clips with Playwright, build Remotion scenes and render via FFmpeg.</desc>
+  <rect width="960" height="470" fill="#f3f2f2"/>
+  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">Making a video with Claude Code</text>
+  <text x="40" y="84" font-size="16" fill="#605d5d">Example: building a product promo video for kigo.crosstechedu.com</text>
+
+  <rect x="40" y="120" width="200" height="230" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
+  <text x="58" y="156" font-size="18" font-weight="bold" fill="#ec3013">1. Read context</text>
+  <text x="58" y="190" font-size="15" fill="#201e1d">Claude Code reads</text>
+  <text x="58" y="214" font-size="15" fill="#201e1d">product copy from</text>
+  <text x="58" y="238" font-size="15" fill="#605d5d">kigo.crosstechedu.com</text>
+  <text x="58" y="274" font-size="14" fill="#605d5d">Output: timed</text>
+  <text x="58" y="296" font-size="14" fill="#605d5d">scene storyboard</text>
+
+  <line x1="244" y1="235" x2="266" y2="235" stroke="#605d5d" stroke-width="2.5"/>
+  <polygon points="266,229 276,235 266,241" fill="#605d5d"/>
+
+  <rect x="276" y="120" width="200" height="230" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
+  <text x="294" y="156" font-size="18" font-weight="bold" fill="#201e1d">2. Capture UI</text>
+  <text x="294" y="190" font-size="15" fill="#201e1d">Playwright opens</text>
+  <text x="294" y="214" font-size="15" fill="#201e1d">Phonics, folktales</text>
+  <text x="294" y="238" font-size="15" fill="#605d5d">and Kigo games</text>
+  <text x="294" y="274" font-size="14" fill="#605d5d">Output: clean clips</text>
+  <text x="294" y="296" font-size="14" fill="#605d5d">and PNG frames</text>
+
+  <line x1="480" y1="235" x2="502" y2="235" stroke="#605d5d" stroke-width="2.5"/>
+  <polygon points="502,229 512,235 502,241" fill="#605d5d"/>
+
+  <rect x="512" y="120" width="200" height="230" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
+  <text x="530" y="156" font-size="18" font-weight="bold" fill="#201e1d">3. Code scenes</text>
+  <text x="530" y="190" font-size="15" fill="#201e1d">Claude Code writes</text>
+  <text x="530" y="214" font-size="15" fill="#201e1d">Remotion React</text>
+  <text x="530" y="238" font-size="15" fill="#605d5d">scenes + captions</text>
+  <text x="530" y="274" font-size="14" fill="#605d5d">Output: TSX files</text>
+  <text x="530" y="296" font-size="14" fill="#605d5d">tracked in Git</text>
+
+  <line x1="716" y1="235" x2="738" y2="235" stroke="#605d5d" stroke-width="2.5"/>
+  <polygon points="738,229 748,235 738,241" fill="#605d5d"/>
+
+  <rect x="748" y="120" width="172" height="230" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
+  <text x="766" y="156" font-size="18" font-weight="bold" fill="#ec3013">4. Render MP4</text>
+  <text x="766" y="190" font-size="15" fill="#201e1d">Remotion + FFmpeg</text>
+  <text x="766" y="214" font-size="15" fill="#201e1d">export 1080x1920</text>
+  <text x="766" y="238" font-size="15" fill="#605d5d">or 1920x1080</text>
+  <text x="766" y="274" font-size="14" fill="#605d5d">Output: final MP4</text>
+  <text x="766" y="296" font-size="14" fill="#605d5d">ready to publish</text>
+
+  <text x="40" y="422" font-size="15" fill="#605d5d">Every step re-runs from one command whenever Kigo English updates its UI or adds new lessons.</text>
+</svg>

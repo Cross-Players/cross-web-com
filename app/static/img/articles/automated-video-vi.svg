@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="auto-vid-vi-title auto-vid-vi-desc" font-family="Archivo, Segoe UI, system-ui, sans-serif">
+  <title id="auto-vid-vi-title">Kiến trúc làm video tự động theo mô hình pSEO</title>
+  <desc id="auto-vid-vi-desc">Pipeline làm video tự động hàng loạt từ dữ liệu bài học trên kigo.crosstechedu.com: tệp JSON bài học kết hợp template và giọng đọc cache để render hàng loạt MP4 và kiểm tra trước khi đăng.</desc>
+  <rect width="960" height="470" fill="#f3f2f2"/>
+  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">Kiến trúc làm video tự động hàng loạt (Programmatic Video)</text>
+  <text x="40" y="84" font-size="16" fill="#605d5d">1 nguồn dữ liệu bài học + 1 bộ mẫu dựng + 1 đường ống xuất bản = nhiều video khác biệt</text>
+
+  <rect x="40" y="120" width="210" height="120" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
+  <text x="58" y="154" font-size="17" font-weight="bold" fill="#ec3013">Dữ liệu lessons.json</text>
+  <text x="58" y="184" font-size="14" fill="#201e1d">8 truyện cổ tích, 12 con</text>
+  <text x="58" y="206" font-size="14" fill="#605d5d">giáp, Phonics từ trang</text>
+  <text x="58" y="226" font-size="14" fill="#605d5d">kigo.crosstechedu.com</text>
+
+  <rect x="40" y="260" width="210" height="100" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
+  <text x="58" y="294" font-size="17" font-weight="bold" fill="#201e1d">Template &amp; Cache</text>
+  <text x="58" y="322" font-size="14" fill="#605d5d">Mẫu Remotion / FFmpeg</text>
+  <text x="58" y="344" font-size="14" fill="#605d5d">+ audio giọng đọc cache</text>
+
+  <line x1="254" y1="180" x2="310" y2="230" stroke="#605d5d" stroke-width="2.5"/>
+  <line x1="254" y1="310" x2="310" y2="250" stroke="#605d5d" stroke-width="2.5"/>
+
+  <rect x="314" y="160" width="210" height="160" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
+  <text x="332" y="196" font-size="17" font-weight="bold" fill="#201e1d">Render hàng loạt</text>
+  <text x="332" y="226" font-size="14" fill="#201e1d">Ghép ảnh, phụ đề, âm</text>
+  <text x="332" y="248" font-size="14" fill="#201e1d">thanh riêng cho từng</text>
+  <text x="332" y="270" font-size="14" fill="#605d5d">bài học -> xuất N file</text>
+  <text x="332" y="292" font-size="14" fill="#605d5d">MP4 theo cấu hình</text>
+
+  <line x1="528" y1="240" x2="572" y2="240" stroke="#605d5d" stroke-width="2.5"/>
+  <polygon points="572,234 582,240 572,246" fill="#605d5d"/>
+
+  <rect x="582" y="160" width="150" height="160" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
+  <text x="598" y="196" font-size="17" font-weight="bold" fill="#ec3013">Kiểm tra</text>
+  <text x="598" y="226" font-size="14" fill="#201e1d">Chống trùng lặp,</text>
+  <text x="598" y="248" font-size="14" fill="#201e1d">soát chính tả,</text>
+  <text x="598" y="270" font-size="14" fill="#605d5d">duyệt mẫu trước</text>
+  <text x="598" y="292" font-size="14" fill="#605d5d">khi lên lịch</text>
+
+  <line x1="736" y1="240" x2="764" y2="240" stroke="#605d5d" stroke-width="2.5"/>
+  <polygon points="764,234 774,240 764,246" fill="#605d5d"/>
+
+  <rect x="774" y="160" width="146" height="160" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
+  <text x="790" y="196" font-size="17" font-weight="bold" fill="#201e1d">Đăng đa kênh</text>
+  <text x="790" y="226" font-size="14" fill="#201e1d">Shorts, TikTok,</text>
+  <text x="790" y="248" font-size="14" fill="#201e1d">Reels và nhúng</text>
+  <text x="790" y="270" font-size="14" fill="#605d5d">vào trang pSEO</text>
+  <text x="790" y="292" font-size="14" fill="#605d5d">Kigo English</text>
+
+  <text x="40" y="422" font-size="15" fill="#605d5d">Mỗi video có câu mở đầu, từ vựng và ví dụ riêng để giữ giá trị cho người xem, tránh bị đánh giá nội dung mỏng.</text>
+</svg>
