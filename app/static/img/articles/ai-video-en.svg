@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="ai-vid-en-title ai-vid-en-desc" font-family="Archivo, Segoe UI, system-ui, sans-serif">
-  <title id="ai-vid-en-title">5-step AI video workflow</title>
-  <desc id="ai-vid-en-desc">Five steps to create a video with AI using kigo.crosstechedu.com as an example: pick a topic, draft script, generate voiceover, combine real UI capture with AI visuals, edit and label AI content.</desc>
+  <title id="ai-vid-en-title">5 simple steps to make a video with AI</title>
+  <desc id="ai-vid-en-desc">Five beginner steps to create a video with AI: pick one clear idea, draft the script, generate or record voiceover, use real screen or product clips (such as Kigo English), edit captions and add AI disclosure.</desc>
   <rect width="960" height="470" fill="#f3f2f2"/>
-  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">5-step AI video creation workflow</text>
-  <text x="40" y="84" font-size="16" fill="#605d5d">Example: promoting the Banh Chung story and Phonics lessons on kigo.crosstechedu.com</text>
+  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">5 easy steps to make a video with AI</text>
+  <text x="40" y="84" font-size="16" fill="#605d5d">Only basic browser and phone skills needed — illustrated with a Kigo English example</text>
 
   <rect x="40" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="54" y="156" font-size="17" font-weight="bold" fill="#201e1d">1. Pick angle</text>
-  <text x="54" y="188" font-size="14" fill="#605d5d">Choose one topic</text>
-  <text x="54" y="210" font-size="14" fill="#605d5d">on Kigo English,</text>
-  <text x="54" y="232" font-size="14" fill="#605d5d">e.g. Phonics for</text>
-  <text x="54" y="254" font-size="14" fill="#605d5d">ages 3 to 7</text>
+  <text x="54" y="156" font-size="17" font-weight="bold" fill="#201e1d">1. Pick 1 topic</text>
+  <text x="54" y="188" font-size="14" fill="#605d5d">Keep a short clip</text>
+  <text x="54" y="210" font-size="14" fill="#605d5d">focused on 1 point,</text>
+  <text x="54" y="232" font-size="14" fill="#605d5d">e.g. kids learning</text>
+  <text x="54" y="254" font-size="14" fill="#605d5d">via one story</text>
 
   <rect x="219" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="233" y="156" font-size="17" font-weight="bold" fill="#201e1d">2. AI script</text>
-  <text x="233" y="188" font-size="14" fill="#605d5d">Use ChatGPT,</text>
-  <text x="233" y="210" font-size="14" fill="#605d5d">Claude or Gemini</text>
-  <text x="233" y="232" font-size="14" fill="#605d5d">for a 3s hook and</text>
-  <text x="233" y="254" font-size="14" fill="#605d5d">45s shot list</text>
+  <text x="233" y="156" font-size="17" font-weight="bold" fill="#201e1d">2. Write script</text>
+  <text x="233" y="188" font-size="14" fill="#605d5d">Ask ChatGPT or</text>
+  <text x="233" y="210" font-size="14" fill="#605d5d">Gemini for a clear</text>
+  <text x="233" y="232" font-size="14" fill="#605d5d">30–45s narration</text>
+  <text x="233" y="254" font-size="14" fill="#605d5d">and opening line</text>
 
   <rect x="398" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="412" y="156" font-size="17" font-weight="bold" fill="#201e1d">3. Voiceover</text>
-  <text x="412" y="188" font-size="14" fill="#605d5d">Generate clear</text>
-  <text x="412" y="210" font-size="14" fill="#605d5d">narration and</text>
-  <text x="412" y="232" font-size="14" fill="#605d5d">sample English</text>
-  <text x="412" y="254" font-size="14" fill="#605d5d">pronunciation</text>
+  <text x="412" y="156" font-size="17" font-weight="bold" fill="#201e1d">3. Add voice</text>
+  <text x="412" y="188" font-size="14" fill="#605d5d">Turn the script</text>
+  <text x="412" y="210" font-size="14" fill="#605d5d">into an AI voice</text>
+  <text x="412" y="232" font-size="14" fill="#605d5d">file, or record</text>
+  <text x="412" y="254" font-size="14" fill="#605d5d">on your phone</text>
 
   <rect x="577" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="591" y="156" font-size="17" font-weight="bold" fill="#201e1d">4. Visuals</text>
-  <text x="591" y="188" font-size="14" fill="#605d5d">Record real Kigo</text>
-  <text x="591" y="210" font-size="14" fill="#605d5d">web gameplay,</text>
-  <text x="591" y="232" font-size="14" fill="#605d5d">blend with AI</text>
-  <text x="591" y="254" font-size="14" fill="#605d5d">B-roll scenes</text>
+  <text x="591" y="156" font-size="17" font-weight="bold" fill="#201e1d">4. Real visuals</text>
+  <text x="591" y="188" font-size="14" fill="#605d5d">Record your real</text>
+  <text x="591" y="210" font-size="14" fill="#605d5d">product or app,</text>
+  <text x="591" y="232" font-size="14" fill="#605d5d">using AI art only</text>
+  <text x="591" y="254" font-size="14" fill="#605d5d">for intro scenes</text>
 
   <rect x="756" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
   <text x="770" y="156" font-size="17" font-weight="bold" fill="#ec3013">5. Edit &amp; label</text>
-  <text x="770" y="188" font-size="14" fill="#201e1d">Assemble captions,</text>
-  <text x="770" y="210" font-size="14" fill="#201e1d">check accuracy,</text>
-  <text x="770" y="232" font-size="14" fill="#ec3013">add AI disclosure</text>
-  <text x="770" y="254" font-size="14" fill="#ec3013">where required</text>
+  <text x="770" y="188" font-size="14" fill="#201e1d">Join in CapCut,</text>
+  <text x="770" y="210" font-size="14" fill="#201e1d">fix captions, and</text>
+  <text x="770" y="232" font-size="14" fill="#ec3013">turn on AI label</text>
+  <text x="770" y="254" font-size="14" fill="#ec3013">before posting</text>
 
-  <text x="40" y="422" font-size="15" fill="#605d5d">Best practice: anchor the video with real screens from kigo.crosstechedu.com so parents see the actual app.</text>
+  <text x="40" y="422" font-size="15" fill="#605d5d">Tip: showing real product screens (like Kigo English) builds far more trust than 100% synthetic AI footage.</text>
 </svg>

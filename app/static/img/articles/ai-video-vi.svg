@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="ai-vid-vi-title ai-vid-vi-desc" font-family="Archivo, Segoe UI, system-ui, sans-serif">
-  <title id="ai-vid-vi-title">Quy trình 5 bước làm video từ AI</title>
-  <desc id="ai-vid-vi-desc">Năm bước làm video bằng AI với ví dụ trang kigo.crosstechedu.com: trích xuất thông tin, viết kịch bản, tạo giọng đọc, chuẩn bị hình ảnh và ghép xuất bản kèm dán nhãn AI.</desc>
+  <title id="ai-vid-vi-title">Quy trình 5 bước làm video từ AI dễ hiểu</title>
+  <desc id="ai-vid-vi-desc">Năm bước đơn giản làm video từ AI cho người mới: chọn 1 ý chính, nhờ AI viết lời thoại, tạo giọng đọc, ghép ảnh hoặc quay màn hình thật (ví dụ Kigo English), rồi thêm phụ đề và dán nhãn AI.</desc>
   <rect width="960" height="470" fill="#f3f2f2"/>
-  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">Quy trình 5 bước làm video từ AI</text>
-  <text x="40" y="84" font-size="16" fill="#605d5d">Áp dụng cho video giới thiệu truyện Bánh Chưng và Phonics trên kigo.crosstechedu.com</text>
+  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">5 bước làm video từ AI ai cũng làm được</text>
+  <text x="40" y="84" font-size="16" fill="#605d5d">Chỉ cần biết dùng trình duyệt và điện thoại — minh họa qua ví dụ app Kigo English</text>
 
   <rect x="40" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="54" y="156" font-size="17" font-weight="bold" fill="#201e1d">1. Chốt mục tiêu</text>
-  <text x="54" y="188" font-size="14" fill="#605d5d">Chọn 1 chủ đề</text>
-  <text x="54" y="210" font-size="14" fill="#605d5d">trên Kigo English,</text>
-  <text x="54" y="232" font-size="14" fill="#605d5d">ví dụ bé 3–7 tuổi</text>
-  <text x="54" y="254" font-size="14" fill="#605d5d">học Phonics</text>
+  <text x="54" y="156" font-size="17" font-weight="bold" fill="#201e1d">1. Chọn 1 ý chính</text>
+  <text x="54" y="188" font-size="14" fill="#605d5d">Video ngắn chỉ nên</text>
+  <text x="54" y="210" font-size="14" fill="#605d5d">nói đúng 1 điểm</text>
+  <text x="54" y="232" font-size="14" fill="#605d5d">Ví dụ: bé học chữ</text>
+  <text x="54" y="254" font-size="14" fill="#605d5d">qua truyện Bánh Chưng</text>
 
   <rect x="219" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="233" y="156" font-size="17" font-weight="bold" fill="#201e1d">2. Viết kịch bản</text>
-  <text x="233" y="188" font-size="14" fill="#605d5d">Dùng ChatGPT,</text>
-  <text x="233" y="210" font-size="14" fill="#605d5d">Claude, Gemini</text>
-  <text x="233" y="232" font-size="14" fill="#605d5d">viết hook 3 giây</text>
-  <text x="233" y="254" font-size="14" fill="#605d5d">và lời thoại 45s</text>
+  <text x="233" y="156" font-size="17" font-weight="bold" fill="#201e1d">2. AI viết lời thoại</text>
+  <text x="233" y="188" font-size="14" fill="#605d5d">Nhờ ChatGPT hoặc</text>
+  <text x="233" y="210" font-size="14" fill="#605d5d">Gemini viết kịch</text>
+  <text x="233" y="232" font-size="14" fill="#605d5d">bản ngắn 30–45</text>
+  <text x="233" y="254" font-size="14" fill="#605d5d">giây, dễ nghe</text>
 
   <rect x="398" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="412" y="156" font-size="17" font-weight="bold" fill="#201e1d">3. Giọng đọc AI</text>
-  <text x="412" y="188" font-size="14" fill="#605d5d">Tạo giọng đọc</text>
-  <text x="412" y="210" font-size="14" fill="#605d5d">tiếng Việt + câu</text>
-  <text x="412" y="232" font-size="14" fill="#605d5d">tiếng Anh mẫu</text>
-  <text x="412" y="254" font-size="14" fill="#605d5d">rõ chữ, tốc độ vừa</text>
+  <text x="412" y="156" font-size="17" font-weight="bold" fill="#201e1d">3. Tạo giọng đọc</text>
+  <text x="412" y="188" font-size="14" fill="#605d5d">Chuyển lời thoại</text>
+  <text x="412" y="210" font-size="14" fill="#605d5d">thành file âm thanh</text>
+  <text x="412" y="232" font-size="14" fill="#605d5d">hoặc tự thu âm</text>
+  <text x="412" y="254" font-size="14" fill="#605d5d">bằng điện thoại</text>
 
   <rect x="577" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="591" y="156" font-size="17" font-weight="bold" fill="#201e1d">4. Hình &amp; cảnh</text>
-  <text x="591" y="188" font-size="14" fill="#605d5d">Quay màn hình</text>
-  <text x="591" y="210" font-size="14" fill="#605d5d">web Kigo thật</text>
-  <text x="591" y="232" font-size="14" fill="#605d5d">kết hợp B-roll</text>
-  <text x="591" y="254" font-size="14" fill="#605d5d">minh họa từ AI</text>
+  <text x="591" y="156" font-size="17" font-weight="bold" fill="#201e1d">4. Hình ảnh thật</text>
+  <text x="591" y="188" font-size="14" fill="#605d5d">Quay màn hình app</text>
+  <text x="591" y="210" font-size="14" fill="#605d5d">hoặc sản phẩm thật,</text>
+  <text x="591" y="232" font-size="14" fill="#605d5d">chỉ dùng ảnh AI</text>
+  <text x="591" y="254" font-size="14" fill="#605d5d">cho cảnh dẫn đầu</text>
 
   <rect x="756" y="122" width="164" height="226" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
-  <text x="770" y="156" font-size="17" font-weight="bold" fill="#ec3013">5. Dựng &amp; nhãn</text>
-  <text x="770" y="188" font-size="14" fill="#201e1d">Ghép CapCut,</text>
-  <text x="770" y="210" font-size="14" fill="#201e1d">sửa phụ đề tay,</text>
-  <text x="770" y="232" font-size="14" fill="#ec3013">dán nhãn AI theo</text>
-  <text x="770" y="254" font-size="14" fill="#ec3013">Luật 134/2025</text>
+  <text x="770" y="156" font-size="17" font-weight="bold" fill="#ec3013">5. Ghép &amp; xuất</text>
+  <text x="770" y="188" font-size="14" fill="#201e1d">Dùng CapCut ghép</text>
+  <text x="770" y="210" font-size="14" fill="#201e1d">lại, sửa phụ đề,</text>
+  <text x="770" y="232" font-size="14" fill="#ec3013">dán nhãn nội dung</text>
+  <text x="770" y="254" font-size="14" fill="#ec3013">AI khi đăng bài</text>
 
-  <text x="40" y="422" font-size="15" fill="#605d5d">Mẹo thực tế: giữ cảnh quay thật từ kigo.crosstechedu.com làm trụ, chỉ dùng AI cho phần phụ đề, giọng đọc và dẫn nhập.</text>
+  <text x="40" y="422" font-size="15" fill="#605d5d">Mẹo nhỏ: video có hình ảnh thật của sản phẩm hoặc ứng dụng luôn tạo niềm tin tốt hơn ảnh vẽ 100% bằng AI.</text>
 </svg>

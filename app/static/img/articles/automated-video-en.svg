@@ -1,50 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="auto-vid-en-title auto-vid-en-desc" font-family="Archivo, Segoe UI, system-ui, sans-serif">
-  <title id="auto-vid-en-title">Programmatic automated video architecture</title>
-  <desc id="auto-vid-en-desc">Automated video pipeline powered by structured lesson data from kigo.crosstechedu.com: JSON lesson catalog feeds a template and cached voiceovers to batch-render unique MP4 videos for social and pSEO pages.</desc>
+  <title id="auto-vid-en-title">How automated batch videos work from a spreadsheet</title>
+  <desc id="auto-vid-en-desc">Beginner diagram for making automated videos: put topics in a spreadsheet, connect them to one reusable video template, review the first few exports, then schedule posts steadily.</desc>
   <rect width="960" height="470" fill="#f3f2f2"/>
-  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">Automated video architecture at scale</text>
-  <text x="40" y="84" font-size="16" fill="#605d5d">1 structured dataset + 1 reusable template + 1 publishing pipeline = N unique videos</text>
+  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">Automated videos work just like spreadsheet mail-merge</text>
+  <text x="40" y="84" font-size="16" fill="#605d5d">1 simple spreadsheet + 1 reusable video template = dozens of distinct videos</text>
 
-  <rect x="40" y="120" width="210" height="120" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
-  <text x="58" y="154" font-size="17" font-weight="bold" fill="#ec3013">lessons.json data</text>
-  <text x="58" y="184" font-size="14" fill="#201e1d">Folktales, 12 Zodiacs,</text>
-  <text x="58" y="206" font-size="14" fill="#605d5d">Phonics &amp; games on</text>
-  <text x="58" y="226" font-size="14" fill="#605d5d">kigo.crosstechedu.com</text>
+  <rect x="40" y="120" width="215" height="120" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
+  <text x="58" y="154" font-size="17" font-weight="bold" fill="#ec3013">1. Your spreadsheet</text>
+  <text x="58" y="184" font-size="14" fill="#201e1d">One row per topic:</text>
+  <text x="58" y="206" font-size="14" fill="#605d5d">title, short line, clip</text>
+  <text x="58" y="226" font-size="14" fill="#605d5d">(e.g. Kigo lessons)</text>
 
-  <rect x="40" y="260" width="210" height="100" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="58" y="294" font-size="17" font-weight="bold" fill="#201e1d">Template &amp; Cache</text>
-  <text x="58" y="322" font-size="14" fill="#605d5d">Remotion / FFmpeg</text>
-  <text x="58" y="344" font-size="14" fill="#605d5d">+ cached TTS voice</text>
+  <rect x="40" y="260" width="215" height="100" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
+  <text x="58" y="294" font-size="17" font-weight="bold" fill="#201e1d">2. One reusable layout</text>
+  <text x="58" y="322" font-size="14" fill="#605d5d">Fixed text box, clip</text>
+  <text x="58" y="344" font-size="14" fill="#605d5d">slot and background track</text>
 
-  <line x1="254" y1="180" x2="310" y2="230" stroke="#605d5d" stroke-width="2.5"/>
-  <line x1="254" y1="310" x2="310" y2="250" stroke="#605d5d" stroke-width="2.5"/>
+  <line x1="259" y1="180" x2="314" y2="230" stroke="#605d5d" stroke-width="2.5"/>
+  <line x1="259" y1="310" x2="314" y2="250" stroke="#605d5d" stroke-width="2.5"/>
 
-  <rect x="314" y="160" width="210" height="160" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="332" y="196" font-size="17" font-weight="bold" fill="#201e1d">Batch renderer</text>
-  <text x="332" y="226" font-size="14" fill="#201e1d">Binds unique clips,</text>
-  <text x="332" y="248" font-size="14" fill="#201e1d">subtitles and audio</text>
-  <text x="332" y="270" font-size="14" fill="#605d5d">per lesson into N</text>
-  <text x="332" y="292" font-size="14" fill="#605d5d">MP4 exports</text>
+  <rect x="318" y="160" width="206" height="160" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
+  <text x="336" y="196" font-size="17" font-weight="bold" fill="#201e1d">3. Auto-fill &amp; export</text>
+  <text x="336" y="226" font-size="14" fill="#201e1d">Tool fills each row</text>
+  <text x="336" y="248" font-size="14" fill="#201e1d">into the template</text>
+  <text x="336" y="270" font-size="14" fill="#605d5d">and saves separate</text>
+  <text x="336" y="292" font-size="14" fill="#605d5d">MP4 video files</text>
 
   <line x1="528" y1="240" x2="572" y2="240" stroke="#605d5d" stroke-width="2.5"/>
   <polygon points="572,234 582,240 572,246" fill="#605d5d"/>
 
-  <rect x="582" y="160" width="150" height="160" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
-  <text x="598" y="196" font-size="17" font-weight="bold" fill="#ec3013">QA gate</text>
-  <text x="598" y="226" font-size="14" fill="#201e1d">Dedupe check,</text>
-  <text x="598" y="248" font-size="14" fill="#201e1d">spelling review,</text>
-  <text x="598" y="270" font-size="14" fill="#605d5d">human spot-check</text>
-  <text x="598" y="292" font-size="14" fill="#605d5d">before queue</text>
+  <rect x="582" y="160" width="154" height="160" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
+  <text x="598" y="196" font-size="17" font-weight="bold" fill="#ec3013">4. Quick check</text>
+  <text x="598" y="226" font-size="14" fill="#201e1d">Watch 2–3 exports</text>
+  <text x="598" y="248" font-size="14" fill="#201e1d">to catch typos or</text>
+  <text x="598" y="270" font-size="14" fill="#605d5d">text running off</text>
+  <text x="598" y="292" font-size="14" fill="#605d5d">the screen edge</text>
 
-  <line x1="736" y1="240" x2="764" y2="240" stroke="#605d5d" stroke-width="2.5"/>
+  <line x1="740" y1="240" x2="764" y2="240" stroke="#605d5d" stroke-width="2.5"/>
   <polygon points="764,234 774,240 764,246" fill="#605d5d"/>
 
   <rect x="774" y="160" width="146" height="160" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="790" y="196" font-size="17" font-weight="bold" fill="#201e1d">Distribute</text>
-  <text x="790" y="226" font-size="14" fill="#201e1d">Shorts, TikTok,</text>
-  <text x="790" y="248" font-size="14" fill="#201e1d">Reels and embed</text>
-  <text x="790" y="270" font-size="14" fill="#605d5d">on Kigo English</text>
-  <text x="790" y="292" font-size="14" fill="#605d5d">pSEO pages</text>
+  <text x="790" y="196" font-size="17" font-weight="bold" fill="#201e1d">5. Schedule</text>
+  <text x="790" y="226" font-size="14" fill="#201e1d">Post steadily on</text>
+  <text x="790" y="248" font-size="14" fill="#201e1d">TikTok, Reels,</text>
+  <text x="790" y="270" font-size="14" fill="#605d5d">YouTube Shorts</text>
+  <text x="790" y="292" font-size="14" fill="#605d5d">1 video a day</text>
 
-  <text x="40" y="422" font-size="15" fill="#605d5d">Each video gets a distinct hook, vocabulary set and UI clip so automated output stays useful, never thin spam.</text>
+  <text x="40" y="422" font-size="15" fill="#605d5d">Make sure every row has its own useful tip and visual clip so viewers never see repetitive spam.</text>
 </svg>

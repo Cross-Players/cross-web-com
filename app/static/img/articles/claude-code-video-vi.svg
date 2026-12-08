@@ -1,50 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="cc-vi-title cc-vi-desc" font-family="Archivo, Segoe UI, system-ui, sans-serif">
-  <title id="cc-vi-title">Quy trình làm video từ Claude Code</title>
-  <desc id="cc-vi-desc">Bốn bước biến trang kigo.crosstechedu.com thành video MP4 bằng Claude Code: phân tích trang, quay màn hình Playwright, dựng scene Remotion và xuất video FFmpeg.</desc>
+  <title id="cc-vi-title">4 bước làm video bằng Claude Code cho người mới</title>
+  <desc id="cc-vi-desc">Bốn bước đơn giản làm video từ Claude Code: chuẩn bị ảnh hoặc clip vào thư mục, gõ yêu cầu bằng tiếng Việt, xem trước và chỉnh sửa bằng chữ, rồi nhận file video MP4.</desc>
   <rect width="960" height="470" fill="#f3f2f2"/>
-  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">Quy trình làm video từ Claude Code</text>
-  <text x="40" y="84" font-size="16" fill="#605d5d">Ví dụ thực tế: tạo video giới thiệu ứng dụng web kigo.crosstechedu.com</text>
+  <text x="40" y="54" font-size="22" font-weight="bold" fill="#201e1d">4 bước làm video bằng Claude Code (không cần biết lập trình)</text>
+  <text x="40" y="84" font-size="16" fill="#605d5d">Bạn chỉ cần gom ảnh hoặc đoạn quay màn hình vào một thư mục rồi nhắn yêu cầu</text>
 
   <rect x="40" y="120" width="200" height="230" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
-  <text x="58" y="156" font-size="18" font-weight="bold" fill="#ec3013">1. Đọc ngữ cảnh</text>
-  <text x="58" y="190" font-size="15" fill="#201e1d">Claude Code đọc</text>
-  <text x="58" y="214" font-size="15" fill="#201e1d">URL và nội dung</text>
-  <text x="58" y="238" font-size="15" fill="#605d5d">kigo.crosstechedu.com</text>
-  <text x="58" y="274" font-size="14" fill="#605d5d">Đầu ra: kịch bản</text>
-  <text x="58" y="296" font-size="14" fill="#605d5d">chia theo từng giây</text>
+  <text x="58" y="156" font-size="18" font-weight="bold" fill="#ec3013">1. Gom tài liệu</text>
+  <text x="58" y="190" font-size="15" fill="#201e1d">Lưu ảnh, clip quay</text>
+  <text x="58" y="214" font-size="15" fill="#201e1d">màn hình và file nhạc</text>
+  <text x="58" y="238" font-size="15" fill="#605d5d">vào 1 thư mục chung</text>
+  <text x="58" y="274" font-size="14" fill="#605d5d">Ví dụ: ảnh và clip</text>
+  <text x="58" y="296" font-size="14" fill="#605d5d">của app Kigo English</text>
 
   <line x1="244" y1="235" x2="266" y2="235" stroke="#605d5d" stroke-width="2.5"/>
   <polygon points="266,229 276,235 266,241" fill="#605d5d"/>
 
   <rect x="276" y="120" width="200" height="230" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="294" y="156" font-size="18" font-weight="bold" fill="#201e1d">2. Quay bằng lệnh</text>
-  <text x="294" y="190" font-size="15" fill="#201e1d">Playwright mở web,</text>
-  <text x="294" y="214" font-size="15" fill="#201e1d">bấm vào Phonics,</text>
-  <text x="294" y="238" font-size="15" fill="#605d5d">truyện Bánh Chưng</text>
-  <text x="294" y="274" font-size="14" fill="#605d5d">Đầu ra: clip WebM</text>
-  <text x="294" y="296" font-size="14" fill="#605d5d">và ảnh PNG sạch</text>
+  <text x="294" y="156" font-size="18" font-weight="bold" fill="#201e1d">2. Nhắn yêu cầu</text>
+  <text x="294" y="190" font-size="15" fill="#201e1d">Mở Claude Code,</text>
+  <text x="294" y="214" font-size="15" fill="#201e1d">gõ tiếng Việt mô tả</text>
+  <text x="294" y="238" font-size="15" fill="#605d5d">chữ, thời lượng, nhạc</text>
+  <text x="294" y="274" font-size="14" fill="#605d5d">Trợ lý tự viết phần</text>
+  <text x="294" y="296" font-size="14" fill="#605d5d">kỹ thuật thay bạn</text>
 
   <line x1="480" y1="235" x2="502" y2="235" stroke="#605d5d" stroke-width="2.5"/>
   <polygon points="502,229 512,235 502,241" fill="#605d5d"/>
 
   <rect x="512" y="120" width="200" height="230" rx="10" fill="#eae9e9" stroke="#605d5d" stroke-width="2"/>
-  <text x="530" y="156" font-size="18" font-weight="bold" fill="#201e1d">3. Dựng bằng React</text>
-  <text x="530" y="190" font-size="15" fill="#201e1d">Claude Code viết</text>
-  <text x="530" y="214" font-size="15" fill="#201e1d">scene Remotion,</text>
-  <text x="530" y="238" font-size="15" fill="#605d5d">khớp phụ đề, TTS</text>
-  <text x="530" y="274" font-size="14" fill="#605d5d">Đầu ra: code TSX</text>
-  <text x="530" y="296" font-size="14" fill="#605d5d">lưu được trong Git</text>
+  <text x="530" y="156" font-size="18" font-weight="bold" fill="#201e1d">3. Xem và sửa</text>
+  <text x="530" y="190" font-size="15" fill="#201e1d">Xem video thử trên</text>
+  <text x="530" y="214" font-size="15" fill="#201e1d">trình duyệt hoặc máy,</text>
+  <text x="530" y="238" font-size="15" fill="#605d5d">muốn đổi gì cứ nhắn</text>
+  <text x="530" y="274" font-size="14" fill="#605d5d">Ví dụ: tăng cỡ chữ,</text>
+  <text x="530" y="296" font-size="14" fill="#605d5d">đổi màu, chỉnh tốc độ</text>
 
   <line x1="716" y1="235" x2="738" y2="235" stroke="#605d5d" stroke-width="2.5"/>
   <polygon points="738,229 748,235 738,241" fill="#605d5d"/>
 
   <rect x="748" y="120" width="172" height="230" rx="10" fill="#eae9e9" stroke="#ec3013" stroke-width="2.5"/>
-  <text x="766" y="156" font-size="18" font-weight="bold" fill="#ec3013">4. Xuất MP4</text>
-  <text x="766" y="190" font-size="15" fill="#201e1d">Remotion + FFmpeg</text>
-  <text x="766" y="214" font-size="15" fill="#201e1d">render 1080x1920</text>
-  <text x="766" y="238" font-size="15" fill="#605d5d">hoặc 1920x1080</text>
-  <text x="766" y="274" font-size="14" fill="#605d5d">Đầu ra: file MP4</text>
-  <text x="766" y="296" font-size="14" fill="#605d5d">đăng TikTok, Web</text>
+  <text x="766" y="156" font-size="18" font-weight="bold" fill="#ec3013">4. Nhận file MP4</text>
+  <text x="766" y="190" font-size="15" fill="#201e1d">Lưu thành video</text>
+  <text x="766" y="214" font-size="15" fill="#201e1d">chuẩn nét dọc hoặc</text>
+  <text x="766" y="238" font-size="15" fill="#605d5d">ngang để đăng ngay</text>
+  <text x="766" y="274" font-size="14" fill="#605d5d">Dùng lại khi muốn</text>
+  <text x="766" y="296" font-size="14" fill="#605d5d">thay ảnh hoặc chữ</text>
 
-  <text x="40" y="422" font-size="15" fill="#605d5d">Mọi bước đều chạy lại được bằng một lệnh khi Kigo English cập nhật giao diện hoặc thêm bài học mới.</text>
+  <text x="40" y="422" font-size="15" fill="#605d5d">Điểm tiện lợi: lần sau chỉ cần thay ảnh mới vào thư mục rồi bảo Claude Code xuất lại video.</text>
 </svg>
