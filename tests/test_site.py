@@ -614,5 +614,5 @@ def test_tools_cards_are_whole_card_links(client):
     section = html.split('id="cong-cu"')[1].split("</section>")[0]
     assert "Mở One Post" not in html and "btn" not in section
     for url in ("https://tools.crosstechedu.com/one-post", "https://face-find.crosstechedu.com/",
-                "https://tools.crosstechedu.com/lingo-sings"):
+                "https://lingo-sings.crosstechedu.com"):
         assert f'class="channel__link" href="{url}" target="_blank" rel="noopener"' in html
