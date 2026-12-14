@@ -441,6 +441,14 @@ html.dark .site-header { background: rgba(9, 9, 11, 0.78); }
 .product__flip:hover { background: var(--color-accent-100); color: var(--color-accent); }
 .product__flip span { font-size: 15px; line-height: 1; }
 .product__toggle:focus-visible + .product__card .product__flip { outline: 2px solid var(--color-accent); outline-offset: -4px; }
+.product__stores { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 12px 24px 16px; border-top: var(--rule); }
+.product__store-link {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: var(--radius-pill);
+  border: var(--rule); font-family: var(--font-mono); font-weight: 700; font-size: 11.5px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--color-accent); text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.product__store-link:hover, .product__store-link:focus-visible { background: var(--color-accent-100); border-color: var(--color-accent); }
 .product-grid__more { margin: 24px 0 0; text-align: center; }
 
 /* ─── Client Logos Marquee ─── */

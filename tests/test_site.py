@@ -275,9 +275,9 @@ def test_app_marketing_pages(client, path, lang, other, name, other_name, policy
     assert "img/products/famhub/01_parent-home.webp" in html
     assert f'href="{policy}"' in html
     assert f'hreflang="{"vi" if lang == "en" else "en"}" href="{BASE}{other}"' in html
-    # Live on the App Store: exactly one download link, no Play Store link (Android pending review)
+    # Live on both stores: one App Store and one Google Play download link
     assert html.count(f'href="{FARM_HUB_STORE}"') == 1
-    assert "play.google.com" not in html
+    assert html.count('href="https://play.google.com/store/apps/details?id=com.crosstechedu.kidscare"') == 1
     assert "Kids Care" not in html
     graph = {n["@type"]: n for n in _jsonld(html)["@graph"]}
     assert graph["MobileApplication"]["name"] == name
@@ -366,7 +366,7 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         "https://punch-calm.crosstechedu.com/",
     ):
         assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
-    assert html.count('class="product__link"') == 11
+    assert html.count('<li class="product') == 11
     assert f'<h3 class="product__title">{app_name}</h3>' in html
     assert f'<h3 class="product__title">{hidden_name}</h3>' not in html and f'class="product__link" href="{hidden_path}"' not in html
 
@@ -450,7 +450,8 @@ def test_gplx_landing_page(client):
     assert "img/products/gplx/og.jpg" in html
     graph = {n["@type"]: n for n in _jsonld(html)["@graph"]}
     app = graph["MobileApplication"]
-    assert app["operatingSystem"] == "iOS" and app["downloadUrl"] == GPLX_STORE
+    assert app["operatingSystem"] == "iOS, Android" and app["downloadUrl"] == GPLX_STORE
+    assert html.count('href="https://play.google.com/store/apps/details?id=com.crosstechedu.gplx" target="_blank" rel="noopener"') == 2
     assert app["offers"] == {"@type": "Offer", "price": 0, "priceCurrency": "VND"}
     assert graph["WebPage"]["about"] == {"@id": app["@id"]}
     # the policy page now sits under the landing page
