@@ -2,7 +2,9 @@
    Flipping is pure CSS (a visually hidden checkbox + <label>), so it works
    without JavaScript and from the keyboard (Tab to the card's toggle, Space).
    A product with `page` links internally to its SEO landing page.
-   A product with `featured: true` spans full width at the top of the grid. #}
+   A product with `featured: true` spans full width at the top of the grid.
+   A product with `page` and `store_links` keeps the card linked to its page and
+   adds a row of direct App Store / Google Play links under it. #}
 {% set d = block.data %}
 {% set store_names = {'app_store': 'App Store', 'google_play': 'Google Play', 'web': 'Web app'} %}
 <section id="{{ d.id }}" class="section" data-xray="Block::Products" aria-labelledby="{{ d.id }}-title">
@@ -48,6 +50,9 @@
               {% else %}<span class="product__cta">{{ d.ui.open_page }} <span aria-hidden="true">→</span></span>{% endif %}
             </span>
           </a>
+          {% if p.store_links and loop.first %}<p class="product__stores">
+            {% for l in p.store_links %}<a class="product__store-link" href="{{ l.url }}" target="_blank" rel="noopener">{{ store_names.get(l.store) }} <span aria-hidden="true">↗</span><span class="sr-only">: {{ p.name }} {{ d.ui.new_tab }}</span></a>{% endfor %}
+          </p>{% endif %}
           {% if store and p.stores|length > 1 %}<label class="product__flip" for="{{ flip_id }}" aria-hidden="true">
             <span aria-hidden="true">⟲</span> {{ d.ui.flip_to_google_play if loop.first else d.ui.flip_to_app_store }}
           </label>{% endif %}

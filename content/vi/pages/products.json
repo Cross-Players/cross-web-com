@@ -3,21 +3,21 @@
   "translation_key": "projects",
   "meta": {
     "title": "Sản phẩm tự phát triển | Cross Tech Edu",
-    "description": "Các sản phẩm do Cross Tech Edu tự phát triển: Kigo English, GPLX, Fast Notes, Kigo, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games.",
+    "description": "Sản phẩm do Cross Tech Edu tự phát triển: Kigo English, GPLX, Fast Notes, Kigo, PathGo Career, Gia Phả Việt, FaceFind, Event Games và nhiều hơn.",
     "breadcrumb": "Sản phẩm",
-    "updated": "2026-12-05"
+    "updated": "2026-12-14"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Mười một sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "title": "Mười hai sản phẩm do chính đội Cross Tech Edu làm ra.",
         "lead": "Từ ứng dụng học tiếng Anh Kigo English, ôn thi bằng lái, ghi chú bằng AI, gia phả dòng họ đến bảng phân tích thị trường tuyển dụng IT, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem mười một sản phẩm",
+            "label": "Xem mười hai sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "11 sản phẩm",
-          "unit": "5 ứng dụng di động · 6 ứng dụng web",
-          "note": "Kigo English đã có trên Web, App Store và Google Play; GPLX, Fast Notes và Kigo đã có trên App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind và Event Games đang chạy trên web; Trồng Cây sắp ra mắt."
+          "amount": "12 sản phẩm",
+          "unit": "6 ứng dụng di động · 6 ứng dụng web",
+          "note": "Kigo English có trên Web, App Store và Google Play; GPLX, Fast Notes, Kigo và PathGo Career có trên App Store và Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind và Event Games đang chạy trên web; Trồng Cây sắp ra mắt."
         },
         "stats": [
           {
@@ -59,14 +59,17 @@
         "id": "products",
         "kicker": "Danh sách sản phẩm",
         "title": "Ứng dụng di động và web app của Cross Tech Edu",
-        "intro": "Thẻ có trang riêng mở trang chi tiết; web app mở thẳng ứng dụng trong tab mới.",
+        "intro": "Thẻ có trang riêng mở trang chi tiết; nút App Store và Google Play mở thẳng trang tải ứng dụng; web app mở trong tab mới.",
         "ui": {
           "open_page": "Xem chi tiết",
           "cover_alt": "Hình giới thiệu {name}",
           "icon_alt": "Biểu tượng ứng dụng {name}",
           "open_web": "Mở web app",
           "open_in": "Mở trên {store}",
-          "new_tab": "(mở trong tab mới)"
+          "new_tab": "(mở trong tab mới)",
+          "flip_label": "Lật thẻ {name} để xem bản Google Play",
+          "flip_to_google_play": "Xem bản Google Play",
+          "flip_to_app_store": "Xem bản App Store"
         },
         "items": [
           {
@@ -92,10 +95,20 @@
             "tagline": "Ôn thi lý thuyết bằng lái xe",
             "cover": "img/products/gplx/og.jpg",
             "publisher": "Cross Tech Edu",
-            "body": "600 câu hỏi, 15 hạng bằng từ A1 đến DE, thi thử bấm giờ, biển báo và mẹo ghi nhớ. Miễn phí, không quảng cáo.",
+            "body": "600 câu hỏi, 15 hạng bằng từ A1 đến DE, thi thử bấm giờ, biển báo và mẹo ghi nhớ. Tải miễn phí.",
             "tags": [
-              "Đã có trên App Store",
-              "iPhone · iPad"
+              "Đã có trên App Store · Google Play",
+              "iPhone · iPad · Android"
+            ],
+            "store_links": [
+              {
+                "store": "app_store",
+                "url": "https://apps.apple.com/vn/app/600-c%C3%A2u-%C3%B4n-thi-gplx-m%E1%BB%9Bi-nh%E1%BA%A5t/id6751185396"
+              },
+              {
+                "store": "google_play",
+                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.gplx"
+              }
             ]
           },
           {
@@ -106,8 +119,18 @@
             "publisher": "Cross Tech Edu",
             "body": "Dán tin nhắn Zalo, Messenger, chụp tờ thông báo hoặc nói một câu: Fast Notes tách ra lịch hẹn, lời nhắc, ghi chú, số điện thoại, hiểu cả âm lịch. AI chạy ngay trên máy.",
             "tags": [
-              "Đã có trên App Store",
-              "iPhone"
+              "Đã có trên App Store · Google Play",
+              "iPhone · Android"
+            ],
+            "store_links": [
+              {
+                "store": "app_store",
+                "url": "https://apps.apple.com/us/app/fast-notes-ai-notes-events/id6832430862"
+              },
+              {
+                "store": "google_play",
+                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.com.fastnotes"
+              }
             ]
           },
           {
@@ -118,8 +141,42 @@
             "publisher": "Cross Tech Edu",
             "body": "Bố mẹ nhận thông báo khi con đến trường hoặc rời nhà, xem vị trí khi con chia sẻ và cùng con theo dõi việc cần làm mỗi ngày.",
             "tags": [
-              "Sắp ra mắt",
-              "App Store · Google Play"
+              "Đã có trên App Store · Google Play",
+              "Gia đình"
+            ],
+            "store_links": [
+              {
+                "store": "app_store",
+                "url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
+              },
+              {
+                "store": "google_play",
+                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kidscare"
+              }
+            ]
+          },
+          {
+            "name": "PathGo Career",
+            "tagline": "Định hướng ngành học và nghề nghiệp",
+            "publisher": "Cross Tech Edu",
+            "body": "Làm trắc nghiệm MBTI và Holland, xem gợi ý ngành học phù hợp kèm trường đại học và chương trình đào tạo tương ứng. Dành cho học sinh và phụ huynh.",
+            "tags": [
+              "Đã có trên App Store · Google Play",
+              "Giáo dục"
+            ],
+            "stores": [
+              {
+                "store": "app_store",
+                "app_name": "Định hướng tương lai của bạn",
+                "lang": "vi",
+                "url": "https://apps.apple.com/vn/app/pathgo-career/id6779276106"
+              },
+              {
+                "store": "google_play",
+                "app_name": "Định hướng nghề nghiệp, gợi ý ngành học và trường đại học",
+                "lang": "vi",
+                "url": "https://play.google.com/store/apps/details?id=vn.pathgo.beta"
+              }
             ]
           },
           {

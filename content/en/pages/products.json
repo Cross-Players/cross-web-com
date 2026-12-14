@@ -3,21 +3,21 @@
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Plant Trees.",
+    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, PathGo Career, Gia Phả Việt, FaceFind, Event Games and more.",
     "breadcrumb": "Products",
-    "updated": "2026-12-05"
+    "updated": "2026-12-14"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Eleven products built by the Cross Tech Edu team.",
+        "title": "Twelve products built by the Cross Tech Edu team.",
         "lead": "From Kigo English for kids, driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
         "sub": "Open a product for the details. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the eleven products",
+            "label": "See the twelve products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "11 products",
-          "unit": "5 mobile apps · 6 web apps",
-          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Event Games are live on the web; Plant Trees is coming soon."
+          "amount": "12 products",
+          "unit": "6 mobile apps · 6 web apps",
+          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes, FamHub and PathGo Career are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Event Games are live on the web; Plant Trees is coming soon."
         },
         "stats": [
           {
@@ -40,7 +40,7 @@
           },
           {
             "value": "600",
-            "label": "Theory questions in GPLX, free & ad-free"
+            "label": "Theory questions in GPLX, free"
           },
           {
             "value": "1 tap",
@@ -59,14 +59,17 @@
         "id": "products",
         "kicker": "Product list",
         "title": "Mobile and web apps by Cross Tech Edu",
-        "intro": "Cards with a product page open it; web apps open directly in a new tab. Some product pages are in Vietnamese for now.",
+        "intro": "Cards with a product page open it; App Store and Google Play buttons go straight to the download page; web apps open in a new tab. Some product pages are in Vietnamese for now.",
         "ui": {
           "open_page": "View details",
           "cover_alt": "{name} promotional image",
           "icon_alt": "{name} app icon",
           "open_web": "Open web app",
           "open_in": "Open on {store}",
-          "new_tab": "(opens in a new tab)"
+          "new_tab": "(opens in a new tab)",
+          "flip_label": "Flip the {name} card to see Google Play",
+          "flip_to_google_play": "See Google Play",
+          "flip_to_app_store": "See App Store"
         },
         "items": [
           {
@@ -92,11 +95,21 @@
             "tagline": "Vietnam driving theory test prep",
             "cover": "img/products/gplx/og.jpg",
             "publisher": "Cross Tech Edu",
-            "body": "600 questions across 15 license classes from A1 to DE, timed mock tests, road signs and memory tips. Free, with no ads.",
+            "body": "600 questions across 15 license classes from A1 to DE, timed mock tests, road signs and memory tips. Free to download.",
             "tags": [
-              "On the App Store",
-              "iPhone · iPad",
+              "On the App Store · Google Play",
+              "iPhone · iPad · Android",
               "Page in Vietnamese"
+            ],
+            "store_links": [
+              {
+                "store": "app_store",
+                "url": "https://apps.apple.com/vn/app/600-c%C3%A2u-%C3%B4n-thi-gplx-m%E1%BB%9Bi-nh%E1%BA%A5t/id6751185396"
+              },
+              {
+                "store": "google_play",
+                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.gplx"
+              }
             ]
           },
           {
@@ -106,15 +119,21 @@
             "publisher": "Cross Tech Edu",
             "body": "Paste a chat message, snap a notice or say a sentence: Fast Notes pulls out events, reminders, notes and phone numbers, lunar dates included. The AI runs on your phone.",
             "tags": [
-              "On the App Store",
-              "iPhone"
+              "On the App Store · Google Play",
+              "iPhone · Android"
             ],
             "stores": [
               {
                 "store": "app_store",
-                "app_name": "Fast Notes: AI Notes & Events",
+                "app_name": "Fast Notes - AI Notes & Events",
                 "lang": "en",
-                "url": "https://apps.apple.com/ca/app/fast-notes-ai-notes-events/id6832430862"
+                "url": "https://apps.apple.com/us/app/fast-notes-ai-notes-events/id6832430862"
+              },
+              {
+                "store": "google_play",
+                "app_name": "Fast Notes - AI Notes",
+                "lang": "en",
+                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.com.fastnotes"
               }
             ]
           },
@@ -126,8 +145,42 @@
             "publisher": "Cross Tech Edu",
             "body": "Parents get an alert when a child reaches school or leaves home, see live location when the child shares it, and keep daily to-dos on track together.",
             "tags": [
-              "Coming soon",
-              "App Store · Google Play"
+              "On the App Store · Google Play",
+              "Family"
+            ],
+            "store_links": [
+              {
+                "store": "app_store",
+                "url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
+              },
+              {
+                "store": "google_play",
+                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kidscare"
+              }
+            ]
+          },
+          {
+            "name": "PathGo Career",
+            "tagline": "Career and major guidance for students",
+            "publisher": "Cross Tech Edu",
+            "body": "MBTI and Holland tests, with suggestions for suitable majors plus matching universities and programmes. Built for students and their parents.",
+            "tags": [
+              "On the App Store · Google Play",
+              "Education"
+            ],
+            "stores": [
+              {
+                "store": "app_store",
+                "app_name": "Career guidance, suggestions for suitable majors and universities",
+                "lang": "en",
+                "url": "https://apps.apple.com/vn/app/pathgo-career/id6779276106"
+              },
+              {
+                "store": "google_play",
+                "app_name": "Career guidance, suggestions for suitable majors and universities",
+                "lang": "en",
+                "url": "https://play.google.com/store/apps/details?id=vn.pathgo.beta"
+              }
             ]
           },
           {
