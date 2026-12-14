@@ -6,7 +6,7 @@
     "title": "FamHub: Kids Arrival Alerts & Safe Zones | Cross Tech Edu",
     "description": "FamHub tells parents when their child reaches school or leaves home: safe zone alerts, live location your child chooses to share, one-tap check-ins and daily to-dos.",
     "breadcrumb": "FamHub",
-    "updated": "2026-11-07",
+    "updated": "2026-12-14",
     "og_image": "img/products/famhub/og-famhub.jpg",
     "app": {
       "type": "MobileApplication",
@@ -15,7 +15,7 @@
       "description": "Family app with safe zone arrival alerts, child-shared live location, one-tap check-ins and daily to-dos.",
       "url": "https://www.crosstechedu.com/products/fam-hub/",
       "category": "LifestyleApplication",
-      "operating_system": "iOS",
+      "operating_system": "iOS, Android",
       "download_url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
     }
   },
@@ -33,9 +33,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "Available on iOS",
-          "unit": "Android pending review",
-          "note": "FamHub (Vietnamese name: Kigo) is on the App Store. The Android build will be added when approved."
+          "amount": "Available on iOS and Android",
+          "unit": "App Store · Google Play",
+          "note": "Download FamHub (Vietnamese name: Kigo) from the App Store or Google Play."
         },
         "stats": [
           {"value": "3 safe zones", "label": "Mark home, school or the park on the map"},
@@ -111,11 +111,11 @@
       "data": {
         "id": "download",
         "kicker": "Download",
-        "title": "Available on iPhone. Android pending review.",
+        "title": "Available on iPhone and Android.",
         "intro": "FamHub is called Kigo in Vietnam. It is the same app, available in English, Vietnamese, Japanese, Chinese, Indonesian and Portuguese.",
         "items": [
           {"kicker": "App Store", "title": "For iPhone and iPad", "body": "Download FamHub (Vietnamese name: Kigo) from the App Store. Requires iOS 15 or later.", "url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767", "host": "apps.apple.com", "cta": "View on App Store"},
-          {"kicker": "Google Play", "title": "For Android", "body": "Not available yet on Google Play. The download link will be added when the Android build is approved."}
+          {"kicker": "Google Play", "title": "For Android", "body": "Download FamHub (Vietnamese name: Kigo) from Google Play.", "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kidscare", "host": "play.google.com", "cta": "View on Google Play"}
         ],
         "note": {
           "text": "Your child's location is shared only with the parents and guardians linked to their account.",

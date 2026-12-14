@@ -3,9 +3,9 @@
   "translation_key": "gplx",
   "meta": {
     "title": "Ôn thi GPLX miễn phí: 600 câu, 15 hạng bằng | Cross Tech Edu",
-    "description": "Ứng dụng ôn thi lý thuyết GPLX trên iPhone và iPad: 600 câu hỏi, 15 hạng bằng từ A1 đến DE, thi thử bấm giờ, biển báo, mẹo ghi nhớ. Miễn phí, không quảng cáo.",
+    "description": "Ứng dụng ôn thi lý thuyết GPLX miễn phí trên iPhone, iPad và Android: 600 câu hỏi, 15 hạng bằng từ A1 đến DE, thi thử bấm giờ, biển báo, mẹo ghi nhớ.",
     "breadcrumb": "Ứng dụng ôn thi GPLX",
-    "updated": "2026-11-09",
+    "updated": "2026-12-14",
     "og_image": "img/products/gplx/og.jpg",
     "app": {
       "type": "MobileApplication",
@@ -15,7 +15,7 @@
       "url": "https://apps.apple.com/vn/app/driver-license-e-learning/id6751185396",
       "download_url": "https://apps.apple.com/vn/app/driver-license-e-learning/id6751185396",
       "category": "EducationalApplication",
-      "operating_system": "iOS",
+      "operating_system": "iOS, Android",
       "price": 0,
       "currency": "VND"
     }
@@ -25,24 +25,25 @@
       "type": "hero",
       "data": {
         "kicker": "Ứng dụng · 600 câu ôn thi GPLX mới nhất",
-        "title": "Ôn thi GPLX trên iPhone: 600 câu, 15 hạng bằng, miễn phí.",
-        "lead": "Học lý thuyết giấy phép lái xe mỗi ngày trên iPhone hoặc iPad. Ôn câu hỏi theo chương, thi thử có bấm giờ như thi thật, tra biển báo và học mẹo ghi nhớ, tất cả trong một ứng dụng.",
-        "sub": "Không quảng cáo, không cần tạo tài khoản. Tiến độ học lưu ngay trên máy của bạn.",
+        "title": "Ôn thi GPLX trên điện thoại: 600 câu, 15 hạng bằng, miễn phí.",
+        "lead": "Học lý thuyết giấy phép lái xe mỗi ngày trên iPhone, iPad hoặc điện thoại Android. Ôn câu hỏi theo chương, thi thử có bấm giờ như thi thật, tra biển báo và học mẹo ghi nhớ, tất cả trong một ứng dụng.",
+        "sub": "Không cần tạo tài khoản. Tiến độ học lưu ngay trên máy của bạn.",
         "ctas": [
           {"label": "Tải miễn phí trên App Store", "href": "https://apps.apple.com/vn/app/driver-license-e-learning/id6751185396", "style": "primary", "external": true},
+          {"label": "Tải miễn phí trên Google Play", "href": "https://play.google.com/store/apps/details?id=com.crosstechedu.gplx", "style": "secondary", "external": true},
           {"label": "Xem ảnh màn hình", "href": "#anh-man-hinh", "style": "secondary"}
         ],
         "rate": {
           "label": "Giá",
           "amount": "0 đ",
           "unit": "Miễn phí trọn đời",
-          "note": "Mở khoá mọi tính năng ngay khi cài: không gói trả phí, không quảng cáo chen ngang lúc đang ôn."
+          "note": "Mở khoá mọi tính năng ngay khi cài, không có gói trả phí. Ứng dụng có hiển thị quảng cáo để duy trì miễn phí."
         },
         "stats": [
           {"value": "600 câu", "label": "Bộ câu hỏi sát hạch lý thuyết"},
           {"value": "15 hạng", "label": "Từ A1, A, B đến C, D và các hạng E"},
           {"value": "Bấm giờ", "label": "Thi thử như thi thật, chấm điểm ngay"},
-          {"value": "Không\nquảng cáo", "label": "Không tài khoản, không theo dõi"}
+          {"value": "Không\ntài khoản", "label": "Không cần đăng ký hay đăng nhập"}
         ]
       }
     },
@@ -79,7 +80,7 @@
           {"title": "Ôn tập theo chương", "body": "Khái niệm và quy tắc giao thông, văn hoá người lái xe, kỹ thuật lái, cấu tạo xe, sa hình: học lần lượt, không bỏ sót."},
           {"title": "Câu điểm liệt riêng", "body": "Câu điểm liệt sai là trượt dù đủ điểm. Ứng dụng gom chúng thành một danh sách để bạn ôn kỹ trước khi thi."},
           {"title": "Biển báo theo nhóm", "body": "Năm nhóm biển báo: cấm, nguy hiểm, hiệu lệnh, chỉ dẫn và biển phụ. Tra nhanh khi gặp câu hỏi về biển báo."},
-          {"title": "Riêng tư, không quảng cáo", "body": "Không cần đăng ký hay đăng nhập. Kết quả thi thử và câu hay làm sai chỉ lưu trên máy của bạn."}
+          {"title": "Không cần tài khoản", "body": "Không cần đăng ký hay đăng nhập. Kết quả thi thử và câu hay làm sai chỉ lưu trên máy của bạn."}
         ]
       }
     },
@@ -103,8 +104,8 @@
       "data": {
         "id": "tai-ung-dung",
         "kicker": "Tải về / Download",
-        "title": "Cài ứng dụng ôn thi GPLX trên iPhone và iPad.",
-        "intro": "Trên App Store, ứng dụng có tên 600 câu ôn thi GPLX mới nhất. Cần iOS 12 trở lên.",
+        "title": "Cài ứng dụng ôn thi GPLX trên iPhone, iPad và Android.",
+        "intro": "Trên App Store và Google Play, ứng dụng có tên 600 câu ôn thi GPLX mới nhất.",
         "items": [
           {
             "kicker": "App Store",
@@ -116,15 +117,15 @@
           },
           {
             "kicker": "Google Play",
-            "title": "Dành cho Android",
-            "body": "Ứng dụng đang được phát triển cho Android. Khi có phiên bản chính thức trên Google Play, chúng tôi sẽ cập nhật link tại đây.",
+            "title": "Miễn phí cho Android",
+            "body": "Bấm nút dưới đây trên điện thoại Android để mở thẳng trang ứng dụng trên Google Play, rồi chọn Cài đặt.",
             "host": "play.google.com",
             "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.gplx",
             "cta": "Xem trên Google Play"
           }
         ],
         "note": {
-          "text": "Ứng dụng không thu thập dữ liệu cá nhân, không yêu cầu tài khoản và không chứa công cụ theo dõi.",
+          "text": "Ứng dụng không yêu cầu tài khoản và không lưu tên, email hay số điện thoại của bạn. Quảng cáo trong ứng dụng do Google AdMob cung cấp.",
           "label": "Đọc chính sách quyền riêng tư",
           "href": "/products/gplx/policy/"
         }

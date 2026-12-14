@@ -3,7 +3,7 @@
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, PathGo Career, Gia Phả Việt, FaceFind, Event Games and more.",
+    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, FaceFind, Event Games and more.",
     "breadcrumb": "Products",
     "updated": "2026-12-14"
   },
@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Twelve products built by the Cross Tech Edu team.",
+        "title": "Eleven products built by the Cross Tech Edu team.",
         "lead": "From Kigo English for kids, driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
         "sub": "Open a product for the details. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the twelve products",
+            "label": "See the eleven products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "12 products",
-          "unit": "6 mobile apps · 6 web apps",
-          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes, FamHub and PathGo Career are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Event Games are live on the web; Plant Trees is coming soon."
+          "amount": "11 products",
+          "unit": "5 mobile apps · 6 web apps",
+          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Event Games are live on the web; Plant Trees is coming soon."
         },
         "stats": [
           {
@@ -156,30 +156,6 @@
               {
                 "store": "google_play",
                 "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kidscare"
-              }
-            ]
-          },
-          {
-            "name": "PathGo Career",
-            "tagline": "Career and major guidance for students",
-            "publisher": "Cross Tech Edu",
-            "body": "MBTI and Holland tests, with suggestions for suitable majors plus matching universities and programmes. Built for students and their parents.",
-            "tags": [
-              "On the App Store · Google Play",
-              "Education"
-            ],
-            "stores": [
-              {
-                "store": "app_store",
-                "app_name": "Career guidance, suggestions for suitable majors and universities",
-                "lang": "en",
-                "url": "https://apps.apple.com/vn/app/pathgo-career/id6779276106"
-              },
-              {
-                "store": "google_play",
-                "app_name": "Career guidance, suggestions for suitable majors and universities",
-                "lang": "en",
-                "url": "https://play.google.com/store/apps/details?id=vn.pathgo.beta"
               }
             ]
           },
