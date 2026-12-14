@@ -174,7 +174,10 @@ def test_gplx_policy_page(client):
     assert html.count("<h1") == 1
     # Vietnamese first, then the English version marked as such
     assert "không thu thập dữ liệu cá nhân" in html
-    assert '<div lang="en">' in html and "does not collect personal data" in html
+    assert '<div lang="en">' in html and "does not collect your personal data" in html
+    # The app shows AdMob ads, so the policy must say so in both languages
+    assert "Google AdMob" in html and "không hiển thị quảng cáo" not in html
+    assert "shows no ad" not in html
     assert "support@crosstechedu.com" in html
 
 
