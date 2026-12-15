@@ -280,9 +280,9 @@
           },
           {
             "name": "Lingo Sings",
-            "tagline": "Học tiếng Trung qua bài hát",
+            "tagline": "Học tiếng Trung, Nhật, Hàn, Anh qua bài hát",
             "publisher": "Cross Tech Edu",
-            "body": "Nghe nhạc, đọc pinyin, tập viết chữ Hán và ôn từ vựng ngay trong từng bài hát.",
+            "body": "Tìm lời theo tên bài, đọc phiên âm, tập viết, luyện nghe và ôn từ vựng theo thẻ đến hạn. Học tiếng Trung, Nhật, Hàn, Anh qua chính những bài hát bạn thích.",
             "tags": [
               "Đang chạy trên web",
               "Học ngoại ngữ"
@@ -290,17 +290,18 @@
             "stores": [
               {
                 "store": "web",
-                "app_name": "Học tiếng Trung qua bài hát",
+                "app_name": "Học tiếng Trung, Nhật, Hàn, Anh qua bài hát",
                 "lang": "vi",
                 "url": "https://lingo-sings.crosstechedu.com/"
               }
-            ]
+            ],
+            "cover": "img/products/lingo-sings-cover.webp"
           },
           {
             "name": "One Post - Lên Sóng",
-            "tagline": "Soạn một lần, đăng nhiều mạng xã hội",
+            "tagline": "Lên lịch đăng bài lên mọi mạng xã hội",
             "publisher": "Cross Tech Edu",
-            "body": "Soạn bài một lần, lên lịch và đăng lên nhiều mạng xã hội cùng lúc.",
+            "body": "Soạn bài một lần, lên lịch đăng lên Facebook, Instagram, TikTok, YouTube, LinkedIn và hơn 20 kênh khác. Một lịch nội dung chung cho cả nhóm và theo dõi hiệu quả từng kênh.",
             "tags": [
               "Đang chạy trên web",
               "Mạng xã hội"
@@ -308,11 +309,12 @@
             "stores": [
               {
                 "store": "web",
-                "app_name": "Soạn một lần, đăng nhiều mạng xã hội",
+                "app_name": "Lên lịch đăng bài lên mọi mạng xã hội",
                 "lang": "vi",
                 "url": "https://onepost.crosstechedu.com/auth"
               }
-            ]
+            ],
+            "cover": "img/products/onepost-cover.webp"
           }
         ]
       }

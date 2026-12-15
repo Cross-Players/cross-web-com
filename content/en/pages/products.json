@@ -290,9 +290,9 @@
           },
           {
             "name": "Lingo Sings",
-            "tagline": "Learn Chinese through songs",
+            "tagline": "Learn Chinese, Japanese, Korean and English through songs",
             "publisher": "Cross Tech Edu",
-            "body": "Listen to songs, read pinyin, practise writing characters and review vocabulary right inside each song.",
+            "body": "Look up lyrics by song title, read the romanisation, practise writing, train your listening and review vocabulary with due-date flashcards. Learn Chinese, Japanese, Korean and English from the songs you already love.",
             "tags": [
               "Live on the web",
               "Language learning"
@@ -300,17 +300,18 @@
             "stores": [
               {
                 "store": "web",
-                "app_name": "Learn Chinese through songs",
+                "app_name": "Learn Chinese, Japanese, Korean and English through songs",
                 "lang": "en",
                 "url": "https://lingo-sings.crosstechedu.com/"
               }
-            ]
+            ],
+            "cover": "img/products/lingo-sings-cover.webp"
           },
           {
             "name": "One Post",
-            "tagline": "Write once, post to many social networks",
+            "tagline": "Schedule posts to every social network",
             "publisher": "Cross Tech Edu",
-            "body": "Write a post once, schedule it and publish it to several social networks at the same time.",
+            "body": "Write a post once and schedule it to Facebook, Instagram, TikTok, YouTube, LinkedIn and 20+ other channels. One shared content calendar for the whole team, with performance tracking for each channel.",
             "tags": [
               "Live on the web",
               "Social media"
@@ -318,11 +319,12 @@
             "stores": [
               {
                 "store": "web",
-                "app_name": "Write once, post to many social networks",
+                "app_name": "Schedule posts to every social network",
                 "lang": "en",
                 "url": "https://onepost.crosstechedu.com/auth"
               }
-            ]
+            ],
+            "cover": "img/products/onepost-cover.webp"
           }
         ]
       }
