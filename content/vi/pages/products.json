@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Mười bốn sản phẩm do chính đội Cross Tech Edu làm ra.",
-        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, tám web app đang chạy và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến game tương tác cho sự kiện, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
+        "title": "Mười lăm sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, chín web app đang chạy và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến game tương tác cho sự kiện, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết hoặc tải về. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem mười bốn sản phẩm",
+            "label": "Xem mười lăm sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "14 sản phẩm",
-          "unit": "4 ứng dụng trên store · 8 web app · 2 sắp ra mắt",
-          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Lingo Sings, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
+          "amount": "15 sản phẩm",
+          "unit": "4 ứng dụng trên store · 9 web app · 2 sắp ra mắt",
+          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
         },
         "stats": [
           {
@@ -216,6 +216,18 @@
                   }
                 ],
                 "cover": "img/products/lingo-sings-cover.webp"
+              },
+              {
+                "name": "BandBerserk",
+                "page": "/products/bandberserk/",
+                "tagline": "Luyện 4 kỹ năng IELTS theo kế hoạch hằng ngày",
+                "cover": "img/products/bandberserk-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "BandBerserk gợi ý bài Nghe, Đọc, Viết và Nói theo mục tiêu, thời gian rảnh và những lỗi bạn hay gặp.",
+                "tags": [
+                  "Web",
+                  "EdTech"
+                ]
               },
               {
                 "name": "One Post - Lên Sóng",

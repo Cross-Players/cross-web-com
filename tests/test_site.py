@@ -366,7 +366,12 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         "https://punch-calm.crosstechedu.com/",
     ):
         assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
-    assert html.count('<li class="product') == 14
+    assert html.count('<li class="product') == 15
+    bandberserk_path = ('/en' if lang == 'en' else '') + '/products/bandberserk/'
+    assert f'href="{bandberserk_path}"' in html
+    detail = client.get(bandberserk_path)
+    assert detail.status_code == 200
+    assert 'https://bandberserk.crosstechedu.com/' in detail.get_data(as_text=True)
     assert f'class="product__title">{app_name}</h4>' in html
     # Grouped by type, store apps first with Kigo English on top, coming soon last
     assert html.count('class="product-group__title"') == 4

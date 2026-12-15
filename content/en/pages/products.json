@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Fourteen products built by the Cross Tech Edu team.",
-        "lead": "Four apps on the App Store and Google Play, eight live web apps and two more apps on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
+        "title": "Fifteen products built by the Cross Tech Edu team.",
+        "lead": "Four apps on the App Store and Google Play, nine live web apps and two more apps on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
         "sub": "Open a product for the details or the download. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the fourteen products",
+            "label": "See the fifteen products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "14 products",
-          "unit": "4 store apps · 8 web apps · 2 coming soon",
-          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
+          "amount": "15 products",
+          "unit": "4 store apps · 9 web apps · 2 coming soon",
+          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -201,7 +201,7 @@
           {
             "id": "web",
             "title": "Handy web apps",
-            "intro": "Open them in a browser, nothing to install.",
+            "intro": "Open them in a browser and start, nothing to install.",
             "items": [
               {
                 "name": "Lingo Sings",
@@ -221,6 +221,18 @@
                   }
                 ],
                 "cover": "img/products/lingo-sings-cover.webp"
+              },
+              {
+                "name": "BandBerserk",
+                "page": "/en/products/bandberserk/",
+                "tagline": "Daily practice for all four IELTS skills",
+                "cover": "img/products/bandberserk-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "BandBerserk recommends Listening, Reading, Writing and Speaking tasks based on your goals, available time and recurring mistakes.",
+                "tags": [
+                  "Web",
+                  "EdTech"
+                ]
               },
               {
                 "name": "One Post",
