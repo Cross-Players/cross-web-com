@@ -1,0 +1,170 @@
+{
+  "slug": "products/lid",
+  "translation_key": "lid",
+  "meta": {
+    "title": "German Citizenship Test (LiD): 460 Questions, 8 Languages | Cross Tech Edu",
+    "description": "Practice app for the Einbürgerungstest / Leben in Deutschland: all 460 official questions with translations and explanations in 8 languages, works offline. Coming soon.",
+    "breadcrumb": "German citizenship test (LiD)",
+    "updated": "2026-12-15"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "App · Einbürgerungstest / Leben in Deutschland · Coming soon",
+        "title": "Prepare for the German citizenship test: 460 questions, with translations.",
+        "lead": "The Einbürgerungstest, also called Leben in Deutschland (LiD), tests your knowledge of German law, history and society when you apply for citizenship. Cross Tech Edu's app lets you practise the full official question set, read a translation next to each German question, and understand why the correct answer is right.",
+        "sub": "Works offline, no account needed. Your progress stays on your device.",
+        "ctas": [
+          {
+            "label": "Tell me when it launches",
+            "href": "#contact",
+            "style": "primary"
+          },
+          {
+            "label": "See the features",
+            "href": "#tinh-nang",
+            "style": "secondary"
+          }
+        ],
+        "rate": {
+          "label": "Status",
+          "amount": "Coming soon",
+          "unit": "iPhone · iPad · Android",
+          "note": "The app is still being finished and is not yet on the App Store or Google Play. This page will link to it at launch."
+        },
+        "stats": [
+          {
+            "value": "460 questions",
+            "label": "300 general + 16 states × 10"
+          },
+          {
+            "value": "8 languages",
+            "label": "German, English, Turkish, Arabic, Russian, Ukrainian, Persian, Vietnamese"
+          },
+          {
+            "value": "33 questions",
+            "label": "Mock exam in the real format: 30 general + 3 for your state"
+          },
+          {
+            "value": "Offline",
+            "label": "No internet, no account"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "tinh-nang",
+        "kicker": "Features",
+        "title": "Practise every question and understand every answer.",
+        "intro": "The questions are taken word for word from the official catalogue (Annex 1 of the Einbürgerungstestverordnung). The app is an independent study tool, not an app of BAMF or any government body.",
+        "items": [
+          {
+            "title": "German with a translation",
+            "body": "Questions and the four answers stay in German, as in the real test. A translation sits right below so you can compare, and you can hide it whenever you like."
+          },
+          {
+            "title": "Short, plain explanations",
+            "body": "Each question has one or two simple sentences that point to the relevant law or historical fact, so you remember the reason and not just the answer."
+          },
+          {
+            "title": "33-question mock exam",
+            "body": "The mock exam has 30 general questions and 3 about your state, like the real test, and is scored as soon as you finish."
+          },
+          {
+            "title": "Pick your state",
+            "body": "Each of the 16 states has 10 questions of its own. Choose the state where you apply and practise only your part."
+          },
+          {
+            "title": "Study offline",
+            "body": "All questions are inside the app, so you can practise on the train or on a break without internet."
+          },
+          {
+            "title": "Languages for the whole family",
+            "body": "One app with the interface and translations in English, Turkish, Arabic, Russian, Ukrainian, Persian and Vietnamese, including right-to-left scripts."
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "cach-on-thi",
+        "kicker": "Study plan",
+        "title": "Four steps to get ready for the test.",
+        "intro": "A suggested routine for beginners: study a little every day and take the mock exam several times before the test date.",
+        "steps": [
+          {
+            "title": "Choose language and state",
+            "body": "Pick your language for the translations and the state you live in, so you see the right 10 state questions.",
+            "duration": "Choose"
+          },
+          {
+            "title": "Study each question group",
+            "body": "Read the German question, check the translation, then read the explanation to understand the answer.",
+            "duration": "Study"
+          },
+          {
+            "title": "Take mock exams",
+            "body": "Repeat the mock exam until your score is steady.",
+            "duration": "Mock exam"
+          },
+          {
+            "title": "Review your mistakes",
+            "body": "Before the test, go back to the questions you got wrong and re-read their explanations.",
+            "duration": "Review"
+          }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "hoi-dap",
+        "kicker": "FAQ",
+        "title": "What to know before you prepare for the Einbürgerungstest.",
+        "intro": "Questions learners often ask.",
+        "items": [
+          {
+            "q": "What is the Einbürgerungstest?",
+            "a": "It is a test of knowledge about the legal system, society and everyday life in Germany that applicants for German citizenship must pass. It has 33 multiple-choice questions with four answers each and exactly one correct, drawn from a pool of 460 official questions."
+          },
+          {
+            "q": "Is the app on the App Store or Google Play yet?",
+            "a": "Not yet. The app is still being finished. We will add the download links to this page when it is released."
+          },
+          {
+            "q": "Can the translation replace the German exam text?",
+            "a": "No. The real test is in German. Translations and explanations help you understand the content, but you should also learn the original German questions. The translations have not been reviewed by specialist native speakers, so when they differ, follow the German text."
+          },
+          {
+            "q": "Some political questions may be out of date. How does the app handle that?",
+            "a": "For a few time-sensitive questions, such as who leads the government or which parties are the largest in the Bundestag, the explanation says when the official answer is outdated. Check the official BAMF site before your test."
+          },
+          {
+            "q": "Will the app cost money?",
+            "a": "Pricing will be announced at launch, and this page will be updated."
+          }
+        ]
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Want to know when the app launches, or need your own exam app?",
+        "body": "Email us to hear when the app reaches the App Store and Google Play. If you run a language school or an integration-course provider and want an exam-practice app under your own brand, we reply with a scope and a quote within 48 hours.",
+        "email_label": "Email",
+        "phone_label": "Phone",
+        "zalo_label": "Company Zalo",
+        "zalo_cta": "Message us on Zalo",
+        "zalo_hint": "Scan the QR code with the Zalo app, or tap to open the chat.",
+        "zalo_qr_alt": "Cross Tech Edu Zalo QR code",
+        "office_label": "Office",
+        "office_text": "Hanoi, Vietnam"
+      }
+    }
+  ]
+}
