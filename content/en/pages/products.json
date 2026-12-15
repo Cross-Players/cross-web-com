@@ -3,7 +3,7 @@
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, FaceFind, Event Games and more.",
+    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, FaceFind, Event Games, BandBerserk and more.",
     "breadcrumb": "Products",
     "updated": "2026-12-14"
   },
@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Fourteen products built by the Cross Tech Edu team.",
+        "title": "Fifteen products built by the Cross Tech Edu team.",
         "lead": "From Kigo English for kids, driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
         "sub": "Open a product for the details. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the fourteen products",
+            "label": "See the fifteen products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "14 products",
-          "unit": "6 mobile apps · 8 web apps",
-          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Lingo Sings and One Post are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
+          "amount": "15 products",
+          "unit": "6 mobile apps · 9 web apps",
+          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Lingo Sings, One Post and BandBerserk are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -286,6 +286,18 @@
             "tags": [
               "Coming soon",
               "App Store · Google Play"
+            ]
+          },
+          {
+            "name": "BandBerserk",
+            "page": "/en/products/bandberserk/",
+            "tagline": "Daily practice for all four IELTS skills",
+            "cover": "img/products/bandberserk-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "BandBerserk recommends Listening, Reading, Writing and Speaking tasks based on your goals, available time and recurring mistakes.",
+            "tags": [
+              "Web",
+              "EdTech"
             ]
           },
           {

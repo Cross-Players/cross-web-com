@@ -3,7 +3,7 @@
   "translation_key": "projects",
   "meta": {
     "title": "Sản phẩm tự phát triển | Cross Tech Edu",
-    "description": "Sản phẩm do Cross Tech Edu tự phát triển: Kigo English, GPLX, Fast Notes, Kigo, Gia Phả Việt, Jobs Analysis, Random Ăn, FaceFind, Event Games và nhiều hơn.",
+    "description": "Sản phẩm do Cross Tech Edu tự phát triển: Kigo English, GPLX, Fast Notes, Kigo, Gia Phả Việt, Jobs Analysis, FaceFind, BandBerserk và các ứng dụng web khác.",
     "breadcrumb": "Sản phẩm",
     "updated": "2026-12-14"
   },
@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Mười bốn sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "title": "Mười lăm sản phẩm do chính đội Cross Tech Edu làm ra.",
         "lead": "Từ ứng dụng học tiếng Anh Kigo English, ôn thi bằng lái, ghi chú bằng AI, gia phả dòng họ đến bảng phân tích thị trường tuyển dụng IT, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem mười bốn sản phẩm",
+            "label": "Xem mười lăm sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "14 sản phẩm",
-          "unit": "6 ứng dụng di động · 8 ứng dụng web",
-          "note": "Kigo English có trên Web, App Store và Google Play; GPLX, Fast Notes và Kigo có trên App Store và Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Lingo Sings và One Post đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
+          "amount": "15 sản phẩm",
+          "unit": "6 ứng dụng di động · 9 ứng dụng web",
+          "note": "Kigo English có trên Web, App Store và Google Play; GPLX, Fast Notes và Kigo có trên App Store và Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Lingo Sings, One Post và BandBerserk đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
         },
         "stats": [
           {
@@ -276,6 +276,18 @@
             "tags": [
               "Sắp ra mắt",
               "App Store · Google Play"
+            ]
+          },
+          {
+            "name": "BandBerserk",
+            "page": "/products/bandberserk/",
+            "tagline": "Luyện 4 kỹ năng IELTS theo kế hoạch hằng ngày",
+            "cover": "img/products/bandberserk-cover.webp",
+            "publisher": "Cross Tech Edu",
+            "body": "BandBerserk gợi ý bài Nghe, Đọc, Viết và Nói theo mục tiêu, thời gian rảnh và những lỗi bạn hay gặp.",
+            "tags": [
+              "Web",
+              "EdTech"
             ]
           },
           {

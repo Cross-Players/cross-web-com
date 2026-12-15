@@ -1,0 +1,70 @@
+{
+  "slug": "products/bandberserk",
+  "translation_key": "bandberserk",
+  "meta": {
+    "title": "BandBerserk: Daily IELTS Practice | Cross Tech Edu",
+    "description": "Practice all four IELTS skills with daily tasks based on your study time, targets and recurring mistakes.",
+    "breadcrumb": "BandBerserk",
+    "updated": "2026-12-15"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "BandBerserk",
+        "title": "Daily practice for all four IELTS skills",
+        "lead": "BandBerserk recommends Listening, Reading, Writing and Speaking tasks based on your goals, available time and recurring mistakes.",
+        "sub": "Use the practice estimates to guide your next session. Official IELTS scores are awarded through an IELTS test.",
+        "ctas": [
+          {
+            "label": "Open BandBerserk",
+            "href": "https://bandberserk.crosstechedu.com/",
+            "style": "primary",
+            "external": true
+          }
+        ],
+        "rate": {
+          "label": "Platform",
+          "amount": "Web app",
+          "unit": "Play in your browser",
+          "note": "Add to your home screen in a browser that supports PWA installation."
+        },
+        "stats": [
+          {
+            "value": "4",
+            "label": "Skills to practice"
+          },
+          {
+            "value": "90",
+            "label": "Days in the default plan"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "features",
+        "title": "What you can practice",
+        "items": [
+          {
+            "title": "A plan that adapts",
+            "body": "Set a target and a daily time budget. Give more practice time to weaker skills and mistakes due for review."
+          },
+          {
+            "title": "Listen, answer and check",
+            "body": "Try a two-voice dialogue or a narrated passage. Answer the questions, then open the transcript to review the details you missed."
+          },
+          {
+            "title": "Record your speaking",
+            "body": "Allow your microphone to record a response in the browser. Play it back during the session and note what you want to improve."
+          },
+          {
+            "title": "Track your study habit",
+            "body": "Review time spent, study streaks and practice history. Export a backup of your browser-based progress."
+          }
+        ]
+      }
+    }
+  ]
+}

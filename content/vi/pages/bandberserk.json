@@ -1,0 +1,70 @@
+{
+  "slug": "products/bandberserk",
+  "translation_key": "bandberserk",
+  "meta": {
+    "title": "BandBerserk: Luyện IELTS mỗi ngày | Cross Tech Edu",
+    "description": "BandBerserk gợi ý bài Nghe, Đọc, Viết và Nói theo mục tiêu, thời gian rảnh và những lỗi bạn hay gặp.",
+    "breadcrumb": "BandBerserk",
+    "updated": "2026-12-15"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "BandBerserk",
+        "title": "Luyện 4 kỹ năng IELTS theo kế hoạch hằng ngày",
+        "lead": "BandBerserk gợi ý bài Nghe, Đọc, Viết và Nói theo mục tiêu, thời gian rảnh và những lỗi bạn hay gặp.",
+        "sub": "Bài tập luyện tập và chỉ số tiến độ do BandBerserk cung cấp. Điểm IELTS chính thức được cấp qua kỳ thi IELTS.",
+        "ctas": [
+          {
+            "label": "Mở BandBerserk",
+            "href": "https://bandberserk.crosstechedu.com/",
+            "style": "primary",
+            "external": true
+          }
+        ],
+        "rate": {
+          "label": "Nền tảng",
+          "amount": "Web app",
+          "unit": "Dùng trên trình duyệt",
+          "note": "Có thể thêm vào màn hình chính trên trình duyệt hỗ trợ PWA."
+        },
+        "stats": [
+          {
+            "value": "4",
+            "label": "Kỹ năng luyện tập"
+          },
+          {
+            "value": "90",
+            "label": "Ngày trong kế hoạch mặc định"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "features",
+        "title": "Bạn có thể luyện gì?",
+        "items": [
+          {
+            "title": "Kế hoạch theo tiến độ",
+            "body": "Đặt mục tiêu và số phút luyện mỗi ngày. BandBerserk ưu tiên kỹ năng còn yếu và lỗi cần ôn lại."
+          },
+          {
+            "title": "Nghe, trả lời và đối chiếu",
+            "body": "Nghe hội thoại có hai giọng đọc hoặc bản tường thuật, làm câu hỏi rồi mở transcript để xem mình đã bỏ lỡ chi tiết nào."
+          },
+          {
+            "title": "Luyện nói có ghi âm",
+            "body": "Ghi âm ngay trên trình duyệt khi bạn cấp quyền mic. Nghe lại câu trả lời trong phiên luyện và ghi chú lỗi cần sửa."
+          },
+          {
+            "title": "Theo dõi thói quen học",
+            "body": "Xem thời gian luyện, chuỗi ngày học và lịch sử bài làm. Bạn có thể xuất bản sao dữ liệu luyện tập từ trình duyệt."
+          }
+        ]
+      }
+    }
+  ]
+}
