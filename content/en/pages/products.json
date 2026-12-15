@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Twelve products built by the Cross Tech Edu team.",
+        "title": "Fourteen products built by the Cross Tech Edu team.",
         "lead": "From Kigo English for kids, driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
         "sub": "Open a product for the details. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the twelve products",
+            "label": "See the fourteen products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "12 products",
-          "unit": "6 mobile apps · 6 web apps",
-          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind and Event Games are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
+          "amount": "14 products",
+          "unit": "6 mobile apps · 8 web apps",
+          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Lingo Sings and One Post are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -286,6 +286,42 @@
             "tags": [
               "Coming soon",
               "App Store · Google Play"
+            ]
+          },
+          {
+            "name": "Lingo Sings",
+            "tagline": "Learn Chinese through songs",
+            "publisher": "Cross Tech Edu",
+            "body": "Listen to songs, read pinyin, practise writing characters and review vocabulary right inside each song.",
+            "tags": [
+              "Live on the web",
+              "Language learning"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Learn Chinese through songs",
+                "lang": "en",
+                "url": "https://lingo-sings.crosstechedu.com/"
+              }
+            ]
+          },
+          {
+            "name": "One Post",
+            "tagline": "Write once, post to many social networks",
+            "publisher": "Cross Tech Edu",
+            "body": "Write a post once, schedule it and publish it to several social networks at the same time.",
+            "tags": [
+              "Live on the web",
+              "Social media"
+            ],
+            "stores": [
+              {
+                "store": "web",
+                "app_name": "Write once, post to many social networks",
+                "lang": "en",
+                "url": "https://onepost.crosstechedu.com/auth"
+              }
             ]
           }
         ]

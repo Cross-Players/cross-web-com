@@ -41,8 +41,8 @@
             "kicker": "Mạng xã hội",
             "title": "One Post - Lên Sóng",
             "body": "Soạn một lần, lên lịch và đăng bài lên nhiều mạng xã hội cùng lúc.",
-            "host": "tools.crosstechedu.com/one-post",
-            "url": "https://tools.crosstechedu.com/one-post"
+            "host": "onepost.crosstechedu.com",
+            "url": "https://onepost.crosstechedu.com/auth"
           },
           {
             "kicker": "Sự kiện",
