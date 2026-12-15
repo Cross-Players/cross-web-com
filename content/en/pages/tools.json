@@ -1,0 +1,65 @@
+{
+  "slug": "tools",
+  "translation_key": "tools",
+  "meta": {
+    "title": "Web Tools: One Post, FaceFind, Lingo Sings | Cross Tech Edu",
+    "description": "Web tools run by Cross Tech Edu: One Post schedules social media posts, FaceFind finds event photos from a selfie, Lingo Sings teaches languages through songs.",
+    "breadcrumb": "Tools",
+    "updated": "2026-12-15"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "Cross Tech Edu · Tools",
+        "title": "Web tools built and run by Cross Tech Edu.",
+        "lead": "Each tool is built and run on Cross Tech Edu's own infrastructure. Open any tool below to try it.",
+        "ctas": [
+          {
+            "label": "See the tools",
+            "href": "#tools",
+            "style": "primary"
+          }
+        ],
+        "rate": {
+          "label": "Live now",
+          "amount": "3",
+          "unit": "tools",
+          "note": "We add new tools to this list as they launch."
+        }
+      }
+    },
+    {
+      "type": "channels",
+      "data": {
+        "id": "tools",
+        "kicker": "Tool list",
+        "title": "Tools",
+        "card_link": true,
+        "items": [
+          {
+            "kicker": "Social media",
+            "title": "One Post",
+            "body": "Write a post once and schedule it to Facebook, Instagram, TikTok, YouTube, LinkedIn and 20+ other channels. One shared content calendar for the whole team, with performance tracking for each channel.",
+            "host": "onepost.crosstechedu.com",
+            "url": "https://onepost.crosstechedu.com/auth"
+          },
+          {
+            "kicker": "Events",
+            "title": "FaceFind",
+            "body": "Event guests take one selfie and instantly see the photos they appear in. Organizers only paste a Google Drive link and share a QR code, and guests install nothing.",
+            "host": "face-find.crosstechedu.com",
+            "url": "https://face-find.crosstechedu.com/"
+          },
+          {
+            "kicker": "Language learning",
+            "title": "Lingo Sings",
+            "body": "Look up lyrics by song title, read the romanisation, practise writing, train your listening and review vocabulary with due-date flashcards. Learn Chinese, Japanese, Korean and English from the songs you already love.",
+            "host": "lingo-sings.crosstechedu.com",
+            "url": "https://lingo-sings.crosstechedu.com"
+          }
+        ]
+      }
+    }
+  ]
+}

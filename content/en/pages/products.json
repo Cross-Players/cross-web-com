@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Twelve products built by the Cross Tech Edu team.",
-        "lead": "Four apps on the App Store and Google Play, six live web apps and two more apps on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
+        "title": "Fourteen products built by the Cross Tech Edu team.",
+        "lead": "Four apps on the App Store and Google Play, eight live web apps and two more apps on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
         "sub": "Open a product for the details or the download. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the twelve products",
+            "label": "See the fourteen products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "12 products",
-          "unit": "4 store apps · 6 web apps · 2 coming soon",
-          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
+          "amount": "14 products",
+          "unit": "4 store apps · 8 web apps · 2 coming soon",
+          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -203,6 +203,44 @@
             "title": "Handy web apps",
             "intro": "Open them in a browser, nothing to install.",
             "items": [
+              {
+                "name": "Lingo Sings",
+                "tagline": "Learn Chinese, Japanese, Korean and English through songs",
+                "publisher": "Cross Tech Edu",
+                "body": "Look up lyrics by song title, read the romanisation, practise writing, train your listening and review vocabulary with due-date flashcards. Learn Chinese, Japanese, Korean and English from the songs you already love.",
+                "tags": [
+                  "Live on the web",
+                  "Language learning"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Learn Chinese, Japanese, Korean and English through songs",
+                    "lang": "en",
+                    "url": "https://lingo-sings.crosstechedu.com/"
+                  }
+                ],
+                "cover": "img/products/lingo-sings-cover.webp"
+              },
+              {
+                "name": "One Post",
+                "tagline": "Schedule posts to every social network",
+                "publisher": "Cross Tech Edu",
+                "body": "Write a post once and schedule it to Facebook, Instagram, TikTok, YouTube, LinkedIn and 20+ other channels. One shared content calendar for the whole team, with performance tracking for each channel.",
+                "tags": [
+                  "Live on the web",
+                  "Social media"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Schedule posts to every social network",
+                    "lang": "en",
+                    "url": "https://onepost.crosstechedu.com/auth"
+                  }
+                ],
+                "cover": "img/products/onepost-cover.webp"
+              },
               {
                 "name": "Gia Phả Việt",
                 "tagline": "A Vietnamese family tree app",

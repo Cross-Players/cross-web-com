@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Mười hai sản phẩm do chính đội Cross Tech Edu làm ra.",
-        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, sáu web app đang chạy và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến game tương tác cho sự kiện, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
+        "title": "Mười bốn sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, tám web app đang chạy và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến game tương tác cho sự kiện, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết hoặc tải về. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem mười hai sản phẩm",
+            "label": "Xem mười bốn sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "12 sản phẩm",
-          "unit": "4 ứng dụng trên store · 6 web app · 2 sắp ra mắt",
-          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
+          "amount": "14 sản phẩm",
+          "unit": "4 ứng dụng trên store · 8 web app · 2 sắp ra mắt",
+          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Lingo Sings, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
         },
         "stats": [
           {
@@ -198,6 +198,44 @@
             "title": "Web app tiện ích",
             "intro": "Mở trên trình duyệt là dùng được, không cần cài đặt.",
             "items": [
+              {
+                "name": "Lingo Sings",
+                "tagline": "Học tiếng Trung, Nhật, Hàn, Anh qua bài hát",
+                "publisher": "Cross Tech Edu",
+                "body": "Tìm lời theo tên bài, đọc phiên âm, tập viết, luyện nghe và ôn từ vựng theo thẻ đến hạn. Học tiếng Trung, Nhật, Hàn, Anh qua chính những bài hát bạn thích.",
+                "tags": [
+                  "Đang chạy trên web",
+                  "Học ngoại ngữ"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Học tiếng Trung, Nhật, Hàn, Anh qua bài hát",
+                    "lang": "vi",
+                    "url": "https://lingo-sings.crosstechedu.com/"
+                  }
+                ],
+                "cover": "img/products/lingo-sings-cover.webp"
+              },
+              {
+                "name": "One Post - Lên Sóng",
+                "tagline": "Lên lịch đăng bài lên mọi mạng xã hội",
+                "publisher": "Cross Tech Edu",
+                "body": "Soạn bài một lần, lên lịch đăng lên Facebook, Instagram, TikTok, YouTube, LinkedIn và hơn 20 kênh khác. Một lịch nội dung chung cho cả nhóm và theo dõi hiệu quả từng kênh.",
+                "tags": [
+                  "Đang chạy trên web",
+                  "Mạng xã hội"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Lên lịch đăng bài lên mọi mạng xã hội",
+                    "lang": "vi",
+                    "url": "https://onepost.crosstechedu.com/auth"
+                  }
+                ],
+                "cover": "img/products/onepost-cover.webp"
+              },
               {
                 "name": "Gia Phả Việt",
                 "tagline": "Gia phả dòng họ, theo cách người Việt",
