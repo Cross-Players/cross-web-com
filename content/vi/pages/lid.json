@@ -1,0 +1,170 @@
+{
+  "slug": "products/lid",
+  "translation_key": "lid",
+  "meta": {
+    "title": "Ôn thi quốc tịch Đức (LiD): 460 câu, 8 thứ tiếng | Cross Tech Edu",
+    "description": "Ứng dụng ôn thi Einbürgerungstest / Leben in Deutschland: 460 câu hỏi chính thức, bản dịch và giải thích bằng 8 thứ tiếng, học offline. Sắp ra mắt trên iPhone và Android.",
+    "breadcrumb": "Ôn thi quốc tịch Đức (LiD)",
+    "updated": "2026-12-15"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "Ứng dụng · Einbürgerungstest / Leben in Deutschland · Sắp ra mắt",
+        "title": "Ôn thi quốc tịch Đức: 460 câu hỏi, dịch và giải thích bằng tiếng Việt.",
+        "lead": "Einbürgerungstest (còn gọi là Leben in Deutschland, LiD) là bài thi kiến thức về luật, lịch sử và xã hội Đức khi xin nhập quốc tịch. Ứng dụng của Cross Tech Edu cho bạn luyện đủ bộ câu hỏi chính thức, đọc bản dịch tiếng Việt bên cạnh câu hỏi tiếng Đức, và hiểu vì sao đáp án đúng.",
+        "sub": "Học offline, không cần tài khoản. Tiến độ lưu ngay trên máy của bạn.",
+        "ctas": [
+          {
+            "label": "Báo cho tôi khi ra mắt",
+            "href": "#contact",
+            "style": "primary"
+          },
+          {
+            "label": "Xem tính năng",
+            "href": "#tinh-nang",
+            "style": "secondary"
+          }
+        ],
+        "rate": {
+          "label": "Trạng thái",
+          "amount": "Sắp ra mắt",
+          "unit": "iPhone · iPad · Android",
+          "note": "Ứng dụng đang hoàn thiện, chưa có trên App Store và Google Play. Trang này sẽ cập nhật link tải khi phát hành."
+        },
+        "stats": [
+          {
+            "value": "460 câu",
+            "label": "300 câu chung + 16 bang × 10 câu"
+          },
+          {
+            "value": "8 thứ tiếng",
+            "label": "Đức, Anh, Thổ, Ả Rập, Nga, Ukraina, Ba Tư, Việt"
+          },
+          {
+            "value": "33 câu",
+            "label": "Thi thử đúng cấu trúc: 30 chung + 3 theo bang"
+          },
+          {
+            "value": "Offline",
+            "label": "Không cần mạng, không tài khoản"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "tinh-nang",
+        "kicker": "Tính năng / Features",
+        "title": "Ôn đủ bộ câu hỏi, hiểu từng đáp án.",
+        "intro": "Câu hỏi lấy nguyên văn từ bộ câu hỏi chính thức (Anlage 1 của Einbürgerungstestverordnung). Ứng dụng là công cụ ôn tập độc lập, không phải ứng dụng của BAMF hay cơ quan nhà nước nào.",
+        "items": [
+          {
+            "title": "Tiếng Đức kèm bản dịch",
+            "body": "Câu hỏi và bốn đáp án giữ nguyên tiếng Đức như đề thi thật. Bản dịch tiếng Việt nằm ngay bên dưới để bạn đối chiếu, bật hoặc tắt khi muốn."
+          },
+          {
+            "title": "Giải thích ngắn, dễ hiểu",
+            "body": "Mỗi câu có một đến hai câu giải thích đơn giản, dẫn điều luật hoặc sự kiện lịch sử liên quan, để bạn nhớ lý do thay vì học thuộc đáp án."
+          },
+          {
+            "title": "Thi thử 33 câu",
+            "body": "Bài thi thử gồm 30 câu chung và 3 câu về bang bạn chọn, giống cấu trúc đề thi thật, có chấm điểm ngay khi nộp bài."
+          },
+          {
+            "title": "Chọn bang của bạn",
+            "body": "Mỗi trong 16 bang có 10 câu riêng. Chọn bang nơi bạn nộp hồ sơ để chỉ ôn đúng phần của mình."
+          },
+          {
+            "title": "Học offline",
+            "body": "Toàn bộ câu hỏi nằm trong ứng dụng. Bạn ôn được trên tàu, trong giờ nghỉ, không cần Internet."
+          },
+          {
+            "title": "Nhiều thứ tiếng cho cả gia đình",
+            "body": "Cùng một ứng dụng có giao diện và bản dịch tiếng Anh, Thổ Nhĩ Kỳ, Ả Rập, Nga, Ukraina, Ba Tư và Việt, hỗ trợ cả chữ viết từ phải sang trái."
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "cach-on-thi",
+        "kicker": "Lộ trình / Study plan",
+        "title": "Bốn bước chuẩn bị cho bài thi.",
+        "intro": "Gợi ý cho người mới bắt đầu: học đều mỗi ngày một ít và thi thử nhiều lần trước ngày thi.",
+        "steps": [
+          {
+            "title": "Chọn ngôn ngữ và bang",
+            "body": "Chọn tiếng Việt cho phần dịch và bang nơi bạn sống, để thấy đúng 10 câu riêng của bang.",
+            "duration": "Chọn"
+          },
+          {
+            "title": "Ôn từng nhóm câu hỏi",
+            "body": "Đọc câu tiếng Đức, đối chiếu bản dịch, rồi đọc giải thích để hiểu đáp án.",
+            "duration": "Học"
+          },
+          {
+            "title": "Làm bài thi thử",
+            "body": "Làm bài thi thử nhiều lần cho đến khi điểm ổn định.",
+            "duration": "Thi thử"
+          },
+          {
+            "title": "Ôn lại câu hay sai",
+            "body": "Trước ngày thi, quay lại những câu bạn trả lời sai và đọc kỹ lại phần giải thích.",
+            "duration": "Ôn lại"
+          }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "hoi-dap",
+        "kicker": "Câu hỏi thường gặp / FAQ",
+        "title": "Điều cần biết trước khi ôn thi Einbürgerungstest.",
+        "intro": "Những câu hỏi người học thường đặt ra.",
+        "items": [
+          {
+            "q": "Einbürgerungstest là gì?",
+            "a": "Đó là bài thi kiến thức về hệ thống pháp luật, xã hội và đời sống ở Đức, bắt buộc với người xin nhập quốc tịch Đức. Bài thi có 33 câu trắc nghiệm, mỗi câu 4 đáp án và chỉ một đáp án đúng, lấy từ bộ 460 câu hỏi chính thức."
+          },
+          {
+            "q": "Ứng dụng đã có trên App Store hoặc Google Play chưa?",
+            "a": "Chưa. Ứng dụng đang được hoàn thiện. Khi phát hành, link tải sẽ được cập nhật ngay trên trang này."
+          },
+          {
+            "q": "Bản dịch tiếng Việt có thay thế được đề thi tiếng Đức không?",
+            "a": "Không. Đề thi thật bằng tiếng Đức. Bản dịch và phần giải thích giúp bạn hiểu nội dung, còn bạn nên học cả câu hỏi gốc tiếng Đức. Bản dịch chưa được người bản ngữ chuyên ngành rà soát, nên khi có khác biệt hãy theo bản tiếng Đức."
+          },
+          {
+            "q": "Một số câu hỏi về chính trị có thể đã lỗi thời. Ứng dụng xử lý thế nào?",
+            "a": "Với vài câu nhạy cảm theo thời gian, ví dụ người đứng đầu chính phủ hoặc các đảng lớn nhất trong Quốc hội, phần giải thích ghi rõ khi đáp án chính thức đã cũ. Bạn nên đối chiếu với trang chính thức của BAMF trước khi thi."
+          },
+          {
+            "q": "Ứng dụng có tính phí không?",
+            "a": "Thông tin về giá sẽ được công bố khi phát hành. Trang này sẽ cập nhật khi có."
+          }
+        ]
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Muốn được báo khi ứng dụng ra mắt, hoặc cần app ôn thi riêng?",
+        "body": "Gửi email cho chúng tôi để nhận thông báo khi ứng dụng lên App Store và Google Play. Nếu bạn là trung tâm ngoại ngữ hoặc đơn vị hướng dẫn hội nhập cần ứng dụng ôn thi mang thương hiệu riêng, chúng tôi trả lời bằng phạm vi công việc và báo giá trong 48 giờ.",
+        "email_label": "Email",
+        "phone_label": "Điện thoại",
+        "zalo_label": "Zalo công ty",
+        "zalo_cta": "Nhắn tin qua Zalo",
+        "zalo_hint": "Quét mã QR bằng ứng dụng Zalo, hoặc bấm để mở cuộc trò chuyện.",
+        "zalo_qr_alt": "Mã QR Zalo của Cross Tech Edu",
+        "office_label": "Văn phòng",
+        "office_text": "Hà Nội, Việt Nam"
+      }
+    }
+  ]
+}

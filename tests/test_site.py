@@ -366,7 +366,7 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         "https://punch-calm.crosstechedu.com/",
     ):
         assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
-    assert html.count('<li class="product') == 11
+    assert html.count('<li class="product') == 12
     assert f'class="product__title">{app_name}</h4>' in html
     # Grouped by type, store apps first with Kigo English on top, coming soon last
     assert html.count('class="product-group__title"') == 4

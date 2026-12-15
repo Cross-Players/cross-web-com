@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Mười một sản phẩm do chính đội Cross Tech Edu làm ra.",
-        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, sáu web app đang chạy và một game sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến game tương tác cho sự kiện, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
+        "title": "Mười hai sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, sáu web app đang chạy và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến game tương tác cho sự kiện, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết hoặc tải về. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem mười một sản phẩm",
+            "label": "Xem mười hai sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "11 sản phẩm",
-          "unit": "4 ứng dụng trên store · 6 web app · 1 sắp ra mắt",
-          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; Trồng Cây sắp ra mắt."
+          "amount": "12 sản phẩm",
+          "unit": "4 ứng dụng trên store · 6 web app · 2 sắp ra mắt",
+          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
         },
         "stats": [
           {
@@ -287,6 +287,17 @@
                 "cover": "img/products/plant-trees/cover.jpg",
                 "publisher": "Cross Tech Edu",
                 "body": "Tưới nước, bón phân, bắt sâu và nhìn cây ảo lớn dần qua 6 giai đoạn, kèm âm thanh thiên nhiên. Không cần đăng nhập, mở ra là chăm cây được ngay.",
+                "tags": [
+                  "Sắp ra mắt",
+                  "App Store · Google Play"
+                ]
+              },
+              {
+                "name": "Ôn thi quốc tịch Đức (LiD)",
+                "page": "/products/lid/",
+                "tagline": "Einbürgerungstest: 460 câu, 8 thứ tiếng",
+                "publisher": "Cross Tech Edu",
+                "body": "Luyện đủ 460 câu hỏi chính thức của bài thi nhập quốc tịch Đức, đọc bản dịch tiếng Việt và giải thích ngắn gọn, thi thử 33 câu, học offline.",
                 "tags": [
                   "Sắp ra mắt",
                   "App Store · Google Play"

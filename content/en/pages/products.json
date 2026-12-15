@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Eleven products built by the Cross Tech Edu team.",
-        "lead": "Four apps on the App Store and Google Play, six live web apps and one game on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
+        "title": "Twelve products built by the Cross Tech Edu team.",
+        "lead": "Four apps on the App Store and Google Play, six live web apps and two more apps on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
         "sub": "Open a product for the details or the download. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the eleven products",
+            "label": "See the twelve products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "11 products",
-          "unit": "4 store apps · 6 web apps · 1 coming soon",
-          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees is coming soon."
+          "amount": "12 products",
+          "unit": "4 store apps · 6 web apps · 2 coming soon",
+          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -300,6 +300,17 @@
                   "Coming soon",
                   "App Store · Google Play",
                   "Page in Vietnamese"
+                ]
+              },
+              {
+                "name": "German Citizenship Test (LiD)",
+                "page": "/en/products/lid/",
+                "tagline": "Einbürgerungstest: 460 questions, 8 languages",
+                "publisher": "Cross Tech Edu",
+                "body": "Practise all 460 official questions of the German citizenship test with translations and short explanations, a 33-question mock exam and offline study.",
+                "tags": [
+                  "Coming soon",
+                  "App Store · Google Play"
                 ]
               }
             ]
