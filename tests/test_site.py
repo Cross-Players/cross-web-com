@@ -372,8 +372,11 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
     detail = client.get(bandberserk_path)
     assert detail.status_code == 200
     assert 'https://bandberserk.crosstechedu.com/' in detail.get_data(as_text=True)
-    assert f'<h3 class="product__title">{app_name}</h3>' in html
-    assert f'<h3 class="product__title">{hidden_name}</h3>' not in html and f'class="product__link" href="{hidden_path}"' not in html
+    assert f'class="product__title">{app_name}</h4>' in html
+    # Grouped by type, store apps first with Kigo English on top, coming soon last
+    assert html.count('class="product-group__title"') == 4
+    assert html.index("Kigo English") < html.index('href="/products/gplx/"') < html.index('href="/products/face-find/"') < html.index(f'href="{TRONG_CAY_PATH}"')
+    assert f'class="product__title">{hidden_name}<' not in html and f'class="product__link" href="{hidden_path}"' not in html
 
 
 def test_event_games_page(client):

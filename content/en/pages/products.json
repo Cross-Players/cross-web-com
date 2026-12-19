@@ -3,7 +3,7 @@
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Apps built by Cross Tech Edu: Kigo English, GPLX, Fast Notes, FamHub, Gia Phả Việt, Jobs Analysis, Random Ăn, FaceFind, Event Games, BandBerserk and more.",
+    "description": "Apps by Cross Tech Edu: Kigo English, Fast Notes, FamHub and GPLX on the App Store and Google Play, plus FaceFind, Event Games and more web apps.",
     "breadcrumb": "Products",
     "updated": "2026-12-14"
   },
@@ -13,8 +13,8 @@
       "data": {
         "kicker": "Products by Cross Tech Edu",
         "title": "Fifteen products built by the Cross Tech Edu team.",
-        "lead": "From Kigo English for kids, driving theory prep and AI notes to a Vietnamese family tree and an IT job-market dashboard, our own team designed and built each of these.",
-        "sub": "Open a product for the details. If you need something similar, tell us about it.",
+        "lead": "Four apps on the App Store and Google Play, nine live web apps and two more apps on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
+        "sub": "Open a product for the details or the download. If you need something similar, tell us about it.",
         "ctas": [
           {
             "label": "See the fifteen products",
@@ -30,8 +30,8 @@
         "rate": {
           "label": "Status",
           "amount": "15 products",
-          "unit": "6 mobile apps · 9 web apps",
-          "note": "Kigo English is live on the Web, App Store and Google Play; GPLX, Fast Notes and FamHub are on the App Store and Google Play; Gia Phả Việt, Jobs Analysis, Random Ăn, Punch Calm, FaceFind, Event Games, Lingo Sings, One Post and BandBerserk are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
+          "unit": "4 store apps · 9 web apps · 2 coming soon",
+          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -58,7 +58,7 @@
       "data": {
         "id": "products",
         "kicker": "Product list",
-        "title": "Mobile and web apps by Cross Tech Edu",
+        "title": "Cross Tech Edu products, grouped by type",
         "intro": "Cards with a product page open it; App Store and Google Play buttons go straight to the download page; web apps open in a new tab. Some product pages are in Vietnamese for now.",
         "ui": {
           "open_page": "View details",
@@ -71,272 +71,299 @@
           "flip_to_google_play": "See Google Play",
           "flip_to_app_store": "See App Store"
         },
-        "items": [
+        "groups": [
           {
-            "name": "Kigo English",
-            "featured": true,
-            "badge": "Featured Product · Web, App Store, Google Play",
-            "page": "/en/products/kigo-english/",
-            "icon": "img/products/kigo-english/icon.png",
-            "tagline": "Learn English with Kigo the Corgi via Vietnamese folktales & 12 Zodiacs",
-            "cover": "img/products/kigo-english/cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "1,400+ spoken English clips, Vietnamese folktales and legends, 12-Zodiac jigsaw puzzles, Phonics and TPR movement songs. On the Web, App Store and Google Play.",
-            "tags": [
-              "Web",
-              "App Store",
-              "Google Play",
-              "EdTech"
-            ]
-          },
-          {
-            "name": "GPLX",
-            "page": "/products/gplx/",
-            "tagline": "Vietnam driving theory test prep",
-            "cover": "img/products/gplx/og.jpg",
-            "publisher": "Cross Tech Edu",
-            "body": "600 questions across 15 license classes from A1 to DE, timed mock tests, road signs and memory tips. Free to download.",
-            "tags": [
-              "On the App Store · Google Play",
-              "iPhone · iPad · Android",
-              "Page in Vietnamese"
-            ],
-            "store_links": [
+            "id": "mobile",
+            "title": "Mobile apps",
+            "intro": "On the App Store and Google Play.",
+            "items": [
               {
-                "store": "app_store",
-                "url": "https://apps.apple.com/vn/app/600-c%C3%A2u-%C3%B4n-thi-gplx-m%E1%BB%9Bi-nh%E1%BA%A5t/id6751185396"
+                "name": "Kigo English",
+                "featured": true,
+                "badge": "Featured · Web, App Store, Google Play",
+                "page": "/en/products/kigo-english/",
+                "icon": "img/products/kigo-english/icon.png",
+                "tagline": "Learn English with Kigo the Corgi via Vietnamese folktales & 12 Zodiacs",
+                "cover": "img/products/kigo-english/cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "Kids learn English through Vietnamese folktales and history, 12-Zodiac jigsaw puzzles, Phonics and TPR movement songs, with 1,400+ spoken English clips. On the Web, App Store and Google Play.",
+                "tags": [
+                  "Web",
+                  "App Store",
+                  "Google Play",
+                  "EdTech"
+                ]
               },
               {
-                "store": "google_play",
-                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.gplx"
-              }
-            ]
-          },
-          {
-            "name": "Fast Notes",
-            "tagline": "Paste a message, get the appointment",
-            "cover": "img/products/fast-notes-cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "Paste a chat message, snap a notice or say a sentence: Fast Notes pulls out events, reminders, notes and phone numbers, lunar dates included. The AI runs on your phone.",
-            "tags": [
-              "On the App Store · Google Play",
-              "iPhone · Android"
-            ],
-            "stores": [
-              {
-                "store": "app_store",
-                "app_name": "Fast Notes - AI Notes & Events",
-                "lang": "en",
-                "url": "https://apps.apple.com/us/app/fast-notes-ai-notes-events/id6832430862"
+                "name": "Fast Notes",
+                "tagline": "Paste a message, get the appointment",
+                "cover": "img/products/fast-notes-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "Paste a chat message, snap a notice or say a sentence, and Fast Notes pulls out events, reminders, notes and phone numbers, lunar dates included. The AI runs on your phone.",
+                "tags": [
+                  "On the App Store · Google Play",
+                  "iPhone · Android"
+                ],
+                "stores": [
+                  {
+                    "store": "app_store",
+                    "app_name": "Fast Notes - AI Notes & Events",
+                    "lang": "en",
+                    "url": "https://apps.apple.com/us/app/fast-notes-ai-notes-events/id6832430862"
+                  },
+                  {
+                    "store": "google_play",
+                    "app_name": "Fast Notes - AI Notes",
+                    "lang": "en",
+                    "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.com.fastnotes"
+                  }
+                ]
               },
               {
-                "store": "google_play",
-                "app_name": "Fast Notes - AI Notes",
-                "lang": "en",
-                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.com.fastnotes"
-              }
-            ]
-          },
-          {
-            "name": "FamHub",
-            "page": "/products/fam-hub/",
-            "tagline": "Know your kids got there safely",
-            "cover": "img/products/famhub/og-famhub.jpg",
-            "publisher": "Cross Tech Edu",
-            "body": "Parents get an alert when a child reaches school or leaves home, see live location when the child shares it, and keep daily to-dos on track together.",
-            "tags": [
-              "On the App Store · Google Play",
-              "Family"
-            ],
-            "store_links": [
-              {
-                "store": "app_store",
-                "url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
+                "name": "FamHub",
+                "page": "/products/fam-hub/",
+                "tagline": "Know your kids got there safely",
+                "cover": "img/products/famhub/og-famhub.jpg",
+                "publisher": "Cross Tech Edu",
+                "body": "Parents get an alert when a child reaches school or leaves home, see live location when the child shares it, and keep daily to-dos on track together.",
+                "tags": [
+                  "On the App Store · Google Play",
+                  "Family"
+                ],
+                "store_links": [
+                  {
+                    "store": "app_store",
+                    "url": "https://apps.apple.com/vn/app/famhub-safe-zone-alerts/id6828317767"
+                  },
+                  {
+                    "store": "google_play",
+                    "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kidscare"
+                  }
+                ]
               },
               {
-                "store": "google_play",
-                "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.kidscare"
+                "name": "GPLX",
+                "page": "/products/gplx/",
+                "tagline": "Vietnam driving theory test prep",
+                "cover": "img/products/gplx/og.jpg",
+                "publisher": "Cross Tech Edu",
+                "body": "600 questions across 15 license classes from A1 to DE, timed mock tests, a road sign lookup, the critical questions and memory tips. Free to download.",
+                "tags": [
+                  "On the App Store · Google Play",
+                  "iPhone · iPad · Android",
+                  "Page in Vietnamese"
+                ],
+                "store_links": [
+                  {
+                    "store": "app_store",
+                    "url": "https://apps.apple.com/vn/app/600-c%C3%A2u-%C3%B4n-thi-gplx-m%E1%BB%9Bi-nh%E1%BA%A5t/id6751185396"
+                  },
+                  {
+                    "store": "google_play",
+                    "url": "https://play.google.com/store/apps/details?id=com.crosstechedu.gplx"
+                  }
+                ]
               }
             ]
           },
           {
-            "name": "Gia Phả Việt",
-            "tagline": "A Vietnamese family tree app",
-            "cover": "img/products/giaphaviet-cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "Record a family tree across many generations, get lunar-calendar reminders for death anniversaries and look up how relatives address each other. In Vietnamese.",
-            "tags": [
-              "Live on the web",
-              "Family",
-              "In Vietnamese"
-            ],
-            "stores": [
+            "id": "events",
+            "title": "For events",
+            "intro": "For event organizers: guests join on their phones.",
+            "items": [
               {
-                "store": "web",
-                "app_name": "A Vietnamese family tree app",
-                "lang": "en",
-                "url": "https://giaphaviet.crosstechedu.com/"
-              }
-            ]
-          },
-          {
-            "name": "Jobs Analysis",
-            "tagline": "Vietnam's IT job market at a glance",
-            "cover": "img/products/jobs-analysis-cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "Open IT jobs in Hanoi, Da Nang and Ho Chi Minh City: median salaries, the mix of roles, the most requested skills and the companies hiring, by city and level.",
-            "tags": [
-              "Live on the web",
-              "Data",
-              "In Vietnamese"
-            ],
-            "stores": [
+                "name": "FaceFind",
+                "page": "/products/face-find/",
+                "tagline": "Find event photos with a selfie",
+                "cover": "img/articles/facefind.jpg",
+                "publisher": "Cross Tech Edu",
+                "body": "Organizers paste a Google Drive folder link and share a QR code. Guests take one selfie, then view and download the photos they appear in, with no app to install.",
+                "tags": [
+                  "Live on the web",
+                  "Events",
+                  "Page in Vietnamese"
+                ]
+              },
               {
-                "store": "web",
-                "app_name": "Vietnam's IT job market at a glance",
-                "lang": "en",
-                "url": "https://jobs-analysis.crosstechedu.com/overview"
+                "name": "Event Games",
+                "page": "/products/event-games/",
+                "tagline": "Interactive games for event organizers",
+                "cover": "img/products/event-games-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "Stage gameshows and lucky draws, the Vietnamese quiz show Ai là Trạng nguyên? and a 3D event floor-plan studio. Guests play on their phones, the MC runs the show, results go to the LED wall.",
+                "tags": [
+                  "Live on the web",
+                  "Events"
+                ]
               }
             ]
           },
           {
-            "name": "Random Ăn",
-            "tagline": "Can't decide what to eat? Spin the wheel",
-            "cover": "img/products/random-an-cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "Finds places to eat or drink within 1–5 km, filters by rating, recent reviews and opening hours, then spins a wheel to pick one.",
-            "tags": [
-              "Live on the web",
-              "Food",
-              "In Vietnamese"
-            ],
-            "stores": [
+            "id": "web",
+            "title": "Handy web apps",
+            "intro": "Open them in a browser and start, nothing to install.",
+            "items": [
               {
-                "store": "web",
-                "app_name": "Can't decide what to eat? Spin the wheel",
-                "lang": "en",
-                "url": "https://random-an.crosstechedu.com/"
-              }
-            ]
-          },
-          {
-            "name": "Punch Calm",
-            "tagline": "Punch the stress away in one minute",
-            "cover": "img/products/punch-calm-cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "A browser game: punch opponents that pop out of boxes, with your real hands through the camera or with a mouse. Camera images stay on your device.",
-            "tags": [
-              "Live on the web",
-              "Game",
-              "In Vietnamese"
-            ],
-            "stores": [
+                "name": "Lingo Sings",
+                "tagline": "Learn Chinese, Japanese, Korean and English through songs",
+                "publisher": "Cross Tech Edu",
+                "body": "Look up lyrics by song title, read the romanisation, practise writing, train your listening and review vocabulary with due-date flashcards. Learn Chinese, Japanese, Korean and English from the songs you already love.",
+                "tags": [
+                  "Live on the web",
+                  "Language learning"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Learn Chinese, Japanese, Korean and English through songs",
+                    "lang": "en",
+                    "url": "https://lingo-sings.crosstechedu.com/"
+                  }
+                ],
+                "cover": "img/products/lingo-sings-cover.webp"
+              },
               {
-                "store": "web",
-                "app_name": "Punch the stress away in one minute",
-                "lang": "en",
-                "url": "https://punch-calm.crosstechedu.com/"
-              }
-            ]
-          },
-          {
-            "name": "FaceFind",
-            "page": "/products/face-find/",
-            "tagline": "Find event photos with a selfie",
-            "cover": "img/articles/facefind.jpg",
-            "publisher": "Cross Tech Edu",
-            "body": "Organizers paste a Google Drive folder link and share a QR code. Guests take a selfie, then view and download the photos they appear in, with no app to install.",
-            "tags": [
-              "Live on the web",
-              "Events",
-              "Page in Vietnamese"
-            ]
-          },
-          {
-            "name": "Event Games",
-            "page": "/products/event-games/",
-            "tagline": "Interactive games for event organizers",
-            "cover": "img/products/event-games-cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "Stage gameshows and lucky draws, the Vietnamese quiz show Ai là Trạng nguyên? and a 3D event floor-plan studio. Guests play on their phones, the MC runs the show, results go to the LED wall.",
-            "tags": [
-              "Live on the web",
-              "Events"
-            ]
-          },
-          {
-            "name": "Plant Trees",
-            "page": "/products/plant-trees/",
-            "tagline": "Care for a virtual tree, unwind for a few minutes",
-            "cover": "img/products/plant-trees/cover.jpg",
-            "publisher": "Cross Tech Edu",
-            "body": "Water it, feed it, pick off the bugs and watch a virtual tree grow through 6 stages, with nature sounds in the background. No sign-in needed.",
-            "tags": [
-              "Coming soon",
-              "App Store · Google Play",
-              "Page in Vietnamese"
-            ]
-          },
-          {
-            "name": "German Citizenship Test (LiD)",
-            "page": "/en/products/lid/",
-            "tagline": "Einbürgerungstest: 460 questions, 8 languages",
-            "publisher": "Cross Tech Edu",
-            "body": "Practise all 460 official questions of the German citizenship test with translations and short explanations, a 33-question mock exam and offline study.",
-            "tags": [
-              "Coming soon",
-              "App Store · Google Play"
-            ]
-          },
-          {
-            "name": "BandBerserk",
-            "page": "/en/products/bandberserk/",
-            "tagline": "Daily practice for all four IELTS skills",
-            "cover": "img/products/bandberserk-cover.webp",
-            "publisher": "Cross Tech Edu",
-            "body": "BandBerserk recommends Listening, Reading, Writing and Speaking tasks based on your goals, available time and recurring mistakes.",
-            "tags": [
-              "Web",
-              "EdTech"
-            ]
-          },
-          {
-            "name": "Lingo Sings",
-            "tagline": "Learn Chinese, Japanese, Korean and English through songs",
-            "publisher": "Cross Tech Edu",
-            "body": "Look up lyrics by song title, read the romanisation, practise writing, train your listening and review vocabulary with due-date flashcards. Learn Chinese, Japanese, Korean and English from the songs you already love.",
-            "tags": [
-              "Live on the web",
-              "Language learning"
-            ],
-            "stores": [
+                "name": "BandBerserk",
+                "page": "/en/products/bandberserk/",
+                "tagline": "Daily practice for all four IELTS skills",
+                "cover": "img/products/bandberserk-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "BandBerserk recommends Listening, Reading, Writing and Speaking tasks based on your goals, available time and recurring mistakes.",
+                "tags": [
+                  "Web",
+                  "EdTech"
+                ]
+              },
               {
-                "store": "web",
-                "app_name": "Learn Chinese, Japanese, Korean and English through songs",
-                "lang": "en",
-                "url": "https://lingo-sings.crosstechedu.com/"
+                "name": "One Post",
+                "tagline": "Schedule posts to every social network",
+                "publisher": "Cross Tech Edu",
+                "body": "Write a post once and schedule it to Facebook, Instagram, TikTok, YouTube, LinkedIn and 20+ other channels. One shared content calendar for the whole team, with performance tracking for each channel.",
+                "tags": [
+                  "Live on the web",
+                  "Social media"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Schedule posts to every social network",
+                    "lang": "en",
+                    "url": "https://onepost.crosstechedu.com/auth"
+                  }
+                ],
+                "cover": "img/products/onepost-calendar.webp"
+              },
+              {
+                "name": "Gia Phả Việt",
+                "tagline": "A Vietnamese family tree app",
+                "cover": "img/products/giaphaviet-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "Record a family tree across many generations, get lunar-calendar reminders for death anniversaries and look up how relatives address each other. In Vietnamese.",
+                "tags": [
+                  "Live on the web",
+                  "Family",
+                  "In Vietnamese"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "A Vietnamese family tree app",
+                    "lang": "en",
+                    "url": "https://giaphaviet.crosstechedu.com/"
+                  }
+                ]
+              },
+              {
+                "name": "Jobs Analysis",
+                "tagline": "Vietnam's IT job market at a glance",
+                "cover": "img/products/jobs-analysis-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "Open IT jobs in Hanoi, Da Nang and Ho Chi Minh City: median salaries, the mix of roles, the most requested skills and the companies hiring, by city and level.",
+                "tags": [
+                  "Live on the web",
+                  "Data",
+                  "In Vietnamese"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Vietnam's IT job market at a glance",
+                    "lang": "en",
+                    "url": "https://jobs-analysis.crosstechedu.com/overview"
+                  }
+                ]
+              },
+              {
+                "name": "Random Ăn",
+                "tagline": "Can't decide what to eat? Spin the wheel",
+                "cover": "img/products/random-an-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "Finds places to eat or drink within 1–5 km, filters by rating, recent reviews and opening hours, then spins a wheel to pick one.",
+                "tags": [
+                  "Live on the web",
+                  "Food",
+                  "In Vietnamese"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Can't decide what to eat? Spin the wheel",
+                    "lang": "en",
+                    "url": "https://random-an.crosstechedu.com/"
+                  }
+                ]
+              },
+              {
+                "name": "Punch Calm",
+                "tagline": "Punch the stress away in one minute",
+                "cover": "img/products/punch-calm-cover.webp",
+                "publisher": "Cross Tech Edu",
+                "body": "A browser game: punch opponents that pop out of boxes, with your real hands through the camera or with a mouse. Camera images stay on your device.",
+                "tags": [
+                  "Live on the web",
+                  "Game",
+                  "In Vietnamese"
+                ],
+                "stores": [
+                  {
+                    "store": "web",
+                    "app_name": "Punch the stress away in one minute",
+                    "lang": "en",
+                    "url": "https://punch-calm.crosstechedu.com/"
+                  }
+                ]
               }
-            ],
-            "cover": "img/products/lingo-sings-cover.webp"
+            ]
           },
           {
-            "name": "One Post",
-            "tagline": "Schedule posts to every social network",
-            "publisher": "Cross Tech Edu",
-            "body": "Write a post once and schedule it to Facebook, Instagram, TikTok, YouTube, LinkedIn and 20+ other channels. One shared content calendar for the whole team, with performance tracking for each channel.",
-            "tags": [
-              "Live on the web",
-              "Social media"
-            ],
-            "stores": [
+            "id": "soon",
+            "title": "Coming soon",
+            "items": [
               {
-                "store": "web",
-                "app_name": "Schedule posts to every social network",
-                "lang": "en",
-                "url": "https://onepost.crosstechedu.com/auth"
+                "name": "Plant Trees",
+                "page": "/products/plant-trees/",
+                "tagline": "Care for a virtual tree, unwind for a few minutes",
+                "cover": "img/products/plant-trees/cover.jpg",
+                "publisher": "Cross Tech Edu",
+                "body": "Water it, feed it, pick off the bugs and watch a virtual tree grow through 6 stages, with nature sounds in the background. No sign-in needed.",
+                "tags": [
+                  "Coming soon",
+                  "App Store · Google Play",
+                  "Page in Vietnamese"
+                ]
+              },
+              {
+                "name": "German Citizenship Test (LiD)",
+                "page": "/en/products/lid/",
+                "tagline": "Einbürgerungstest: 460 questions, 8 languages",
+                "publisher": "Cross Tech Edu",
+                "body": "Practise all 460 official questions of the German citizenship test with translations and short explanations, a 33-question mock exam and offline study.",
+                "tags": [
+                  "Coming soon",
+                  "App Store · Google Play"
+                ]
               }
-            ],
-            "cover": "img/products/onepost-calendar.webp"
+            ]
           }
         ]
       }

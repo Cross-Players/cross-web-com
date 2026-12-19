@@ -4,14 +4,23 @@
    A product with `page` links internally to its SEO landing page.
    A product with `featured: true` spans full width at the top of the grid.
    A product with `page` and `store_links` keeps the card linked to its page and
-   adds a row of direct App Store / Google Play links under it. #}
+   adds a row of direct App Store / Google Play links under it.
+   With `groups` (each with title, optional intro and items) instead of `items`,
+   the grid is split under h3 group headings and product titles become h4. #}
 {% set d = block.data %}
 {% set store_names = {'app_store': 'App Store', 'google_play': 'Google Play', 'web': 'Web app'} %}
 <section id="{{ d.id }}" class="section" data-xray="Block::Products" aria-labelledby="{{ d.id }}-title">
   {% include "blocks/_section_head.html" %}
-  <ul class="product-grid">
-    {% for p in d['items'] %}
-    {% set flip_id = 'flip-' ~ loop.index %}
+  {% set grouped = d.groups is defined and d.groups %}
+  {% set title_tag = 'h4' if grouped else 'h3' %}
+  {% for g in (d.groups if grouped else [{'items': d['items']}]) %}
+  {% set gloop = loop %}
+  {% if g.title %}<div class="product-group">
+  <h3 class="product-group__title" id="{{ d.id }}-{{ g.id }}">{{ g.title }}</h3>
+  {% if g.intro %}<p class="product-group__intro text-muted">{{ g.intro }}</p>{% endif %}{% endif %}
+  <ul class="product-grid"{% if g.title %} aria-labelledby="{{ d.id }}-{{ g.id }}"{% endif %}>
+    {% for p in g['items'] %}
+    {% set flip_id = 'flip-' ~ gloop.index ~ '-' ~ loop.index %}
     <li class="product{% if p.featured %} product--featured{% endif %}">
       {% if p.stores|length > 1 %}<input class="product__toggle" type="checkbox" id="{{ flip_id }}" aria-label="{{ d.ui.flip_label|replace('{name}', p.name) }}">{% endif %}
       <div class="product__card">
@@ -37,7 +46,7 @@
                     {% endif %}
                     {{ store }}
                   </span>{% endif %}
-                  {% if loop.first %}<h3 class="product__title">{{ p.name }}</h3>{% else %}<p class="product__title">{{ p.name }}</p>{% endif %}
+                  {% if loop.first %}<{{ title_tag }} class="product__title">{{ p.name }}</{{ title_tag }}>{% else %}<p class="product__title">{{ p.name }}</p>{% endif %}
                 </span>
               </span>
               <span class="product__app"{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.app_name }}</span>
@@ -62,5 +71,7 @@
     </li>
     {% endfor %}
   </ul>
+  {% if g.title %}</div>{% endif %}
+  {% endfor %}
   {% if d.more %}<p class="product-grid__more"><a class="btn btn-secondary" href="{{ d.more.href }}">{{ d.more.label }} <span aria-hidden="true">→</span></a></p>{% endif %}
 </section>

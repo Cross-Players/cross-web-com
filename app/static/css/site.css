@@ -449,6 +449,9 @@ html.dark .site-header { background: rgba(9, 9, 11, 0.78); }
   transition: background-color .15s ease, border-color .15s ease;
 }
 .product__store-link:hover, .product__store-link:focus-visible { background: var(--color-accent-100); border-color: var(--color-accent); }
+.product-group + .product-group { margin-top: clamp(40px, 5vw, 64px); }
+.product-group__title { font-size: clamp(20px, 2.2vw, 26px); margin: 0 0 6px; }
+.product-group__intro { margin: 0 0 20px; max-width: 62ch; }
 .product-grid__more { margin: 24px 0 0; text-align: center; }
 
 /* ─── Client Logos Marquee ─── */
