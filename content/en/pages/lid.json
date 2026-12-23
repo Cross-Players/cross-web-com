@@ -25,6 +25,11 @@
             "label": "See the features",
             "href": "#tinh-nang",
             "style": "secondary"
+          },
+          {
+            "label": "Privacy policy",
+            "href": "/products/lid/privacy/",
+            "style": "secondary"
           }
         ],
         "rate": {

@@ -40,6 +40,9 @@ FAST_NOTES_TERMS_PATH = "/products/fast-notes/terms/"
 FAST_NOTES_TERMS_VI_PATH = "/products/fast-notes/dieu-khoan/"
 FAST_NOTES_PATHS = (FAST_NOTES_PATH, FAST_NOTES_SUPPORT_PATH, FAST_NOTES_PRIVACY_PATH, FAST_NOTES_PRIVACY_VI_PATH, FAST_NOTES_TERMS_PATH, FAST_NOTES_TERMS_VI_PATH)
 
+LID_PATH = "/products/lid/"
+LID_POLICY_PATH = "/products/lid/privacy/"
+
 VI_TOOLS = "/blog/cong-cu-ai-mien-phi-cho-doanh-nghiep-nho/"
 VI_GUIDE = "/blog/huong-dan-dung-chatgpt-cho-chu-doanh-nghiep/"
 EN_TOOLS = "/en/blog/free-ai-tools-for-small-business/"
@@ -200,6 +203,25 @@ def test_famhub_policy_page(client):
     assert "Cross Tech &amp; Edu" in html
     assert 'href="mailto:support@crosstechedu.com"' in html
     assert "not end-to-end encrypted" in html
+
+
+def test_lid_policy_page(client):
+    """App Store Connect and Google Play link to this URL, also as /lid/privacy/."""
+    html = client.get(LID_POLICY_PATH).get_data(as_text=True)
+    assert html.count("<h1") == 1
+    assert '<div lang="de">' in html and 'id="english"' in html
+    # Same labels as the app's Settings screen
+    assert "Datenschutz &amp; Werbe-Einwilligung" in html and "Privacy &amp; ads consent" in html
+    assert "Google AdMob" in html and "App Tracking Transparency" in html
+    assert 'href="mailto:support@crosstechedu.com"' in html
+    # No placeholders left over from the draft
+    assert not re.search(r"\[[^\]\n]*\]", re.search(r'<div class="prose">.*?</section>', html, re.S).group(0))
+    assert audit(html, BASE + LID_POLICY_PATH, "en") == []
+    for page in (LID_PATH, "/en" + LID_PATH):
+        assert f'href="{LID_POLICY_PATH}"' in client.get(page).get_data(as_text=True), page
+    redirects = json.loads((Path(__file__).resolve().parent.parent / "vercel.json").read_text())["redirects"]
+    assert {"source": "/lid/privacy/", "destination": LID_POLICY_PATH, "permanent": True} in redirects
+    assert {"source": "/lid/", "destination": LID_PATH, "permanent": True} in redirects
 
 
 def test_trong_cay_store_pages(client):

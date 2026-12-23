@@ -25,6 +25,11 @@
             "label": "Xem tính năng",
             "href": "#tinh-nang",
             "style": "secondary"
+          },
+          {
+            "label": "Chính sách bảo mật",
+            "href": "/products/lid/privacy/",
+            "style": "secondary"
           }
         ],
         "rate": {

@@ -27,6 +27,16 @@
       "permanent": true
     },
     {
+      "source": "/lid/privacy/",
+      "destination": "/products/lid/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/lid/",
+      "destination": "/products/lid/",
+      "permanent": true
+    },
+    {
       "source": "/kids-care/",
       "destination": "/products/kigo/",
       "permanent": true
