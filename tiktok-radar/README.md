@@ -173,6 +173,10 @@ Search works with any supported keyword, not only Kigo's education niche
 All require the existing Basic operator authentication. Quota-consuming calls
 use POST JSON, reject cross-origin requests, and never automatically retry.
 The provider uses a fixed HTTPS host, Bearer key, timeout and no redirects.
+Both provider and OAuth use manual redirect mode and reject non-success responses;
+this preserves credential isolation on older Worker compatibility dates without
+requiring the newer `fetch_redirect_error` flag. A provider 3xx returns
+`UPSTREAM_REDIRECT_BLOCKED` rather than following an upstream Location.
 It distinguishes `RATE_LIMITED` from `QUOTA_EXCEEDED` and returns available
 quota/rate-limit headers as numbers.
 
