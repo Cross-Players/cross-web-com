@@ -38,7 +38,7 @@ function fixture(t, token = goodToken, fetchError = false) {
     fetchImpl: async (input, options) => {
       calls++;
       assert.equal(options.method, "GET");
-      assert.equal(options.redirect, "error");
+      assert.equal(options.redirect, "manual");
       const url = new URL(input);
       assert.equal(url.origin + url.pathname, "https://auth.tiktok-shops.com/api/v2/token/get");
       assert.equal(url.searchParams.get("app_key"), env.TIKTOK_APP_KEY);
@@ -46,7 +46,7 @@ function fixture(t, token = goodToken, fetchError = false) {
       assert.equal(url.searchParams.get("auth_code"), "fixture-code");
       assert.equal(url.searchParams.get("grant_type"), "authorized_code");
       if (fetchError) throw new Error("private upstream error fixture-secret");
-      return Response.json(token);
+      return token instanceof Response ? token : Response.json(token);
     },
   });
   function request(path, headers = {}, method = "GET", runtimeEnv = env) {
@@ -199,4 +199,18 @@ test("reauthorizing the same creator updates, rather than duplicates, the encryp
   assert.equal(first.creator_key, second.creator_key);
   assert.notEqual(first.iv_b64, second.iv_b64);
   assert.notEqual(first.ciphertext_b64, second.ciphertext_b64);
+});
+
+test("OAuth upstream redirects are not followed or exposed and no token is stored", async t => {
+  const f = fixture(t, new Response(null, {
+    status: 302, headers: { Location: "https://other.example/?secret=fixture-secret" },
+  }));
+  const response = await f.complete(await f.begin());
+  assert.equal(response.status, 502);
+  assert.equal(response.headers.get("Location"), null);
+  const text = await response.text();
+  assert.match(text, /token_exchange_failed/);
+  assert.doesNotMatch(text, /other\.example|fixture-secret|fixture-code/);
+  assert.equal(f.calls(), 1);
+  assert.equal(f.count(), 0);
 });
