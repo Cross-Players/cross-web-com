@@ -2,9 +2,9 @@
 
 Isolated Cloudflare Worker for the Cross Tech & Edu TikTok Radar project.
 It does **not** change the main Flask/Frozen-Flask website or its Vercel
-configuration. This first version authorizes creators through official TikTok
-Shop Partner Center APIs; it does not crawl TikTok, call the market data APIs,
-publish a public app listing, or grant scopes on its own.
+configuration. It authorizes creators through official TikTok Shop Partner Center APIs and
+optionally queries Vietnam product data through the independent TikToday provider.
+It does not crawl TikTok, publish a public app listing, or grant scopes on its own.
 
 ## Endpoints
 
@@ -16,6 +16,10 @@ Production origin: `https://tiktok-radar.crosstechedu.com`
 | GET | `/api/auth/tiktok/callback` | Exact Partner Center redirect URI (no trailing slash) |
 | GET | `/api/auth/tiktok/start` | Operator-only creator authorization initiation |
 | GET | `/api/auth/tiktok/status` | Operator-only connection count and last successful save; never reveals tokens |
+| GET | `/api/providers/tiktoday/health` | Operator-only key/connectivity check, no TikToday quota cost |
+| POST | `/api/providers/tiktoday/search` | Internal keyword product discovery |
+| POST | `/api/providers/tiktoday/details` | Internal product listing detail |
+| POST | `/api/providers/tiktoday/insights` | Internal product estimates and commission |
 
 A bare callback returns `ready_for_redirect` even before app credentials exist;
 this allows configuration in Partner Center. It is not evidence that OAuth or
@@ -35,7 +39,7 @@ npm test
 ```
 
 Tests exercise the real migration SQL via an in-memory SQLite DB, and a
-mocked TikTok Shop token endpoint. No live credentials, network calls, or
+mocked TikTok Shop token endpoint and TikToday responses. No live credentials, network calls, or
 Cloudflare resources are needed. They are not a deployed Worker integration test.
 
 ## Deploy to the new hostname
@@ -112,6 +116,92 @@ npx wrangler@4 secret put RADAR_TOKEN_KEY_B64
 5. Confirm the connection count, then implement/test the creator profile
    and permitted collaboration API calls in a separate change. An accepted
    token is not a guarantee of live API access or market-wide sales data.
+
+## Optional TikToday provider (Vietnam)
+
+TikToday is separate from TikTok Shop OAuth. You can use its product API before
+the official TikTok app is approved. After deploying this Worker revision,
+set the existing operator token (if not configured already) and the optional
+provider secret, using the correct Cloudflare account and Worker configuration:
+
+```sh
+cd tiktok-radar
+npx wrangler@4 secret put RADAR_OPERATOR_TOKEN
+npx wrangler@4 secret put TIKTODAY_API_KEY
+```
+
+Enter the secret interactively, not in a command argument, source file, chat,
+browser JavaScript or GitHub. Do not overwrite an existing operator password
+unless intentionally rotating it. The TikToday provider does not require
+the TikTok app credentials or database at runtime. The shared Worker deployment
+configuration still includes a D1 binding.
+
+Check connectivity (curl prompts for the operator password; it is not your
+TikToday key):
+
+```sh
+curl --user radar https://tiktok-radar.crosstechedu.com/api/providers/tiktoday/health
+```
+
+Expect HTTP 200, `status: "ok"`, and quota metadata when available.
+A missing provider secret returns HTTP 503 without calling TikToday.
+The provider health endpoint does not consume TikToday quota. It verifies only
+key/connectivity, not entitlement to every paid endpoint.
+
+The following requests each consume quota if accepted by TikToday
+(current documented cost for each is one unit). Run manually only after health
+succeeds and checking account limits. The examples are internal operator requests,
+not a public API or an external redistribution service.
+
+```sh
+curl --user radar -H 'Content-Type: application/json' \
+  -d '{"query":"flashcard tiếng Anh","limit":5}' \
+  https://tiktok-radar.crosstechedu.com/api/providers/tiktoday/search
+
+# Replace PRODUCT_ID with the exact string from search results (never a JS number).
+curl --user radar -H 'Content-Type: application/json' \
+  -d '{"product_id":"PRODUCT_ID"}' \
+  https://tiktok-radar.crosstechedu.com/api/providers/tiktoday/details
+
+curl --user radar -H 'Content-Type: application/json' \
+  -d '{"product_id":"PRODUCT_ID"}' \
+  https://tiktok-radar.crosstechedu.com/api/providers/tiktoday/insights
+```
+
+Search works with any supported keyword, not only Kigo's education niche
+(default 10, maximum 30 results). Details and insights use exact product IDs.
+All require the existing Basic operator authentication. Quota-consuming calls
+use POST JSON, reject cross-origin requests, and never automatically retry.
+The provider uses a fixed HTTPS host, Bearer key, timeout and no redirects.
+It distinguishes `RATE_LIMITED` from `QUOTA_EXCEEDED` and returns available
+quota/rate-limit headers as numbers.
+
+Only selected normalized product fields are returned. Missing values stay null;
+unknown price schemas/ranges are not converted to a single price. TikToday
+processed insights are not realtime: revenue values are labeled estimates,
+commission is expressed in percentage points (10 = 10%), and a retrieval
+timestamp is not an upstream data update. Sold counts cannot be interpreted
+as sales in a seven-day period; those fields stay null. Do not merge different
+listings by title. Do not infer a trend from a single cumulative count.
+The response includes the attribution **Dữ liệu: TikToday**; retain it when
+displaying data, reports, or AI analysis. TikToday permits using data in your
+own commercial product subject to its policy; do not resell raw data, offer a
+third-party data proxy, or provide bulk raw exports.
+
+There is no scheduled collection, database snapshot storage, inventory change,
+or synchronization to the existing Kigo Radar Site or v4.1 dashboard in this
+change. The calls are opt-in and the fixtures do not consume live quota.
+Before a broader rollout, add authenticated user/tenant controls, per-user
+and account budget/rate limiting, caching, history with source timestamps, and
+compliant dashboard integration. Verify the real endpoint response with your
+plan before building more mappings.
+
+Official TikToday references:
+- https://developers.tiktoday.vn/guides/quickstart/
+- https://developers.tiktoday.vn/apis/product/v1/search/
+- https://developers.tiktoday.vn/apis/product/v1/details/
+- https://developers.tiktoday.vn/apis/product/v1/insights-detail/
+- https://developers.tiktoday.vn/guides/data-usage/
 
 ## Security and next steps
 
