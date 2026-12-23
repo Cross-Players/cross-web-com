@@ -1,3 +1,5 @@
+import { handleTikToday } from "./providers/tiktoday.mjs";
+
 // TikTok Shop creator OAuth. No account password, authorization code, or token
 // is ever rendered or logged by this Worker.
 const ORIGIN = "https://tiktok-radar.crosstechedu.com";
@@ -184,6 +186,10 @@ export function createWorker({ fetchImpl = (...args) => fetch(...args), clock = 
       try {
         const url = new URL(request.url);
         if (url.origin !== ORIGIN) return reply({ error: "invalid_origin" }, 404);
+        if (url.pathname.startsWith("/api/providers/tiktoday/")) {
+          if (!await operatorAuthorized(request, env)) return challenge();
+          return await handleTikToday(request, url, env, { fetchImpl, reply, clock });
+        }
         if (request.method !== "GET") return reply({ error: "method_not_allowed" }, 405, { Allow: "GET" });
         const now = Math.floor(clock() / 1000);
         if (url.pathname === "/healthz") return reply({ status: "ok" });
