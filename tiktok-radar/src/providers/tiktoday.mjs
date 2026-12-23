@@ -74,9 +74,15 @@ async function requestProvider(env, fetchImpl, path, body) {
       headers: { Authorization: "Bearer " + env.TIKTODAY_API_KEY, Accept: "application/json",
         ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      redirect: "error", cache: "no-store", signal: AbortSignal.timeout(12000),
+      // Workers compatibility dates before 2026-12-22 do not enable
+      // redirect: "error" by default. Manual never follows the Location.
+      redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(12000),
     });
     const limits = quota(response.headers);
+    // Refuse every 3xx response; never read or forward Location or credentials.
+    if (response.status >= 300 && response.status < 400) {
+      return { error: "UPSTREAM_REDIRECT_BLOCKED", status: 502, quota: limits };
+    }
     let result;
     try { result = await response.json(); } catch { result = null; }
     if (!response.ok || !object(result) || result.code !== "OK") {
