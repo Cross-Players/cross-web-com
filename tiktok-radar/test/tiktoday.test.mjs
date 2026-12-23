@@ -22,7 +22,7 @@ function fixture(upstream = () => Response.json({ code: "OK", data: { status: "o
       calls.push({ url, options });
       assert.equal(new URL(url).origin, "https://openapi.tiktoday.vn");
       assert.equal(options.headers.Authorization, "Bearer " + env.TIKTODAY_API_KEY);
-      assert.equal(options.redirect, "error");
+      assert.equal(options.redirect, "manual");
       assert.equal(options.cache, "no-store");
       assert.ok(!url.includes(env.TIKTODAY_API_KEY));
       return upstream(url, options);
@@ -151,6 +151,22 @@ test("malformed upstream responses and failed connections do not leak payloads o
     const response = await f.request("search", { method: "POST", body: { query: "toy" } });
     assert.equal(response.status, 502);
     assert.ok(!(await response.text()).includes(env.TIKTODAY_API_KEY));
+    assert.equal(f.calls.length, 1);
+  }
+});
+
+test("provider blocks redirects on legacy Worker compatibility dates without forwarding secrets", async () => {
+  for (const status of [301, 302, 303, 307, 308]) {
+    const f = fixture(() => new Response(null, {
+      status, headers: { Location: "https://other.example/?key=" + env.TIKTODAY_API_KEY },
+    }));
+    const response = await f.request("health");
+    assert.equal(response.status, 502);
+    assert.equal(response.headers.get("Location"), null);
+    const text = await response.text();
+    assert.equal(JSON.parse(text).error, "UPSTREAM_REDIRECT_BLOCKED");
+    assert.doesNotMatch(text, /other\.example/);
+    assert.ok(!text.includes(env.TIKTODAY_API_KEY));
     assert.equal(f.calls.length, 1);
   }
 });
