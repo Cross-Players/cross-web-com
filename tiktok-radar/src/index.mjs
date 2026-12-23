@@ -109,9 +109,11 @@ async function exchange(code, env, fetchImpl) {
     auth_code: code, grant_type: "authorized_code",
   }).toString();
   // TikTok Shop's documented GET token endpoint requires credentials in the
-  // query. Disable redirects; never log URLs, responses or thrown errors.
+  // query. Use manual redirect handling for older Workers compatibility dates;
+  // the non-2xx check below rejects redirects without following them. Never
+  // log URLs, responses or thrown errors.
   const response = await fetchImpl(url.toString(), {
-    method: "GET", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(10000),
+    method: "GET", redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) return null;
   const body = await response.json();
