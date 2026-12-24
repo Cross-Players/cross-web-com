@@ -21,7 +21,8 @@
         "Video planning and experiments",
         "Commission scenario calculator",
         "Multiple categories and channel profiles",
-        "Permission-based integrations"
+        "Permission-based integrations",
+        "Four no-login free calculators"
       ]
     }
   },
@@ -32,12 +33,18 @@
         "kicker": "TikTok Radar · Cross Tech Edu",
         "title": "TikTok Radar: find TikTok Shop affiliate products for your audience",
         "lead": "A best-selling product is not necessarily the right product for your audience. TikTok Radar is Cross Tech Edu's research workspace for TikTok Shop Vietnam: discover candidates across categories, score audience fit, inspect evidence and plan video experiments.",
-        "sub": "V4.4 is an access-controlled operator pilot. It is not an official TikTok tool and does not guarantee sales or viral videos.",
+        "sub": "Use four free calculators without an account. The V4.4 data research dashboard remains an access-controlled pilot. TikTok Radar is independent and does not guarantee sales or virality.",
         "ctas": [
+          {
+            "label": "Use free affiliate tools",
+            "href": "https://tiktok-radar.crosstechedu.com/en/tools/",
+            "style": "primary",
+            "external": true
+          },
           {
             "label": "Ask about the TikTok Radar pilot",
             "href": "#contact",
-            "style": "primary"
+            "style": "secondary"
           },
           {
             "label": "Open dashboard (authorized access)",
@@ -48,9 +55,9 @@
         ],
         "rate": {
           "label": "Availability",
-          "amount": "V4.4 · Pilot",
+          "amount": "Free tools · Pilot",
           "unit": "Web app · Vietnam",
-          "note": "Public self-service registration and commercial pricing have not been announced. Contact Cross Tech Edu to discuss pilot access."
+          "note": "Four no-login calculators using your inputs are free. The research dashboard requires access; commercial pricing has not been announced."
         },
         "stats": [
           {
@@ -172,7 +179,7 @@
           },
           {
             "q": "How much does it cost and how can I try it?",
-            "a": "It is currently an access-controlled pilot, with no announced public self-service signup or commercial pricing. Contact Cross Tech Edu to discuss access."
+            "a": "Four calculators for commission, self-rated product fit, video KPIs and period growth are free with no account. The research dashboard still requires access, and commercial pricing is not announced."
           }
         ]
       }
@@ -184,6 +191,14 @@
         "title": "Access the tool and learn more",
         "intro": "Learn how to assess products from audience needs to testing and measurement, using Kigo English as an example.",
         "items": [
+          {
+            "kicker": "Free · No account",
+            "title": "Free TikTok affiliate toolkit",
+            "body": "Calculate commission, audience fit, video KPIs and growth across comparable seven-day periods using your own inputs. Runs in your browser, without downloading market data.",
+            "url": "https://tiktok-radar.crosstechedu.com/en/tools/",
+            "host": "tiktok-radar.crosstechedu.com",
+            "cta": "Open the free toolkit"
+          },
           {
             "kicker": "TikTok Radar",
             "title": "Affiliate research dashboard",
