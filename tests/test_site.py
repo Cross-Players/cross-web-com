@@ -391,11 +391,14 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         "https://punch-calm.crosstechedu.com/",
     ):
         assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
-    assert html.count('<li class="product') == 15
+    assert html.count('<li class="product') == 16
     bandberserk_path = ('/en' if lang == 'en' else '') + '/products/bandberserk/'
     assert f'href="{bandberserk_path}"' in html
     detail = client.get(bandberserk_path)
     assert detail.status_code == 200
+    radar_path = ('/en' if lang == 'en' else '') + '/products/tiktok-radar/'
+    assert f'<a class="product__link" href="{radar_path}">' in html
+    assert 'TikTok Radar' in html
     assert 'https://bandberserk.crosstechedu.com/' in detail.get_data(as_text=True)
     assert f'class="product__title">{app_name}</h4>' in html
     # Grouped by type, store apps first with Kigo English on top, coming soon last
@@ -650,3 +653,37 @@ def test_tools_cards_are_whole_card_links(client):
     for url in ("https://onepost.crosstechedu.com/auth", "https://face-find.crosstechedu.com/",
                 "https://lingo-sings.crosstechedu.com"):
         assert f'class="channel__link" href="{url}" target="_blank" rel="noopener"' in html
+
+
+@pytest.mark.parametrize(
+    "prefix,lang,other,article",
+    [
+        ("", "vi", "/en", "/blog/cach-tim-san-pham-affiliate-tiktok-shop/"),
+        ("/en", "en", "", "/en/blog/how-to-find-tiktok-shop-affiliate-products/"),
+    ],
+)
+def test_tiktok_radar_marketing(client, prefix, lang, other, article):
+    path = prefix + "/products/tiktok-radar/"
+    r = client.get(path)
+    assert r.status_code == 200
+    html = r.get_data(as_text=True)
+    assert f'<link rel="canonical" href="{BASE}{path}">' in html
+    assert f'hreflang="{"en" if lang == "vi" else "vi"}" href="{BASE}{other}/products/tiktok-radar/"' in html
+    assert 'https://tiktok-radar.crosstechedu.com/copilot' in html
+    assert f'href="{article}"' in html
+    assert audit(html, BASE + path, lang) == []
+    graph = {node["@type"]: node for node in _jsonld(html)["@graph"]}
+    assert graph["WebApplication"]["name"] == "TikTok Radar"
+    assert "offers" not in graph["WebApplication"]
+    assert len(graph["FAQPage"]["mainEntity"]) == 6
+    title = re.search(r"<title>(.*?)</title>", html).group(1)
+    desc = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
+    assert 30 <= len(title) <= 65 and 70 <= len(desc) <= 160
+    post = client.get(article)
+    assert post.status_code == 200
+    post_html = post.get_data(as_text=True)
+    assert f'href="{path}"' in post_html
+    assert audit(post_html, BASE + article, lang) == []
+    assert "BlogPosting" in {n["@type"] for n in _jsonld(post_html)["@graph"]}
+    sitemap = client.get("/sitemap.xml").get_data(as_text=True)
+    assert BASE + path in sitemap and BASE + article in sitemap

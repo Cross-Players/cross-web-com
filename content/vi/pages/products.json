@@ -3,21 +3,21 @@
   "translation_key": "projects",
   "meta": {
     "title": "Sản phẩm tự phát triển | Cross Tech Edu",
-    "description": "Sản phẩm Cross Tech Edu tự làm: Kigo English, Fast Notes, Kigo, GPLX trên App Store và Google Play; FaceFind, Event Games và các web app khác.",
+    "description": "Khám phá sản phẩm Cross Tech Edu: Kigo English, Fast Notes, Kigo, GPLX, TikTok Radar nghiên cứu affiliate, FaceFind, Event Games và các web app khác.",
     "breadcrumb": "Sản phẩm",
-    "updated": "2026-12-14"
+    "updated": "2026-12-24"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Mười lăm sản phẩm do chính đội Cross Tech Edu làm ra.",
-        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, chín web app đang chạy và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến game tương tác cho sự kiện, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
+        "title": "Mười sáu sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, chín web app đang chạy, một web app pilot và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến nghiên cứu affiliate TikTok Shop, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết hoặc tải về. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem mười lăm sản phẩm",
+            "label": "Xem mười sáu sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "15 sản phẩm",
-          "unit": "4 ứng dụng trên store · 9 web app · 2 sắp ra mắt",
-          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
+          "amount": "16 sản phẩm",
+          "unit": "4 ứng dụng trên store · 9 web app · 1 pilot · 2 sắp ra mắt",
+          "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; TikTok Radar đang chạy pilot, cần cấp quyền; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
         },
         "stats": [
           {
@@ -196,8 +196,20 @@
           {
             "id": "web",
             "title": "Web app tiện ích",
-            "intro": "Mở trên trình duyệt là dùng được, không cần cài đặt.",
+            "intro": "Dùng trên trình duyệt, không cần cài đặt. Một số ứng dụng cần đăng nhập hoặc cấp quyền.",
             "items": [
+              {
+                "name": "TikTok Radar",
+                "page": "/products/tiktok-radar/",
+                "tagline": "Tìm sản phẩm affiliate đúng tệp người xem",
+                "publisher": "Cross Tech Edu",
+                "body": "Nghiên cứu ứng viên TikTok Shop Việt Nam theo ngành hàng, kiểm tra bằng chứng, chấm điểm phù hợp, lập kịch bản video và theo dõi KPI. V4.4 pilot, truy cập có cấp quyền.",
+                "tags": [
+                  "Web · Pilot V4.4",
+                  "Affiliate · Dữ liệu"
+                ],
+                "badge": "Mới · V4.4"
+              },
               {
                 "name": "Lingo Sings",
                 "tagline": "Học tiếng Trung, Nhật, Hàn, Anh qua bài hát",

@@ -3,21 +3,21 @@
   "translation_key": "projects",
   "meta": {
     "title": "Our own products | Cross Tech Edu",
-    "description": "Apps by Cross Tech Edu: Kigo English, Fast Notes, FamHub and GPLX on the App Store and Google Play, plus FaceFind, Event Games and more web apps.",
+    "description": "Explore Cross Tech Edu products: Kigo English, Fast Notes, FamHub, GPLX, TikTok Radar affiliate research, FaceFind, Event Games and more web apps.",
     "breadcrumb": "Products",
-    "updated": "2026-12-14"
+    "updated": "2026-12-24"
   },
   "blocks": [
     {
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Fifteen products built by the Cross Tech Edu team.",
-        "lead": "Four apps on the App Store and Google Play, nine live web apps and two more apps on the way. From Kigo English, which teaches kids English through Vietnamese folktales, to interactive games for events, our own team designed and built each of these.",
+        "title": "Sixteen products built by the Cross Tech Edu team.",
+        "lead": "Four apps on the App Store and Google Play, nine live web apps, one web app pilot and two more apps on the way. From Kigo English for children to TikTok Shop affiliate research, our own team designed and built each of these.",
         "sub": "Open a product for the details or the download. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the fifteen products",
+            "label": "See the sixteen products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "15 products",
-          "unit": "4 store apps · 9 web apps · 2 coming soon",
-          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
+          "amount": "16 products",
+          "unit": "4 store apps · 9 web apps · 1 pilot · 2 coming soon",
+          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; TikTok Radar is an access-controlled pilot; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -201,8 +201,20 @@
           {
             "id": "web",
             "title": "Handy web apps",
-            "intro": "Open them in a browser and start, nothing to install.",
+            "intro": "Use them in a browser, with nothing to install. Some apps require sign-in or authorized access.",
             "items": [
+              {
+                "name": "TikTok Radar",
+                "page": "/en/products/tiktok-radar/",
+                "tagline": "Find affiliate products that fit your audience",
+                "publisher": "Cross Tech Edu",
+                "body": "Research TikTok Shop Vietnam candidates, inspect evidence, rank channel fit, plan content and record actual KPIs. V4.4 is an access-controlled pilot.",
+                "tags": [
+                  "Web · V4.4 pilot",
+                  "Affiliate · Data"
+                ],
+                "badge": "New · V4.4"
+              },
               {
                 "name": "Lingo Sings",
                 "tagline": "Learn Chinese, Japanese, Korean and English through songs",
