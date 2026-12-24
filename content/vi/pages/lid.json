@@ -2,8 +2,8 @@
   "slug": "products/lid",
   "translation_key": "lid",
   "meta": {
-    "title": "Ôn thi quốc tịch Đức (LiD): 460 câu, 8 thứ tiếng | Cross Tech Edu",
-    "description": "Ứng dụng ôn thi Einbürgerungstest / Leben in Deutschland: 460 câu hỏi chính thức, bản dịch và giải thích bằng 8 thứ tiếng, học offline. Sắp ra mắt trên iPhone và Android.",
+    "title": "Ôn thi quốc tịch Đức (LiD): 297 câu, 8 thứ tiếng | Cross Tech Edu",
+    "description": "Ứng dụng ôn thi Einbürgerungstest / Leben in Deutschland: 297 câu hỏi chính thức, bản dịch và giải thích bằng 8 thứ tiếng, học offline. Sắp ra mắt trên iPhone và Android.",
     "breadcrumb": "Ôn thi quốc tịch Đức (LiD)",
     "updated": "2026-12-15"
   },
@@ -12,8 +12,8 @@
       "type": "hero",
       "data": {
         "kicker": "Ứng dụng · Einbürgerungstest / Leben in Deutschland · Sắp ra mắt",
-        "title": "Ôn thi quốc tịch Đức: 460 câu hỏi, dịch và giải thích bằng tiếng Việt.",
-        "lead": "Einbürgerungstest (còn gọi là Leben in Deutschland, LiD) là bài thi kiến thức về luật, lịch sử và xã hội Đức khi xin nhập quốc tịch. Ứng dụng của Cross Tech Edu cho bạn luyện đủ bộ câu hỏi chính thức, đọc bản dịch tiếng Việt bên cạnh câu hỏi tiếng Đức, và hiểu vì sao đáp án đúng.",
+        "title": "Ôn thi quốc tịch Đức: 297 câu hỏi, dịch và giải thích bằng tiếng Việt.",
+        "lead": "Einbürgerungstest (còn gọi là Leben in Deutschland, LiD) là bài thi kiến thức về luật, lịch sử và xã hội Đức khi xin nhập quốc tịch. Ứng dụng của Cross Tech Edu cho bạn luyện 297 câu trong bộ câu hỏi chính thức theo bang của bạn, đọc bản dịch tiếng Việt bên cạnh câu hỏi tiếng Đức, và hiểu vì sao đáp án đúng.",
         "sub": "Học offline, không cần tài khoản. Tiến độ lưu ngay trên máy của bạn.",
         "ctas": [
           {
@@ -40,8 +40,8 @@
         },
         "stats": [
           {
-            "value": "460 câu",
-            "label": "300 câu chung + 16 bang × 10 câu"
+            "value": "297 câu",
+            "label": "289 câu chung + 8 câu của bang bạn"
           },
           {
             "value": "8 thứ tiếng",
@@ -63,7 +63,7 @@
       "data": {
         "id": "tinh-nang",
         "kicker": "Tính năng / Features",
-        "title": "Ôn đủ bộ câu hỏi, hiểu từng đáp án.",
+        "title": "Ôn 297 câu hỏi, hiểu từng đáp án.",
         "intro": "Câu hỏi lấy nguyên văn từ bộ câu hỏi chính thức (Anlage 1 của Einbürgerungstestverordnung). Ứng dụng là công cụ ôn tập độc lập, không phải ứng dụng của BAMF hay cơ quan nhà nước nào.",
         "items": [
           {
@@ -80,7 +80,7 @@
           },
           {
             "title": "Chọn bang của bạn",
-            "body": "Mỗi trong 16 bang có 10 câu riêng. Chọn bang nơi bạn nộp hồ sơ để chỉ ôn đúng phần của mình."
+            "body": "Mỗi trong 16 bang có câu hỏi riêng, ứng dụng có 8 trong 10 câu của từng bang. Chọn bang nơi bạn nộp hồ sơ để chỉ ôn đúng phần của mình."
           },
           {
             "title": "Học offline",
@@ -103,7 +103,7 @@
         "steps": [
           {
             "title": "Chọn ngôn ngữ và bang",
-            "body": "Chọn tiếng Việt cho phần dịch và bang nơi bạn sống, để thấy đúng 10 câu riêng của bang.",
+            "body": "Chọn tiếng Việt cho phần dịch và bang nơi bạn sống, để thấy đúng câu hỏi riêng của bang.",
             "duration": "Chọn"
           },
           {
@@ -134,7 +134,7 @@
         "items": [
           {
             "q": "Einbürgerungstest là gì?",
-            "a": "Đó là bài thi kiến thức về hệ thống pháp luật, xã hội và đời sống ở Đức, bắt buộc với người xin nhập quốc tịch Đức. Bài thi có 33 câu trắc nghiệm, mỗi câu 4 đáp án và chỉ một đáp án đúng, lấy từ bộ 460 câu hỏi chính thức."
+            "a": "Đó là bài thi kiến thức về hệ thống pháp luật, xã hội và đời sống ở Đức, bắt buộc với người xin nhập quốc tịch Đức. Bài thi có 33 câu trắc nghiệm, mỗi câu 4 đáp án và chỉ một đáp án đúng, lấy từ bộ 460 câu hỏi chính thức: 300 câu chung và 10 câu cho mỗi bang. Ứng dụng có 297 trong 310 câu dành cho bạn; 13 câu có hình chưa được đưa vào."
           },
           {
             "q": "Ứng dụng đã có trên App Store hoặc Google Play chưa?",

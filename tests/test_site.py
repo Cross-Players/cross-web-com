@@ -213,12 +213,15 @@ def test_lid_policy_page(client):
     # Same labels as the app's Settings screen
     assert "Datenschutz &amp; Werbe-Einwilligung" in html and "Privacy &amp; ads consent" in html
     assert "Google AdMob" in html and "App Tracking Transparency" in html
+    # No ads in the current release (App Privacy: Data Not Collected)
+    assert "Die aktuelle Version zeigt keine Werbung" in html and "The current version shows no ads" in html
     assert 'href="mailto:support@crosstechedu.com"' in html
     # No placeholders left over from the draft
     assert not re.search(r"\[[^\]\n]*\]", re.search(r'<div class="prose">.*?</section>', html, re.S).group(0))
     assert audit(html, BASE + LID_POLICY_PATH, "en") == []
     for page in (LID_PATH, "/en" + LID_PATH):
-        assert f'href="{LID_POLICY_PATH}"' in client.get(page).get_data(as_text=True), page
+        product = client.get(page).get_data(as_text=True)
+        assert f'href="{LID_POLICY_PATH}"' in product and "297" in product, page
     redirects = json.loads((Path(__file__).resolve().parent.parent / "vercel.json").read_text())["redirects"]
     assert {"source": "/lid/privacy/", "destination": LID_POLICY_PATH, "permanent": True} in redirects
     assert {"source": "/lid/", "destination": LID_PATH, "permanent": True} in redirects
