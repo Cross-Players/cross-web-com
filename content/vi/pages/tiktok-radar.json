@@ -21,7 +21,8 @@
         "Kịch bản video và thử nghiệm",
         "Mô phỏng hoa hồng",
         "Nhiều ngành hàng, nhiều hồ sơ kênh",
-        "Kết nối dữ liệu theo quyền"
+        "Kết nối dữ liệu theo quyền",
+        "4 công cụ tính miễn phí không cần đăng nhập"
       ]
     }
   },
@@ -32,12 +33,18 @@
         "kicker": "TikTok Radar · Cross Tech Edu",
         "title": "TikTok Radar: tìm sản phẩm affiliate TikTok Shop phù hợp với kênh",
         "lead": "Không phải sản phẩm bán chạy nào cũng phù hợp với người xem của bạn. TikTok Radar là công cụ nghiên cứu affiliate TikTok Shop Việt Nam của Cross Tech Edu: tìm ứng viên theo ngành hàng, chấm điểm theo tệp khán giả, kiểm tra nguồn dữ liệu và lên kế hoạch thử nghiệm video.",
-        "sub": "V4.4 đang triển khai dưới hình thức pilot dành cho người vận hành được cấp quyền. Không phải công cụ chính thức của TikTok; không cam kết doanh thu hoặc dự đoán chắc chắn video viral.",
+        "sub": "Dùng 4 công cụ tính toán miễn phí, không cần đăng nhập. Dashboard nghiên cứu dữ liệu V4.4 vẫn là pilot có cấp quyền. TikTok Radar là công cụ độc lập, không cam kết doanh thu hay viral.",
         "ctas": [
+          {
+            "label": "Dùng công cụ miễn phí",
+            "href": "https://tiktok-radar.crosstechedu.com/tools/",
+            "style": "primary",
+            "external": true
+          },
           {
             "label": "Liên hệ trải nghiệm TikTok Radar",
             "href": "#contact",
-            "style": "primary"
+            "style": "secondary"
           },
           {
             "label": "Mở dashboard (cần quyền)",
@@ -48,9 +55,9 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "V4.4 · Pilot",
+          "amount": "Công cụ miễn phí · Pilot",
           "unit": "Web app · Việt Nam",
-          "note": "Đăng ký dùng thử công khai và giá thương mại chưa được công bố. Liên hệ Cross Tech Edu nếu muốn tìm hiểu hoặc tham gia pilot."
+          "note": "Bốn công cụ dùng dữ liệu bạn nhập, miễn phí và không cần tài khoản. Dashboard dữ liệu cần cấp quyền; chưa công bố giá thương mại."
         },
         "stats": [
           {
@@ -172,7 +179,7 @@
           },
           {
             "q": "TikTok Radar giá bao nhiêu và làm sao dùng thử?",
-            "a": "Hiện là pilot yêu cầu quyền truy cập, chưa công bố giá hoặc đăng ký tự phục vụ. Liên hệ Cross Tech Edu để trao đổi về nhu cầu và trải nghiệm."
+            "a": "Bốn công cụ tính hoa hồng, chấm điểm tự đánh giá, KPI video và tăng trưởng theo kỳ miễn phí, không cần tài khoản. Dashboard nghiên cứu cần cấp quyền; chưa công bố giá thương mại."
           }
         ]
       }
@@ -184,6 +191,14 @@
         "title": "Truy cập công cụ và đọc thêm",
         "intro": "Tìm hiểu cách đánh giá sản phẩm từ nhu cầu khán giả đến thử nghiệm và đo lường, với ví dụ từ Kigo English.",
         "items": [
+          {
+            "kicker": "Miễn phí · Không đăng nhập",
+            "title": "Bộ công cụ TikTok Affiliate miễn phí",
+            "body": "Tự tính hoa hồng, điểm phù hợp sản phẩm, KPI video và tăng trưởng hai kỳ 7 ngày từ số liệu bạn nhập. Tính ngay trên trình duyệt, không tải dữ liệu thị trường.",
+            "url": "https://tiktok-radar.crosstechedu.com/tools/",
+            "host": "tiktok-radar.crosstechedu.com",
+            "cta": "Mở bộ công cụ miễn phí"
+          },
           {
             "kicker": "TikTok Radar",
             "title": "Dashboard nghiên cứu affiliate",

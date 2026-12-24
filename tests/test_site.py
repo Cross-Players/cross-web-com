@@ -673,6 +673,8 @@ def test_tiktok_radar_marketing(client, prefix, lang, other, article):
     assert f'<link rel="canonical" href="{BASE}{path}">' in html
     assert f'hreflang="{"en" if lang == "vi" else "vi"}" href="{BASE}{other}/products/tiktok-radar/"' in html
     assert 'https://tiktok-radar.crosstechedu.com/copilot' in html
+    tool_root = "https://tiktok-radar.crosstechedu.com" + prefix + "/tools/"
+    assert f'href="{tool_root}"' in html
     assert f'href="{article}"' in html
     assert audit(html, BASE + path, lang) == []
     graph = {node["@type"]: node for node in _jsonld(html)["@graph"]}
@@ -717,7 +719,11 @@ def test_tiktok_radar_topic_cluster(client, prefix, locale, pillar, slugs):
     radar_html = client.get(radar).get_data(as_text=True)
     pillar_html = client.get(pillar_path).get_data(as_text=True)
     sitemap = client.get("/sitemap.xml").get_data(as_text=True)
-    for slug in slugs:
+    tool_root = "https://tiktok-radar.crosstechedu.com" + prefix + "/tools/"
+    assert f'href="{tool_root}product-score/"' in pillar_html
+    assert f'href="{tool_root}video-kpi/"' in pillar_html
+    tool_targets = ("", "", "trend-calculator/", "video-kpi/", "commission-calculator/")
+    for slug, target in zip(slugs, tool_targets, strict=True):
         path = prefix + "/blog/" + slug + "/"
         assert f'href="{path}"' in radar_html
         assert f'href="{path}"' in pillar_html
@@ -725,6 +731,7 @@ def test_tiktok_radar_topic_cluster(client, prefix, locale, pillar, slugs):
         assert resp.status_code == 200
         html = resp.get_data(as_text=True)
         assert f'href="{radar}"' in html
+        assert f'href="{tool_root}{target}"' in html
         assert BASE + path in sitemap
         assert audit(html, BASE + path, locale) == []
         graph = {node["@type"]: node for node in _jsonld(html)["@graph"]}
