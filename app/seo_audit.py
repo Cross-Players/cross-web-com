@@ -7,6 +7,7 @@ from __future__ import annotations
 import collections
 import html as H
 import re
+from urllib.parse import urlsplit
 
 
 def _text(fragment: str) -> str:
@@ -34,7 +35,11 @@ def audit(page: str, url: str, locale: str) -> list[str]:
     dupes = [h for h, n in collections.Counter(heads).items() if n > 1]
     if dupes:
         problems.append(f"duplicate headings: {dupes}")
-    if len(heads) > 30:
+    # Blog archives legitimately have one heading per published article. Keep
+    # all semantic/link checks, but do not impose a content-page heading cap
+    # on the two archive indexes as the catalogue grows.
+    is_blog_archive = urlsplit(url).path in {"/blog/", "/en/blog/"}
+    if len(heads) > 30 and not is_blog_archive:
         problems.append(f"{len(heads)} headings on the page (max 30)")
 
     h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S)
