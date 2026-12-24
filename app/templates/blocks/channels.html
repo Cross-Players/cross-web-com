@@ -30,4 +30,14 @@
   {% if d.note %}
   <p class="channels__note text-muted">{{ d.note.text }} <a href="{{ d.note.href }}">{{ d.note.label }}</a></p>
   {% endif %}
+  {% if d.related and d.related.links %}
+  <nav class="channels__note" aria-label="{{ d.related.label }}">
+    <p><strong>{{ d.related.label }}</strong></p>
+    <ul>
+      {% for link in d.related.links %}
+      <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
 </section>

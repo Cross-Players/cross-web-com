@@ -197,6 +197,31 @@
           "text": "Bài viết chuyên sâu:",
           "label": "Đọc hướng dẫn chọn sản phẩm affiliate",
           "href": "/blog/cach-tim-san-pham-affiliate-tiktok-shop/"
+        },
+        "related": {
+          "label": "Bộ bài viết nghiên cứu affiliate",
+          "links": [
+            {
+              "label": "TikTok Radar vs Kalodata vs FastMoss: Nên chọn công cụ nào?",
+              "href": "/blog/tiktok-radar-vs-kalodata-vs-fastmoss/"
+            },
+            {
+              "label": "6 công cụ phân tích TikTok Shop Việt Nam cho creator",
+              "href": "/blog/cong-cu-phan-tich-tiktok-shop-viet-nam/"
+            },
+            {
+              "label": "Cách tìm ngách affiliate TikTok ít cạnh tranh: 7 bước",
+              "href": "/blog/cach-tim-ngach-affiliate-tiktok-it-canh-tranh/"
+            },
+            {
+              "label": "Case study Kigo English: xây kênh affiliate giáo dục trẻ em",
+              "href": "/blog/case-study-kigo-english-affiliate-tiktok-shop/"
+            },
+            {
+              "label": "Cách tính hoa hồng TikTok Affiliate: công thức và ví dụ",
+              "href": "/blog/cach-tinh-hoa-hong-tiktok-affiliate/"
+            }
+          ]
         }
       }
     },
