@@ -690,3 +690,43 @@ def test_tiktok_radar_marketing(client, prefix, lang, other, article):
     assert "BlogPosting" in {n["@type"] for n in _jsonld(post_html)["@graph"]}
     sitemap = client.get("/sitemap.xml").get_data(as_text=True)
     assert BASE + path in sitemap and BASE + article in sitemap
+
+
+@pytest.mark.parametrize(
+    "prefix,locale,pillar,slugs",
+    [
+        ("", "vi", "cach-tim-san-pham-affiliate-tiktok-shop", [
+            "tiktok-radar-vs-kalodata-vs-fastmoss",
+            "cong-cu-phan-tich-tiktok-shop-viet-nam",
+            "cach-tim-ngach-affiliate-tiktok-it-canh-tranh",
+            "case-study-kigo-english-affiliate-tiktok-shop",
+            "cach-tinh-hoa-hong-tiktok-affiliate",
+        ]),
+        ("/en", "en", "how-to-find-tiktok-shop-affiliate-products", [
+            "tiktok-radar-vs-kalodata-vs-fastmoss",
+            "tiktok-shop-analytics-tools-vietnam",
+            "how-to-find-low-competition-tiktok-affiliate-niches",
+            "kigo-english-tiktok-shop-affiliate-case-study",
+            "how-to-calculate-tiktok-affiliate-commission",
+        ]),
+    ],
+)
+def test_tiktok_radar_topic_cluster(client, prefix, locale, pillar, slugs):
+    radar = prefix + "/products/tiktok-radar/"
+    pillar_path = prefix + "/blog/" + pillar + "/"
+    radar_html = client.get(radar).get_data(as_text=True)
+    pillar_html = client.get(pillar_path).get_data(as_text=True)
+    sitemap = client.get("/sitemap.xml").get_data(as_text=True)
+    for slug in slugs:
+        path = prefix + "/blog/" + slug + "/"
+        assert f'href="{path}"' in radar_html
+        assert f'href="{path}"' in pillar_html
+        resp = client.get(path)
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        assert f'href="{radar}"' in html
+        assert BASE + path in sitemap
+        assert audit(html, BASE + path, locale) == []
+        graph = {node["@type"]: node for node in _jsonld(html)["@graph"]}
+        assert "BlogPosting" in graph
+        assert f'hreflang="{"en" if locale == "vi" else "vi"}"' in html
