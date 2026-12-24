@@ -1,0 +1,928 @@
+/* Claude Cert Prep — Cross Tech Edu. Unofficial study aid, not affiliated with Anthropic.
+   Vanilla JS single-page app. All progress is stored in this browser (localStorage). */
+(function () {
+  'use strict';
+
+  // ---------- i18n ----------
+  var UI = {
+    appName: ['Ôn thi chứng chỉ Claude', 'Claude Cert Prep'],
+    appTag: ['bởi Cross Tech Edu', 'by Cross Tech Edu'],
+    bilingual: ['Song ngữ', 'Bilingual'],
+    disclaimer: ['Trang ôn tập không chính thức, không liên kết với Anthropic. Câu hỏi do Cross Tech Edu tự soạn từ tài liệu công khai và exam guide được công bố, không phải đề thi thật.',
+      'Unofficial study aid, not affiliated with Anthropic. Questions are written by Cross Tech Edu from public documentation and the published exam guides; they are not real exam questions.'],
+    backSite: ['Về trang Cross Tech Edu', 'Cross Tech Edu home'],
+    settings: ['Cài đặt', 'Settings'],
+    heroKicker: ['Ôn thi chứng chỉ Claude của Anthropic', "Prep for Anthropic's Claude certifications"],
+    heroTitle: ['Hiểu sâu để <span>thi đậu</span>, không chỉ học thuộc', 'Understand deeply to <span>pass</span>, not just memorise'],
+    heroLead: ['Tóm tắt kiến thức theo từng task của exam guide, flashcard, luyện tập theo domain và đề thi thử bấm giờ. Mỗi câu đều có giải thích vì sao đúng, vì sao từng phương án sai.',
+      'Notes for every task statement in the exam guide, flashcards, domain practice and timed mock exams. Every question explains why the answer is right and why each other option is wrong.'],
+    hello: ['Chào', 'Hi'],
+    startArch: ['Bắt đầu với Architect Foundations', 'Start with Architect Foundations'],
+    continueLearning: ['Học tiếp', 'Continue'],
+    exams: ['Các chứng chỉ', 'Certifications'],
+    deep: ['Ôn chuyên sâu', 'In-depth'],
+    basic: ['Ôn cơ bản', 'Essentials'],
+    questions: ['câu hỏi', 'questions'],
+    cards: ['flashcard', 'flashcards'],
+    tasksN: ['task', 'tasks'],
+    open: ['Mở', 'Open'],
+    yourProgress: ['Tiến độ của bạn', 'Your progress'],
+    answered: ['Đã làm', 'Answered'],
+    accuracy: ['Tỉ lệ đúng', 'Accuracy'],
+    streak: ['Chuỗi ngày học', 'Day streak'],
+    today: ['Hôm nay', 'Today'],
+    days: ['ngày', 'days'],
+    examIn: ['Còn {n} ngày đến ngày thi', '{n} days until your exam'],
+    setExamDate: ['Đặt ngày thi để mình nhắc tiến độ', 'Set your exam date to track your pace'],
+    weakest: ['Nên ôn tiếp', 'Focus next'],
+    weakHint: ['Domain bạn đang yếu nhất hoặc chưa luyện nhiều', 'Your weakest or least-practised domain'],
+    smartPractice: ['Luyện thông minh', 'Smart practice'],
+    smartDesc: ['10 câu ưu tiên domain yếu, câu chưa làm và câu từng sai', '10 questions weighted to weak domains, new and missed questions'],
+    learn: ['Học lý thuyết', 'Study notes'],
+    learnDesc: ['Tóm tắt từng task, ý chính, bẫy thường gặp, mẹo làm bài', 'Every task: summary, key points, pitfalls, exam tips'],
+    flash: ['Flashcard', 'Flashcards'],
+    flashDesc: ['Ôn nhanh khái niệm, lật thẻ, đánh dấu đã nhớ', 'Quick concept review, flip and mark what you know'],
+    practice: ['Luyện tập', 'Practice'],
+    practiceDesc: ['Chọn domain hoặc scenario, xem giải thích ngay', 'Pick domains or scenarios, see explanations instantly'],
+    mock: ['Thi thử', 'Mock exam'],
+    mockDescDeep: ['60 câu, 4 scenario ngẫu nhiên, 120 phút, chấm điểm như thi thật', '60 questions, 4 random scenarios, 120 minutes, scored like the real exam'],
+    mockDescBasic: ['Đề bấm giờ, chấm điểm theo domain', 'Timed test, scored by domain'],
+    review: ['Ôn câu sai & đã lưu', 'Missed & saved'],
+    reviewDesc: ['Làm lại câu từng sai và câu bạn đánh dấu', 'Redo questions you missed or bookmarked'],
+    glossary: ['Thuật ngữ', 'Glossary'],
+    glossaryDesc: ['30 thuật ngữ cần nắm', '30 terms to know'],
+    history: ['Lịch sử thi thử', 'Mock history'],
+    domains: ['Các domain', 'Domains'],
+    weight: ['Tỉ trọng', 'Weight'],
+    format: ['Hình thức', 'Format'],
+    audience: ['Dành cho', 'Who it is for'],
+    fee: ['Lệ phí', 'Fee'],
+    source: ['Nguồn', 'Source'],
+    notPractised: ['chưa luyện', 'not practised'],
+    scenarios: ['Scenario', 'Scenarios'],
+    home: ['Trang chủ', 'Home'],
+    keyPoints: ['Ý chính', 'Key points'],
+    pitfalls: ['Bẫy thường gặp', 'Common traps'],
+    example: ['Ví dụ', 'Example'],
+    examTip: ['Mẹo làm bài', 'Exam tip'],
+    markLearned: ['Đã học', 'Learned'],
+    practiceThis: ['Luyện câu của task này', 'Practise this task'],
+    practiceDomain: ['Luyện domain này', 'Practise this domain'],
+    all: ['Tất cả', 'All'],
+    byDomain: ['Theo domain', 'By domain'],
+    byScenario: ['Theo scenario', 'By scenario'],
+    count: ['Số câu', 'Questions'],
+    difficulty: ['Độ khó', 'Difficulty'],
+    easy: ['Dễ', 'Easy'], medium: ['Vừa', 'Medium'], hard: ['Khó', 'Hard'],
+    onlyNew: ['Chỉ câu chưa làm', 'Only new questions'],
+    showExplain: ['Hiện giải thích ngay sau mỗi câu', 'Show explanation right after each question'],
+    start: ['Bắt đầu', 'Start'],
+    available: ['câu phù hợp', 'matching questions'],
+    noMatch: ['Không có câu nào khớp bộ lọc.', 'No questions match these filters.'],
+    question: ['Câu', 'Question'],
+    of: ['/', 'of'],
+    chooseN: ['Chọn {n} đáp án', 'Choose {n}'],
+    chooseOne: ['Chọn 1 đáp án', 'Choose 1'],
+    check: ['Kiểm tra', 'Check'],
+    next: ['Câu tiếp', 'Next'],
+    prev: ['Câu trước', 'Previous'],
+    finish: ['Xem kết quả', 'See results'],
+    correct: ['Chính xác', 'Correct'],
+    incorrect: ['Chưa đúng', 'Not quite'],
+    answerIs: ['Đáp án đúng', 'Correct answer'],
+    why: ['Vì sao', 'Why'],
+    optNotes: ['Phân tích từng phương án', 'Option by option'],
+    takeaway: ['Ghi nhớ', 'Takeaway'],
+    readMore: ['Đọc thêm', 'Read more'],
+    bookmark: ['Lưu câu', 'Save'], bookmarked: ['Đã lưu', 'Saved'],
+    flag: ['Đánh dấu xem lại', 'Flag for review'], flagged: ['Đã đánh dấu', 'Flagged'],
+    submitExam: ['Nộp bài', 'Submit exam'],
+    confirmSubmit: ['Nộp bài bây giờ? Bạn còn {n} câu chưa trả lời.', 'Submit now? {n} questions are unanswered.'],
+    confirmSubmit0: ['Nộp bài bây giờ?', 'Submit the exam now?'],
+    timeUp: ['Hết giờ, bài đã được nộp.', 'Time is up, your exam was submitted.'],
+    resumeMock: ['Bạn có bài thi thử đang làm dở', 'You have a mock exam in progress'],
+    resume: ['Làm tiếp', 'Resume'],
+    discard: ['Bỏ bài này', 'Discard'],
+    mockRules: ['Quy tắc bài thi thử', 'Mock exam rules'],
+    mockRulesDeep: ['Giống cấu trúc đề thật: 4 scenario được bốc ngẫu nhiên từ 6, mỗi scenario 15 câu. Không hiện đáp án cho đến khi nộp bài. Câu chọn nhiều đáp án phải đúng hết mới được tính điểm.',
+      'Mirrors the real structure: 4 scenarios drawn at random from 6, 15 questions each. Answers stay hidden until you submit. Multiple-response items score only if every pick is right.'],
+    mockRulesBasic: ['Không hiện đáp án cho đến khi nộp bài. Bản cơ bản này dùng toàn bộ ngân hàng câu của chứng chỉ.', 'Answers stay hidden until you submit. This essentials version uses the whole question bank for the certification.'],
+    minutes: ['phút', 'minutes'],
+    scaled: ['Điểm quy đổi (ước tính)', 'Scaled score (estimate)'],
+    scaledNote: ['Ước tính tuyến tính từ % câu đúng lên thang 100–1.000; ngưỡng đạt của đề thật là 720. Anthropic không công bố cách quy đổi chính xác.',
+      'Linear estimate from percent correct onto 100–1,000; the real pass mark is 720. Anthropic does not publish the exact conversion.'],
+    pass: ['Đạt', 'Pass'], fail: ['Chưa đạt', 'Not yet'],
+    byDomainResult: ['Kết quả theo domain', 'Results by domain'],
+    reviewAnswers: ['Xem lại từng câu', 'Review each question'],
+    onlyWrong: ['Chỉ câu sai', 'Only wrong'],
+    retry: ['Làm đề mới', 'New attempt'],
+    backToExam: ['Về trang chứng chỉ', 'Back to certification'],
+    timeUsed: ['Thời gian', 'Time used'],
+    score: ['Điểm', 'Score'],
+    date: ['Ngày', 'Date'],
+    noHistory: ['Chưa có bài thi thử nào.', 'No mock exams yet.'],
+    noReview: ['Chưa có câu sai hay câu đã lưu. Làm vài câu luyện tập trước nhé.', 'Nothing missed or saved yet. Try some practice first.'],
+    missed: ['Câu từng sai', 'Missed'],
+    saved: ['Câu đã lưu', 'Saved'],
+    practiceMissed: ['Luyện lại câu sai', 'Practise missed'],
+    practiceSaved: ['Luyện câu đã lưu', 'Practise saved'],
+    flip: ['Bấm để lật thẻ', 'Tap to flip'],
+    knowIt: ['Nhớ rồi', 'I know it'],
+    again: ['Chưa nhớ', 'Not yet'],
+    cardsDone: ['Bạn đã xem hết bộ thẻ này.', "You've been through this deck."],
+    restart: ['Xem lại từ đầu', 'Start over'],
+    onlyUnknown: ['Chỉ thẻ chưa nhớ', 'Only cards not yet known'],
+    known: ['đã nhớ', 'known'],
+    settingsTitle: ['Cài đặt & cá nhân hoá', 'Settings & personalisation'],
+    yourName: ['Tên của bạn', 'Your name'],
+    examDate: ['Ngày thi dự kiến', 'Planned exam date'],
+    dailyGoal: ['Mục tiêu mỗi ngày (số câu)', 'Daily goal (questions)'],
+    language: ['Ngôn ngữ chính', 'Main language'],
+    theme: ['Giao diện', 'Theme'],
+    themeAuto: ['Theo hệ thống', 'System'], themeLight: ['Sáng', 'Light'], themeDark: ['Tối', 'Dark'],
+    explainMode: ['Giải thích trong luyện tập', 'Explanations in practice'],
+    explainNow: ['Hiện ngay', 'Show instantly'], explainEnd: ['Hiện ở cuối', 'Show at the end'],
+    biDesc: ['Hiện cả hai ngôn ngữ cùng lúc, tiện học thuật ngữ tiếng Anh vì đề thật chỉ có tiếng Anh.', 'Show both languages together. Handy because the real exam is English only.'],
+    data: ['Dữ liệu học tập', 'Study data'],
+    dataDesc: ['Tiến độ chỉ lưu trên trình duyệt này. Bạn có thể xuất ra file để chuyển sang máy khác.', 'Progress lives only in this browser. Export it to move to another device.'],
+    exportData: ['Xuất tiến độ', 'Export progress'],
+    importData: ['Nhập tiến độ', 'Import progress'],
+    resetData: ['Xoá toàn bộ tiến độ', 'Reset all progress'],
+    confirmReset: ['Xoá toàn bộ tiến độ trên trình duyệt này? Không thể hoàn tác.', 'Delete all progress in this browser? This cannot be undone.'],
+    savedToast: ['Đã lưu', 'Saved'],
+    imported: ['Đã nhập tiến độ', 'Progress imported'],
+    importFail: ['File không hợp lệ', 'Invalid file'],
+    goalToday: ['Mục tiêu hôm nay', "Today's goal"],
+    shortcuts: ['Phím tắt: A–E chọn đáp án, Enter kiểm tra / câu tiếp, ← → chuyển câu, F đánh dấu.', 'Shortcuts: A–E pick, Enter check / next, ← → move, F flag.'],
+    unofficial: ['Không chính thức', 'Unofficial'],
+    learnedN: ['đã học', 'learned'],
+    sessionDone: ['Hoàn thành phiên luyện tập', 'Practice session complete'],
+    practiceAgain: ['Luyện tiếp', 'Practise more'],
+    unanswered: ['Chưa trả lời', 'Unanswered'],
+    yourAnswer: ['Bạn chọn', 'You chose'],
+    navigator: ['Danh sách câu', 'Question list'],
+    recommend: ['Gợi ý cho bạn', 'Suggested for you'],
+    recStart: ['Bắt đầu bằng phần lý thuyết Domain 1, rồi làm 10 câu luyện thông minh.', 'Start with the Domain 1 notes, then do 10 smart-practice questions.'],
+    recWeak: ['Domain {d} đang thấp nhất ({p}%). Đọc lại phần lý thuyết rồi luyện riêng domain này.', 'Domain {d} is your lowest ({p}%). Re-read its notes, then practise it on its own.'],
+    recMock: ['Bạn đã luyện khá đều. Thử một đề thi thử đầy đủ để kiểm tra sức bền và quản lý thời gian.', "You've practised broadly. Try a full mock exam to test stamina and pacing."],
+    recReady: ['Điểm thi thử gần nhất đã qua ngưỡng. Tiếp tục ôn câu sai để giữ phong độ.', 'Your latest mock is above the pass mark. Keep reviewing missed questions.'],
+    scenarioLabel: ['Tình huống', 'Scenario'],
+    multi: ['Nhiều đáp án', 'Multiple response'],
+    task: ['Task', 'Task'],
+    domain: ['Domain', 'Domain'],
+    loadingFail: ['Không tải được dữ liệu. Thử tải lại trang.', 'Could not load data. Please reload.'],
+    notFound: ['Không tìm thấy trang này.', 'Page not found.'],
+    examStructure: ['Cấu trúc đề', 'Exam structure'],
+    officialGuide: ['Exam guide chính thức', 'Official exam guide'],
+    progressLearn: ['Lý thuyết', 'Notes'],
+    progressQ: ['Ngân hàng câu', 'Question bank'],
+    bestMock: ['Thi thử tốt nhất', 'Best mock'],
+    none: ['Chưa có', 'None yet'],
+    allTasks: ['Tất cả task', 'All tasks']
+  };
+
+  // ---------- State ----------
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var settings = Object.assign({ lang: 'vi', bi: false, theme: 'auto', explain: 'now', name: '', examDate: '', goal: 20 }, LS.get('cc.settings', {}));
+  // progress: { q: {id: {s:seen,c:correct,l:lastCorrect(bool),t:lastTs,w:wrongCount}}, bm: {id:1}, learned:{taskKey:1}, cards:{id:1}, days:{'YYYY-MM-DD':n}, mocks:[...] }
+  var prog = Object.assign({ q: {}, bm: {}, learned: {}, cards: {}, days: {}, mocks: [] }, LS.get('cc.progress', {}));
+  function saveSettings() { LS.set('cc.settings', settings); }
+  function saveProg() { LS.set('cc.progress', prog); }
+
+  var DATA = { exams: null, byExam: {} };
+  var main = document.getElementById('main');
+
+  // ---------- helpers ----------
+  function lang() { return settings.lang; }
+  function other() { return settings.lang === 'vi' ? 'en' : 'vi'; }
+  function u(k, vars) {
+    var v = UI[k]; if (!v) return k; var s = v[lang() === 'vi' ? 0 : 1];
+    if (vars) Object.keys(vars).forEach(function (x) { s = s.replace('{' + x + '}', vars[x]); });
+    return s;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(s) { // escape, then `code`
+    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+  }
+  function pick(o) { if (!o) return ''; if (typeof o === 'string') return o; return o[lang()] || o.en || o.vi || ''; }
+  function T(o, tag) { // bilingual-aware rich text
+    if (!o) return '';
+    if (typeof o === 'string') return fmt(o);
+    var p = fmt(o[lang()] || o.en || o.vi || '');
+    if (settings.bi && o[other()] && o[other()] !== o[lang()]) {
+      p += '<span class="alt" lang="' + other() + '">' + fmt(o[other()]) + '</span>';
+    }
+    return p;
+  }
+  function P(o) { return fmt(pick(o)); } // primary only
+  function todayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pct(a, b) { return b ? Math.round(a * 100 / b) : 0; }
+  function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 1800); }
+  function dc(id) { return 'var(--d' + (((id - 1) % 8) + 1) + ')'; }
+  function svg(name) {
+    var p = {
+      book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+      cards: '<rect x="3" y="6" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3h11a3 3 0 0 1 3 3v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      target: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+      clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      redo: '<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+      chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      flag: '<path d="M5 21V4h11l-1.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+      star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+      starf: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+      arrowR: '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      arrowL: '<path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    }[name] || '';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  }
+
+  // ---------- data ----------
+  function fetchJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function loadExams() { return DATA.exams ? Promise.resolve(DATA.exams) : fetchJSON('data/exams.json?v=' + Date.now().toString().slice(0, 7)).then(function (d) { DATA.exams = d.exams; return d.exams; }); }
+  function loadExam(slug) {
+    if (DATA.byExam[slug]) return Promise.resolve(DATA.byExam[slug]);
+    return fetchJSON('data/' + slug + '.json?v=' + Date.now().toString().slice(0, 7)).then(function (d) {
+      d.qById = {}; d.questions.forEach(function (q) { q.exam = slug; d.qById[q.id] = q; });
+      DATA.byExam[slug] = d; return d;
+    });
+  }
+  function examMeta(slug) { return (DATA.exams || []).filter(function (e) { return e.slug === slug; })[0]; }
+
+  // ---------- progress logic ----------
+  function record(q, ok) {
+    var r = prog.q[q.id] || { s: 0, c: 0, w: 0 };
+    r.s++; if (ok) r.c++; else r.w++; r.l = ok; r.t = Date.now();
+    prog.q[q.id] = r;
+    var k = todayKey(); prog.days[k] = (prog.days[k] || 0) + 1;
+    saveProg();
+  }
+  function domainStats(exam) {
+    var out = {};
+    exam.questions.forEach(function (q) {
+      var d = out[q.domain] || (out[q.domain] = { total: 0, seen: 0, att: 0, cor: 0 });
+      d.total++; var r = prog.q[q.id]; if (r) { d.seen++; d.att += r.s; d.cor += r.c; }
+    });
+    return out;
+  }
+  function examStats(exam) {
+    var seen = 0, att = 0, cor = 0;
+    exam.questions.forEach(function (q) { var r = prog.q[q.id]; if (r) { seen++; att += r.s; cor += r.c; } });
+    return { seen: seen, total: exam.questions.length, acc: att ? Math.round(cor * 100 / att) : null };
+  }
+  function streak() {
+    var n = 0, d = new Date();
+    if (!prog.days[todayKey(d)]) d.setDate(d.getDate() - 1);
+    while (prog.days[todayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function weakestDomain(exam, meta) {
+    var st = domainStats(exam), best = null;
+    meta.domains.forEach(function (d) {
+      var s = st[d.id] || { att: 0, cor: 0, seen: 0, total: 0 };
+      var acc = s.att ? s.cor / s.att : null;
+      // score: lower = weaker. Unpractised domains rank by weight so the heaviest comes first.
+      var score = s.att < 3 ? -1 - (d.weight || 0) / 100 : acc;
+      if (!best || score < best.score) best = { id: d.id, score: score, acc: acc, s: s, d: d };
+    });
+    return best;
+  }
+  function smartPick(exam, meta, n) {
+    var st = domainStats(exam);
+    var now = Date.now();
+    var scored = exam.questions.map(function (q) {
+      var r = prog.q[q.id]; var s = st[q.domain]; var dacc = s && s.att ? s.cor / s.att : 0.5;
+      var w = 1 + (1 - dacc) * 2; // weak domain boost
+      if (!r) w += 2; // unseen
+      else if (r.l === false) w += 3 + Math.min(r.w, 3); // last wrong
+      else w *= Math.min(1, (now - r.t) / (3 * 864e5)) * 0.6 + 0.1; // recently right → less likely
+      return { q: q, k: Math.pow(Math.random(), 1 / w) };
+    });
+    scored.sort(function (a, b) { return b.k - a.k; });
+    return scored.slice(0, n).map(function (x) { return x.q; });
+  }
+  function missedList(exam) { return exam.questions.filter(function (q) { var r = prog.q[q.id]; return r && r.l === false; }); }
+  function savedList(exam) { return exam.questions.filter(function (q) { return prog.bm[q.id]; }); }
+  function scaledScore(p) { return Math.round(100 + 9 * p); }
+
+  // ---------- chrome ----------
+  function applyChrome() {
+    document.documentElement.lang = lang();
+    document.documentElement.dataset.theme = settings.theme;
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang())); });
+    var bi = document.getElementById('biToggle'); bi.setAttribute('aria-pressed', String(!!settings.bi));
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = u(el.dataset.i18n); });
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { settings.lang = b.dataset.lang; saveSettings(); applyChrome(); rerender(); });
+  });
+  document.getElementById('biToggle').addEventListener('click', function () { settings.bi = !settings.bi; saveSettings(); applyChrome(); rerender(); });
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    var isDark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    settings.theme = isDark ? 'light' : 'dark'; saveSettings(); applyChrome();
+  });
+
+  // ---------- router ----------
+  var current = { cleanup: null, rerender: null };
+  function route() {
+    if (current.cleanup) { try { current.cleanup(); } catch (e) {} }
+    current = { cleanup: null, rerender: null };
+    var h = (location.hash || '#/').slice(1).split('?')[0];
+    var parts = h.split('/').filter(Boolean);
+    var q = parseQuery();
+    loadExams().then(function () {
+      if (!parts.length) return viewHome();
+      if (parts[0] === 'settings') return viewSettings();
+      if (parts[0] === 'exam' && parts[1] && examMeta(parts[1])) {
+        var slug = parts[1];
+        return loadExam(slug).then(function (exam) {
+          var meta = examMeta(slug), sub = parts[2] || '';
+          if (!sub) return viewExam(meta, exam);
+          if (sub === 'learn') return viewLearn(meta, exam, parts[3]);
+          if (sub === 'cards') return viewCards(meta, exam, q);
+          if (sub === 'practice') return viewPracticeSetup(meta, exam, q);
+          if (sub === 'mock') return viewMock(meta, exam);
+          if (sub === 'review') return viewReview(meta, exam);
+          if (sub === 'glossary') return viewGlossary(meta, exam);
+          if (sub === 'history') return viewHistory(meta, exam);
+          if (sub === 'result') return viewResult(meta, exam, parts[3]);
+          return notFound();
+        });
+      }
+      notFound();
+    }).catch(function (e) { console.error(e); main.innerHTML = '<div class="empty"><div class="big">⚠️</div><p>' + esc(u('loadingFail')) + '</p></div>'; });
+  }
+  function parseQuery() { var s = (location.hash.split('?')[1] || ''); var o = {}; s.split('&').forEach(function (kv) { if (!kv) return; var p = kv.split('='); o[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); }); return o; }
+  function rerender() { if (current.rerender) current.rerender(); else route(); }
+  function render(html) { main.innerHTML = html; window.scrollTo(0, 0); }
+  function notFound() { render('<div class="empty"><div class="big">🧭</div><p>' + esc(u('notFound')) + '</p><a class="btn" href="#/">' + esc(u('home')) + '</a></div>'); }
+  window.addEventListener('hashchange', route);
+
+  function crumbs(items) {
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + items.map(function (it, i) {
+      return (i ? ' › ' : '') + (it[1] ? '<a href="' + it[1] + '">' + esc(it[0]) + '</a>' : '<span>' + esc(it[0]) + '</span>');
+    }).join('') + '</nav>';
+  }
+
+  // ---------- HOME ----------
+  function viewHome() {
+    current.rerender = viewHome;
+    var exams = DATA.exams;
+    var deep = examMeta('ccar-f');
+    var name = settings.name ? esc(settings.name) : '';
+    var days = settings.examDate ? Math.ceil((new Date(settings.examDate + 'T00:00:00') - new Date(todayKey() + 'T00:00:00')) / 864e5) : null;
+    var todayN = prog.days[todayKey()] || 0;
+    var h = '';
+    h += '<section class="hero"><div class="stack">';
+    h += '<span class="pill">' + esc(u('heroKicker')) + ' · ' + esc(u('unofficial')) + '</span>';
+    h += '<h1>' + (name ? esc(u('hello')) + ' ' + name + '! ' : '') + u('heroTitle') + '</h1>';
+    h += '<p class="lead">' + esc(u('heroLead')) + '</p>';
+    h += '<div class="row"><a class="btn primary" href="#/exam/ccar-f">' + svg('arrowR') + esc(u('startArch')) + '</a>';
+    h += '<a class="btn" href="#/exam/ccar-f/practice?smart=1">' + svg('spark') + esc(u('smartPractice')) + '</a></div>';
+    h += '</div></section>';
+
+    // personal strip
+    h += '<section class="grid g4" style="margin-top:18px">';
+    h += '<div class="card"><div class="stat"><b>' + streak() + '</b><span>' + esc(u('streak')) + ' (' + esc(u('days')) + ')</span></div></div>';
+    h += '<div class="card"><div class="stat"><b>' + todayN + '<small class="muted" style="font-size:.9rem;font-weight:600"> / ' + (settings.goal || 20) + '</small></b><span>' + esc(u('goalToday')) + '</span></div><div class="bar" style="margin-top:8px"><i style="width:' + Math.min(100, pct(todayN, settings.goal || 20)) + '%"></i></div></div>';
+    h += '<div class="card"><div class="stat"><b>' + (days !== null ? Math.max(days, 0) : '—') + '</b><span>' + (days !== null ? esc(u('examIn', { n: Math.max(days, 0) })) : '<a href="#/settings">' + esc(u('setExamDate')) + '</a>') + '</span></div></div>';
+    var best = bestMock('ccar-f');
+    h += '<div class="card"><div class="stat"><b>' + (best ? best.scaled : '—') + '</b><span>' + esc(u('bestMock')) + ' · Architect F.</span></div></div>';
+    h += '</section>';
+
+    h += '<h2 style="margin-top:30px">' + esc(u('exams')) + '</h2><section class="grid g2">';
+    exams.forEach(function (e) {
+      var ex = DATA.byExam[e.slug];
+      var isDeep = e.depth === 'deep';
+      h += '<a class="card link exam-card' + (isDeep ? ' featured' : '') + '" href="#/exam/' + e.slug + '">';
+      h += '<div class="spread"><span class="code">' + e.num + ' · ' + esc(e.code) + '</span><span class="pill ' + (isDeep ? '' : 'gray') + '">' + esc(u(isDeep ? 'deep' : 'basic')) + '</span></div>';
+      h += '<h3>' + P(e.name) + '</h3>';
+      h += '<p class="t2 small" style="margin:0">' + P(e.format) + '</p>';
+      h += '<div class="meta"><span class="pill gray">' + e.domains.length + ' ' + esc(u('domain')).toLowerCase() + '</span><span class="pill gray">' + esc(e.fee) + '</span>';
+      if (ex) { var s = examStats(ex); h += '<span class="pill info">' + s.seen + '/' + s.total + ' ' + esc(u('questions')) + '</span>'; }
+      h += '</div></a>';
+    });
+    h += '</section>';
+    render(h);
+    // lazy-load question counts for cards
+    exams.forEach(function (e) { if (!DATA.byExam[e.slug]) loadExam(e.slug).then(function () { if (current.rerender === viewHome && !viewHome._p) { viewHome._p = 1; setTimeout(function () { viewHome._p = 0; if (current.rerender === viewHome) viewHome(); }, 300); } }).catch(function () {}); });
+  }
+  function bestMock(slug) { var m = prog.mocks.filter(function (x) { return x.exam === slug; }); if (!m.length) return null; return m.reduce(function (a, b) { return b.scaled > a.scaled ? b : a; }); }
+
+  // ---------- EXAM OVERVIEW ----------
+  function viewExam(meta, exam) {
+    current.rerender = function () { viewExam(meta, exam); };
+    var st = domainStats(exam), es = examStats(exam), isDeep = meta.depth === 'deep';
+    var taskTotal = 0, taskLearned = 0;
+    (exam.domains || []).forEach(function (d) { (d.tasks || []).forEach(function (t) { taskTotal++; if (prog.learned[meta.slug + ':' + t.id]) taskLearned++; }); });
+    if (!isDeep) exam.domains.forEach(function (d) { taskTotal++; if (prog.learned[meta.slug + ':d' + d.id]) taskLearned++; });
+    var h = crumbs([[u('home'), '#/'], [pick(meta.short)]]);
+    var pending = LS.get('cc.mock.' + meta.slug, null);
+    if (pending) h += '<div class="card" style="margin-bottom:16px;border-color:var(--warn)"><div class="spread"><b>⏳ ' + esc(u('resumeMock')) + '</b><div class="row"><a class="btn primary sm" href="#/exam/' + meta.slug + '/mock">' + esc(u('resume')) + '</a></div></div></div>';
+    h += '<section class="hero"><div class="spread" style="align-items:flex-start"><div class="stack" style="flex:1;min-width:260px">';
+    h += '<div class="row"><span class="pill">' + esc(meta.code) + '</span><span class="pill ' + (isDeep ? '' : 'gray') + '">' + esc(u(isDeep ? 'deep' : 'basic')) + '</span></div>';
+    h += '<h1 style="margin:0">' + P(meta.name) + '</h1>';
+    h += '<p class="lead" style="margin:0">' + T(meta.format) + '</p>';
+    h += '</div>';
+    h += '<div class="row" style="gap:18px">' + ring(es.acc === null ? 0 : es.acc, es.acc === null ? '—' : es.acc + '%', u('accuracy')) + ring(pct(es.seen, es.total), es.seen + '/' + es.total, u('progressQ'), 'var(--info)') + '</div>';
+    h += '</div></section>';
+
+    // recommendation
+    h += '<div class="card" style="margin-top:16px"><div class="tile"><div class="ic">' + svg('spark') + '</div><div><h3>' + esc(u('recommend')) + '</h3><p>' + esc(recommendation(meta, exam)) + '</p></div></div></div>';
+
+    // actions
+    var base = '#/exam/' + meta.slug;
+    h += '<section class="grid g3" style="margin-top:16px">';
+    h += actionTile(base + '/learn', 'book', u('learn'), u('learnDesc') + ' · ' + taskLearned + '/' + taskTotal + ' ' + u('learnedN'));
+    if (exam.flashcards) h += actionTile(base + '/cards', 'cards', u('flash'), u('flashDesc') + ' · ' + exam.flashcards.length + ' ' + u('cards'));
+    h += actionTile(base + '/practice?smart=1', 'spark', u('smartPractice'), u('smartDesc'));
+    h += actionTile(base + '/practice', 'target', u('practice'), u('practiceDesc'));
+    h += actionTile(base + '/mock', 'clock', u('mock'), isDeep ? u('mockDescDeep') : u('mockDescBasic') + ' · ' + meta.mock.count + ' ' + u('questions') + ', ' + meta.mock.minutes + ' ' + u('minutes'));
+    h += actionTile(base + '/review', 'redo', u('review'), u('reviewDesc') + ' · ' + missedList(exam).length + ' / ' + savedList(exam).length);
+    if (exam.glossary) h += actionTile(base + '/glossary', 'list', u('glossary'), u('glossaryDesc'));
+    h += actionTile(base + '/history', 'chart', u('history'), (prog.mocks.filter(function (m) { return m.exam === meta.slug; }).length) + ' ' + (lang() === 'vi' ? 'lần' : 'attempts'));
+    h += '</section>';
+
+    // domains
+    h += '<section class="grid g2" style="margin-top:16px"><div class="card"><h2>' + esc(u('domains')) + '</h2>';
+    meta.domains.forEach(function (d) {
+      var s = st[d.id] || { att: 0, cor: 0, seen: 0, total: 0 };
+      var acc = s.att ? Math.round(s.cor * 100 / s.att) : null;
+      h += '<div class="drow"><span class="dbadge" style="--dc:' + dc(d.id) + '">D' + d.id + '</span><div><div class="dname">' + T(d.title) + '<small>' + (d.weight != null ? d.weight + '% · ' : '') + s.seen + '/' + s.total + ' ' + esc(u('questions')) + '</small></div>';
+      h += '<div class="bar ' + (acc === null ? '' : acc >= 72 ? 'ok' : acc >= 50 ? 'warn' : 'bad') + '" style="margin-top:6px"><i style="width:' + (acc || 0) + '%"></i></div></div>';
+      h += '<a class="dpct" href="' + base + '/practice?domain=' + d.id + '" title="' + esc(u('practiceDomain')) + '">' + (acc === null ? '<span class="muted small">' + esc(u('notPractised')) + '</span>' : acc + '%') + '</a></div>';
+    });
+    h += '</div><div class="card"><h2>' + esc(u('examStructure')) + '</h2>';
+    h += '<p><b>' + esc(u('audience')) + ':</b> ' + T(meta.audience) + '</p>';
+    h += '<p><b>' + esc(u('fee')) + ':</b> ' + esc(meta.fee) + '</p>';
+    if (exam.scenarios) {
+      h += '<p style="margin-bottom:6px"><b>' + esc(u('scenarios')) + ':</b></p>';
+      exam.scenarios.forEach(function (s, i) {
+        h += '<details class="acc"><summary><span class="pill gray">S' + (i + 1) + '</span> ' + P(s.title) + '</summary><div><p class="t2 small">' + T(s.desc) + '</p><p class="tiny muted">' + s.domains.map(function (x) { return 'D' + x; }).join(' · ') + '</p><a class="btn sm" href="' + base + '/practice?scenario=' + s.id + '">' + esc(u('practice')) + '</a></div></details>';
+      });
+    }
+    h += '<p class="small muted" style="margin-top:14px"><b>' + esc(u('source')) + ':</b> ' + T(meta.sourceNote) + '</p>';
+    h += '</div></section>';
+    render(h);
+  }
+  function ring(p, label, sub, color) { return '<div class="ring" style="--p:' + p + (color ? ';--c:' + color : '') + '"><div><b>' + esc(label) + '</b><small>' + esc(sub) + '</small></div></div>'; }
+  function actionTile(href, icon, title, desc) { return '<a class="card link tile" href="' + href + '"><div class="ic">' + svg(icon) + '</div><div><h3>' + esc(title) + '</h3><p>' + esc(desc) + '</p></div></a>'; }
+  function recommendation(meta, exam) {
+    var es = examStats(exam);
+    var last = prog.mocks.filter(function (m) { return m.exam === meta.slug; }).slice(-1)[0];
+    if (es.seen < 5) return meta.depth === 'deep' ? u('recStart') : (lang() === 'vi' ? 'Đọc nhanh phần lý thuyết từng domain, rồi làm 10 câu luyện thông minh.' : 'Skim the domain notes, then do 10 smart-practice questions.');
+    var w = weakestDomain(exam, meta);
+    if (last && last.scaled >= 720 && (!w || w.acc === null || w.acc >= 0.7)) return u('recReady');
+    if (w && w.acc !== null && w.acc < 0.72) return u('recWeak', { d: w.id + ' (' + pick(w.d.title) + ')', p: Math.round(w.acc * 100) });
+    if (w && w.acc === null) return u('recWeak', { d: w.id + ' (' + pick(w.d.title) + ')', p: 0 }).replace('(0%)', '(' + u('notPractised') + ')');
+    return u('recMock');
+  }
+
+  // ---------- LEARN ----------
+  function viewLearn(meta, exam, focus) {
+    current.rerender = function () { viewLearn(meta, exam, focus); };
+    var base = '#/exam/' + meta.slug, isDeep = meta.depth === 'deep';
+    var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('learn')]]);
+    h += '<div class="notes-layout"><aside class="toc" aria-label="Contents">';
+    exam.domains.forEach(function (d) {
+      h += '<a href="' + base + '/learn/d' + d.id + '" data-jump="d' + d.id + '" class="' + (focus === 'd' + d.id ? 'on' : '') + '"><span class="sw" style="--dc:' + dc(d.id) + '"></span>D' + d.id + ' · ' + esc(shortTitle(pick(d.title))) + '</a>';
+    });
+    h += '</aside><div class="stack">';
+    exam.domains.forEach(function (d) {
+      h += '<section class="card" id="d' + d.id + '"><div class="spread"><div class="row"><span class="dbadge" style="--dc:' + dc(d.id) + '">D' + d.id + '</span><h2 style="margin:0">' + T(d.title) + '</h2></div>' + (d.weight != null ? '<span class="pill gray">' + esc(u('weight')) + ' ' + d.weight + '%</span>' : '') + '</div>';
+      if (d.intro) h += '<p class="t2" style="margin-top:12px">' + T(d.intro) + '</p>';
+      if (!isDeep) {
+        h += '<p style="margin-top:12px">' + T(d.summary) + '</p>';
+        h += '<div class="callout key"><div class="label">' + esc(u('keyPoints')) + '</div><ul>' + (d.keyPoints || []).map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
+        h += '<div class="row" style="margin-top:12px">' + learnedBox(meta.slug + ':d' + d.id) + '<a class="btn sm" href="' + base + '/practice?domain=' + d.id + '">' + esc(u('practiceDomain')) + '</a></div>';
+      }
+      (d.tasks || []).forEach(function (t) {
+        var n = exam.questions.filter(function (q) { return q.task === t.id; }).length;
+        h += '<article class="task" id="t' + t.id.replace('.', '-') + '" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border)">';
+        h += '<h3><span class="tid">' + esc(t.id) + '</span><span>' + T(t.title) + '</span></h3>';
+        h += '<p>' + T(t.summary) + '</p>';
+        h += '<div class="block callout key"><div class="label">' + esc(u('keyPoints')) + '</div><ul>' + t.keyPoints.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
+        h += '<div class="block callout pit"><div class="label">⚠ ' + esc(u('pitfalls')) + '</div><ul>' + t.pitfalls.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
+        if (t.example) h += '<div class="block callout ex"><div class="label">' + esc(u('example')) + '</div>' + T(t.example) + '</div>';
+        if (t.examTip) h += '<div class="block callout tip"><div class="label">🎯 ' + esc(u('examTip')) + '</div>' + T(t.examTip) + '</div>';
+        h += '<div class="row" style="margin-top:12px">' + learnedBox(meta.slug + ':' + t.id) + (n ? '<a class="btn sm" href="' + base + '/practice?task=' + t.id + '">' + esc(u('practiceThis')) + ' (' + n + ')</a>' : '') + '</div>';
+        h += '</article>';
+      });
+      if (isDeep) h += '<div style="margin-top:18px"><a class="btn" href="' + base + '/practice?domain=' + d.id + '">' + svg('target') + esc(u('practiceDomain')) + '</a></div>';
+      h += '</section>';
+    });
+    h += '</div></div>';
+    render(h);
+    main.querySelectorAll('input[data-learn]').forEach(function (cb) {
+      cb.addEventListener('change', function () { if (cb.checked) prog.learned[cb.dataset.learn] = 1; else delete prog.learned[cb.dataset.learn]; saveProg(); });
+    });
+    main.querySelectorAll('[data-jump]').forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); var el = document.getElementById(a.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth' }); main.querySelectorAll('[data-jump]').forEach(function (x) { x.classList.toggle('on', x === a); }); history.replaceState(null, '', a.getAttribute('href')); });
+    });
+    if (focus) { var el = document.getElementById(focus); if (el) setTimeout(function () { el.scrollIntoView(); }, 30); }
+  }
+  function shortTitle(s) { return s.length > 34 ? s.slice(0, 32) + '…' : s; }
+  function learnedBox(key) { return '<label class="learned"><input type="checkbox" data-learn="' + esc(key) + '"' + (prog.learned[key] ? ' checked' : '') + '> ' + esc(u('markLearned')) + '</label>'; }
+
+  // ---------- FLASHCARDS ----------
+  function viewCards(meta, exam, q) {
+    var base = '#/exam/' + meta.slug;
+    var dom = q.domain ? +q.domain : 0, onlyUnknown = q.unknown === '1';
+    var deck = exam.flashcards.filter(function (c) { return (!dom || c.domain === dom) && (!onlyUnknown || !prog.cards[c.id]); });
+    deck = shuffle(deck);
+    var i = 0, flipped = false;
+    function draw() {
+      current.rerender = draw;
+      var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('flash')]]);
+      h += '<div class="spread" style="margin-bottom:14px"><div class="choices">';
+      h += '<a class="choice" aria-pressed="' + (!dom) + '" href="' + base + '/cards' + (onlyUnknown ? '?unknown=1' : '') + '">' + esc(u('all')) + '</a>';
+      meta.domains.forEach(function (d) { h += '<a class="choice" aria-pressed="' + (dom === d.id) + '" href="' + base + '/cards?domain=' + d.id + (onlyUnknown ? '&unknown=1' : '') + '">D' + d.id + '</a>'; });
+      h += '</div><label class="switch small"><input type="checkbox" id="onlyUnknown"' + (onlyUnknown ? ' checked' : '') + '> ' + esc(u('onlyUnknown')) + '</label></div>';
+      var knownN = exam.flashcards.filter(function (c) { return prog.cards[c.id]; }).length;
+      h += '<p class="muted small">' + knownN + '/' + exam.flashcards.length + ' ' + esc(u('known')) + '</p>';
+      if (i >= deck.length) {
+        h += '<div class="card empty"><div class="big">🎉</div><p>' + esc(u('cardsDone')) + '</p><button class="btn primary" id="restart">' + esc(u('restart')) + '</button></div>';
+        render(h);
+        document.getElementById('restart').onclick = function () { deck = shuffle(deck); i = 0; draw(); };
+      } else {
+        var c = deck[i];
+        h += '<div class="fc-wrap"><div class="spread small muted" style="margin-bottom:8px"><span>' + (i + 1) + ' / ' + deck.length + '</span><span>D' + c.domain + (c.task ? ' · ' + esc(c.task) : '') + '</span></div>';
+        h += '<div class="fc' + (flipped ? ' flip' : '') + '" id="fc" tabindex="0" role="button" aria-label="' + esc(u('flip')) + '"><div class="face front"><div class="big">' + T(c.front) + '</div><span class="hint">' + esc(u('flip')) + ' ↻</span></div><div class="face back"><div class="big">' + T(c.back) + '</div></div></div>';
+        h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="again">' + esc(u('again')) + '</button><button class="btn primary" id="know">' + esc(u('knowIt')) + ' ✓</button></div></div>';
+        render(h);
+        var fc = document.getElementById('fc');
+        fc.onclick = function () { flipped = !flipped; fc.classList.toggle('flip', flipped); };
+        fc.onkeydown = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fc.click(); } };
+        document.getElementById('know').onclick = function () { prog.cards[c.id] = 1; saveProg(); i++; flipped = false; draw(); };
+        document.getElementById('again').onclick = function () { delete prog.cards[c.id]; saveProg(); deck.push(c); i++; flipped = false; draw(); };
+      }
+      document.getElementById('onlyUnknown').onchange = function (e) { location.hash = base + '/cards?' + (dom ? 'domain=' + dom + '&' : '') + (e.target.checked ? 'unknown=1' : ''); };
+    }
+    draw();
+  }
+
+  // ---------- PRACTICE SETUP ----------
+  function viewPracticeSetup(meta, exam, q) {
+    var base = '#/exam/' + meta.slug;
+    // direct-start modes
+    if (q.smart) return runQuiz(meta, exam, smartPick(exam, meta, 10), { mode: 'practice', title: u('smartPractice') });
+    if (q.task) return runQuiz(meta, exam, shuffle(exam.questions.filter(function (x) { return x.task === q.task; })), { mode: 'practice', title: u('task') + ' ' + q.task });
+    if (q.ids) { var ids = q.ids.split(','); return runQuiz(meta, exam, ids.map(function (id) { return exam.qById[id]; }).filter(Boolean), { mode: 'practice', title: q.title || u('practice') }); }
+    var f = { domains: q.domain ? [+q.domain] : [], scenarios: q.scenario ? [q.scenario] : [], diff: [], count: 10, onlyNew: false };
+    function matches() {
+      return exam.questions.filter(function (x) {
+        return (!f.domains.length || f.domains.indexOf(x.domain) >= 0) && (!f.scenarios.length || f.scenarios.indexOf(x.scenario) >= 0) && (!f.diff.length || f.diff.indexOf(x.difficulty) >= 0) && (!f.onlyNew || !prog.q[x.id]);
+      });
+    }
+    function draw() {
+      current.rerender = draw;
+      var m = matches();
+      var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('practice')]]);
+      h += '<div class="card stack"><h1>' + esc(u('practice')) + '</h1>';
+      h += '<div class="field"><span class="lab">' + esc(u('byDomain')) + '</span><div class="choices">' + meta.domains.map(function (d) { return '<button type="button" class="choice" data-d="' + d.id + '" aria-pressed="' + (f.domains.indexOf(d.id) >= 0) + '" title="' + esc(pick(d.title)) + '">D' + d.id + ' · ' + esc(shortTitle(pick(d.title))) + '</button>'; }).join('') + '</div></div>';
+      if (exam.scenarios) h += '<div class="field"><span class="lab">' + esc(u('byScenario')) + '</span><div class="choices">' + exam.scenarios.map(function (s, i) { return '<button type="button" class="choice" data-s="' + s.id + '" aria-pressed="' + (f.scenarios.indexOf(s.id) >= 0) + '">S' + (i + 1) + ' · ' + esc(pick(s.title)) + '</button>'; }).join('') + '</div></div>';
+      h += '<div class="field"><span class="lab">' + esc(u('difficulty')) + '</span><div class="choices">' + [1, 2, 3].map(function (x) { return '<button type="button" class="choice" data-f="' + x + '" aria-pressed="' + (f.diff.indexOf(x) >= 0) + '">' + esc(u(['easy', 'medium', 'hard'][x - 1])) + '</button>'; }).join('') + '</div></div>';
+      h += '<div class="field"><span class="lab">' + esc(u('count')) + '</span><div class="choices">' + [5, 10, 20, 30, 0].map(function (n) { return '<button type="button" class="choice" data-n="' + n + '" aria-pressed="' + (f.count === n) + '">' + (n || esc(u('all'))) + '</button>'; }).join('') + '</div></div>';
+      h += '<label class="switch"><input type="checkbox" id="onlyNew"' + (f.onlyNew ? ' checked' : '') + '> ' + esc(u('onlyNew')) + '</label>';
+      h += '<label class="switch"><input type="checkbox" id="expl"' + (settings.explain === 'now' ? ' checked' : '') + '> ' + esc(u('showExplain')) + '</label>';
+      h += '<div class="spread"><span class="muted">' + m.length + ' ' + esc(u('available')) + '</span><button class="btn primary" id="go"' + (m.length ? '' : ' disabled') + '>' + svg('arrowR') + esc(u('start')) + '</button></div>';
+      h += '</div>';
+      render(h);
+      main.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { toggle(f.domains, +b.dataset.d); draw(); }; });
+      main.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { toggle(f.scenarios, b.dataset.s); draw(); }; });
+      main.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { toggle(f.diff, +b.dataset.f); draw(); }; });
+      main.querySelectorAll('[data-n]').forEach(function (b) { b.onclick = function () { f.count = +b.dataset.n; draw(); }; });
+      document.getElementById('onlyNew').onchange = function (e) { f.onlyNew = e.target.checked; draw(); };
+      document.getElementById('expl').onchange = function (e) { settings.explain = e.target.checked ? 'now' : 'end'; saveSettings(); };
+      document.getElementById('go').onclick = function () { var list = shuffle(matches()); if (f.count) list = list.slice(0, f.count); runQuiz(meta, exam, list, { mode: 'practice', title: u('practice') }); };
+    }
+    draw();
+  }
+  function toggle(arr, v) { var i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+
+  // ---------- QUIZ ENGINE (practice + mock) ----------
+  // state: {qs:[ids], i, ans:{id:[...]}, checked:{id:true}, flags:{}, start, deadline, mode}
+  function runQuiz(meta, exam, list, opts, restored) {
+    if (!list.length && !restored) { render('<div class="empty card"><div class="big">🗂️</div><p>' + esc(u('noMatch')) + '</p><a class="btn" href="#/exam/' + meta.slug + '/practice">' + esc(u('practice')) + '</a></div>'); return; }
+    var mock = opts.mode === 'mock';
+    var S = restored || { qs: list.map(function (x) { return x.id; }), i: 0, ans: {}, checked: {}, flags: {}, start: Date.now(), mode: opts.mode, title: opts.title, opt: {} };
+    if (mock && !S.deadline) S.deadline = S.start + meta.mock.minutes * 60000;
+    // shuffle option display order once per session (keeps ids)
+    S.qs.forEach(function (id) { if (!S.opt[id]) { var q = exam.qById[id]; S.opt[id] = shuffle(q.options.map(function (o) { return o.id; })); } });
+    var instant = !mock && settings.explain === 'now';
+    var timerInt = null;
+    function persist() { if (mock) LS.set('cc.mock.' + meta.slug, S); }
+    persist();
+    function qAt(i) { return exam.qById[S.qs[i]]; }
+    function isRight(q, a) { a = (a || []).slice().sort(); var b = q.answer.slice().sort(); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+    function letterMap(id) { var m = {}; S.opt[id].forEach(function (oid, i) { m[oid] = 'ABCDEFG'[i]; }); return m; }
+
+    function draw() {
+      current.rerender = draw;
+      var q = qAt(S.i), id = q.id, sel = S.ans[id] || [], checked = !!S.checked[id], multi = q.select > 1;
+      var lm = letterMap(id);
+      var sc = exam.scenarios ? exam.scenarios.filter(function (s) { return s.id === q.scenario; })[0] : null;
+      var done = Object.keys(S.ans).filter(function (k) { return (S.ans[k] || []).length; }).length;
+      var h = '<div class="quiz-top"><div class="qprog"><div class="spread small"><b>' + esc(S.title || '') + '</b><span class="muted">' + esc(u('question')) + ' ' + (S.i + 1) + ' ' + esc(u('of')) + ' ' + S.qs.length + '</span></div><div class="bar" style="margin-top:6px"><i style="width:' + pct(mock ? done : S.i + (checked ? 1 : 0), S.qs.length) + '%"></i></div></div>';
+      if (mock) h += '<span class="timer" id="timer">--:--</span>';
+      h += '</div>';
+      h += '<div class="card">';
+      if (sc) h += '<div class="scenario-box"><b>' + esc(u('scenarioLabel')) + ': ' + P(sc.title) + '</b><br>' + T(sc.desc) + '</div>';
+      h += '<div class="qmeta"><span class="pill" style="background:color-mix(in srgb,' + dc(q.domain) + ' 15%,transparent);color:' + dc(q.domain) + ';border-color:transparent">D' + q.domain + (q.task ? ' · ' + esc(q.task) : '') + '</span>';
+      if (!mock) h += '<span class="pill gray">' + esc(u(['easy', 'medium', 'hard'][(q.difficulty || 2) - 1])) + '</span>';
+      h += '<span class="pill ' + (multi ? 'warn' : 'gray') + '">' + esc(multi ? u('chooseN', { n: q.select }) : u('chooseOne')) + '</span></div>';
+      h += '<div class="qstem">' + T(q.stem) + '</div>';
+      h += '<div class="opts" role="' + (multi ? 'group' : 'radiogroup') + '">';
+      S.opt[id].forEach(function (oid) {
+        var o = q.options.filter(function (x) { return x.id === oid; })[0];
+        var isSel = sel.indexOf(oid) >= 0, isAns = q.answer.indexOf(oid) >= 0;
+        var cls = 'opt' + (multi ? ' multi' : '');
+        var mark = '';
+        if (checked) { if (isAns) { cls += ' right'; mark = '✓'; } else if (isSel) { cls += ' wrong'; mark = '✗'; } else cls += ' dim'; }
+        else if (isSel) cls += ' sel';
+        h += '<button type="button" class="' + cls + '" data-o="' + oid + '"' + (checked ? ' disabled' : '') + ' role="' + (multi ? 'checkbox' : 'radio') + '" aria-checked="' + isSel + '"><span class="k">' + lm[oid] + '</span><span>' + T(o.text) + '</span><span class="mark">' + mark + '</span>';
+        if (checked && q.optionNotes && q.optionNotes[oid]) h += '<span class="note">' + T(q.optionNotes[oid]) + '</span>';
+        h += '</button>';
+      });
+      h += '</div>';
+      if (checked) h += explainBlock(q, sel, lm);
+      h += '<div class="quiz-actions"><div class="row">';
+      h += '<button class="btn ghost sm" id="bm" aria-pressed="' + !!prog.bm[id] + '">' + svg(prog.bm[id] ? 'starf' : 'star') + esc(u(prog.bm[id] ? 'bookmarked' : 'bookmark')) + '</button>';
+      if (mock) h += '<button class="btn ghost sm" id="flagb" aria-pressed="' + !!S.flags[id] + '">' + svg('flag') + esc(u(S.flags[id] ? 'flagged' : 'flag')) + '</button>';
+      h += '</div><div class="row">';
+      if (S.i > 0) h += '<button class="btn" id="prev">' + svg('arrowL') + esc(u('prev')) + '</button>';
+      if (!mock && instant && !checked) h += '<button class="btn primary" id="check"' + (sel.length === q.select ? '' : ' disabled') + '>' + esc(u('check')) + '</button>';
+      else if (S.i < S.qs.length - 1) h += '<button class="btn primary" id="next"' + (!mock && !instant && sel.length !== q.select ? ' disabled' : '') + '>' + esc(u('next')) + svg('arrowR') + '</button>';
+      else h += mock ? '<button class="btn primary" id="submit">' + esc(u('submitExam')) + '</button>' : '<button class="btn primary" id="finish"' + (!instant && sel.length !== q.select ? ' disabled' : '') + '>' + esc(u('finish')) + '</button>';
+      h += '</div></div>';
+      h += '</div>';
+      if (mock) {
+        h += '<div class="card" style="margin-top:16px"><div class="spread"><h3 style="margin:0">' + esc(u('navigator')) + '</h3><button class="btn sm" id="submit2">' + esc(u('submitExam')) + '</button></div><div class="nav-grid" style="margin-top:12px">';
+        S.qs.forEach(function (qid, k) { h += '<button type="button" data-go="' + k + '" class="' + ((S.ans[qid] || []).length ? 'ans' : '') + (S.flags[qid] ? ' flag' : '') + (k === S.i ? ' cur' : '') + '">' + (k + 1) + '</button>'; });
+        h += '</div></div>';
+      }
+      h += '<p class="tiny muted" style="margin-top:12px">' + esc(u('shortcuts')) + '</p>';
+      main.innerHTML = h;
+      bind();
+      if (mock) tick();
+    }
+    function bind() {
+      var q = qAt(S.i), id = q.id;
+      main.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { choose(b.dataset.o); }; });
+      on('bm', function () { if (prog.bm[id]) delete prog.bm[id]; else prog.bm[id] = 1; saveProg(); draw(); });
+      on('flagb', function () { S.flags[id] = !S.flags[id]; persist(); draw(); });
+      on('prev', function () { go(S.i - 1); });
+      on('next', function () { if (!mock && !instant) commit(qAt(S.i)); go(S.i + 1); });
+      on('check', function () { commit(q); draw(); });
+      on('finish', function () { if (!instant) commit(q); finishPractice(); });
+      on('submit', submitMock); on('submit2', submitMock);
+      main.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(+b.dataset.go); }; });
+    }
+    function on(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; }
+    function choose(oid) {
+      var q = qAt(S.i), id = q.id; if (S.checked[id]) return;
+      var sel = (S.ans[id] || []).slice();
+      if (q.select > 1) { var k = sel.indexOf(oid); if (k >= 0) sel.splice(k, 1); else if (sel.length < q.select) sel.push(oid); else { sel.shift(); sel.push(oid); } }
+      else sel = [oid];
+      S.ans[id] = sel; persist(); draw();
+    }
+    function commit(q) { if (S.checked[q.id]) return; S.checked[q.id] = true; record(q, isRight(q, S.ans[q.id])); }
+    function go(i) { if (i < 0 || i >= S.qs.length) return; S.i = i; persist(); draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function tick() {
+      clearInterval(timerInt);
+      var el = document.getElementById('timer');
+      function upd() {
+        var left = Math.max(0, S.deadline - Date.now());
+        var m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+        if (el) { el.textContent = m + ':' + String(s).padStart(2, '0'); el.classList.toggle('low', left < 5 * 60000); }
+        if (left <= 0) { clearInterval(timerInt); toast(u('timeUp')); finalizeMock(); }
+      }
+      upd(); timerInt = setInterval(upd, 1000);
+    }
+    function submitMock() {
+      var un = S.qs.filter(function (id) { return !(S.ans[id] || []).length; }).length;
+      if (!confirm(un ? u('confirmSubmit', { n: un }) : u('confirmSubmit0'))) return;
+      finalizeMock();
+    }
+    function finalizeMock() {
+      clearInterval(timerInt);
+      var res = { id: 'm' + Date.now(), exam: meta.slug, at: Date.now(), dur: Math.min(Date.now(), S.deadline) - S.start, qs: S.qs, ans: S.ans, opt: S.opt, dom: {} };
+      var cor = 0;
+      S.qs.forEach(function (id) {
+        var q = exam.qById[id], ok = isRight(q, S.ans[id]);
+        if (ok) cor++;
+        var d = res.dom[q.domain] || (res.dom[q.domain] = [0, 0]); d[1]++; if (ok) d[0]++;
+        if ((S.ans[id] || []).length) record(q, ok);
+      });
+      res.correct = cor; res.total = S.qs.length; res.pct = pct(cor, S.qs.length); res.scaled = scaledScore(res.pct);
+      prog.mocks.push(res); if (prog.mocks.length > 30) prog.mocks = prog.mocks.slice(-30); saveProg();
+      localStorage.removeItem('cc.mock.' + meta.slug);
+      location.hash = '#/exam/' + meta.slug + '/result/' + res.id;
+    }
+    function finishPractice() {
+      var rows = S.qs.map(function (id) { return { q: exam.qById[id], ok: isRight(exam.qById[id], S.ans[id]) }; });
+      var cor = rows.filter(function (r) { return r.ok; }).length;
+      current.rerender = finishPractice;
+      var h = '<div class="card"><div class="result-hero">' + ring(pct(cor, rows.length), cor + '/' + rows.length, u('correct'), pct(cor, rows.length) >= 72 ? 'var(--ok)' : 'var(--warn)') + '<div class="stack" style="flex:1"><h2 style="margin:0">' + esc(u('sessionDone')) + '</h2><p class="t2">' + esc(recommendation(meta, exam)) + '</p><div class="row"><a class="btn primary" href="#/exam/' + meta.slug + '/practice?smart=1&r=' + Date.now() + '">' + esc(u('practiceAgain')) + '</a><a class="btn" href="#/exam/' + meta.slug + '">' + esc(u('backToExam')) + '</a></div></div></div></div>';
+      h += '<div class="card" style="margin-top:16px"><h3>' + esc(u('reviewAnswers')) + '</h3>' + rows.map(function (r, k) { return reviewItem(r.q, S.ans[r.q.id] || [], letterMap(r.q.id), k); }).join('') + '</div>';
+      render(h); bindReviewItems();
+    }
+    function keys(e) {
+      if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var q = qAt(S.i); if (!q) return;
+      var k = e.key.toUpperCase();
+      var idx = 'ABCDE'.indexOf(k); if (idx < 0 && /^[1-5]$/.test(e.key)) idx = +e.key - 1;
+      if (idx >= 0 && S.opt[q.id][idx]) { e.preventDefault(); choose(S.opt[q.id][idx]); return; }
+      if (e.key === 'Enter') { var b = document.getElementById('check') || document.getElementById('next') || document.getElementById('finish'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+      else if (e.key === 'ArrowRight') { if (mock || S.checked[q.id] || !instant) { var n = document.getElementById('next'); if (n && !n.disabled) n.click(); } }
+      else if (e.key === 'ArrowLeft') go(S.i - 1);
+      else if (k === 'F' && mock) { S.flags[q.id] = !S.flags[q.id]; persist(); draw(); }
+    }
+    document.addEventListener('keydown', keys);
+    current.cleanup = function () { document.removeEventListener('keydown', keys); clearInterval(timerInt); };
+    window.scrollTo(0, 0);
+    draw();
+  }
+
+  function explainBlock(q, sel, lm) {
+    var ok = (function () { var a = (sel || []).slice().sort(), b = q.answer.slice().sort(); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); })();
+    var h = '<div class="explain ' + (ok ? 'good' : 'badx') + '"><h4>' + (ok ? '✅ ' + esc(u('correct')) : '❌ ' + esc(u('incorrect'))) + ' <span class="muted small" style="font-weight:600">· ' + esc(u('answerIs')) + ': ' + q.answer.map(function (a) { return lm[a]; }).sort().join(', ') + '</span></h4>';
+    h += '<div>' + T(q.explanation) + '</div>';
+    if (q.takeaway) h += '<div class="take">' + T(q.takeaway) + '</div>';
+    if (q.refs && q.refs.length) h += '<div class="refs muted">' + esc(u('readMore')) + ': ' + q.refs.map(function (r) { return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.label) + '</a>'; }).join(' · ') + '</div>';
+    return h + '</div>';
+  }
+  function reviewItem(q, sel, lm, k) {
+    var ok = (function () { var a = (sel || []).slice().sort(), b = q.answer.slice().sort(); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); })();
+    var order = Object.keys(lm).sort(function (a, b) { return lm[a] < lm[b] ? -1 : 1; });
+    var h = '<details class="acc" data-ok="' + ok + '"><summary><span class="pill ' + (ok ? 'ok' : (sel.length ? 'bad' : 'warn')) + '">' + (k + 1) + '</span><span class="small" style="font-weight:600">' + esc(pick(q.stem).slice(0, 110)) + (pick(q.stem).length > 110 ? '…' : '') + '</span></summary><div>';
+    h += '<div class="qmeta"><span class="pill gray">D' + q.domain + (q.task ? ' · ' + esc(q.task) : '') + '</span>' + (sel.length ? '' : '<span class="pill warn">' + esc(u('unanswered')) + '</span>') + '</div>';
+    h += '<div class="qstem">' + T(q.stem) + '</div><div class="opts">';
+    order.forEach(function (oid) {
+      var o = q.options.filter(function (x) { return x.id === oid; })[0];
+      var isSel = sel.indexOf(oid) >= 0, isAns = q.answer.indexOf(oid) >= 0;
+      var cls = 'opt' + (isAns ? ' right' : isSel ? ' wrong' : ' dim');
+      h += '<div class="' + cls + '"><span class="k">' + lm[oid] + '</span><span>' + T(o.text) + '</span><span class="mark">' + (isAns ? '✓' : isSel ? '✗' : '') + '</span>' + (q.optionNotes && q.optionNotes[oid] ? '<span class="note">' + T(q.optionNotes[oid]) + '</span>' : '') + '</div>';
+    });
+    h += '</div>' + explainBlock(q, sel, lm) + '</div></details>';
+    return h;
+  }
+  function bindReviewItems() {
+    var cb = document.getElementById('onlyWrongCb');
+    if (cb) cb.onchange = function () { main.querySelectorAll('details.acc[data-ok]').forEach(function (d) { d.classList.toggle('hide', cb.checked && d.dataset.ok === 'true'); }); };
+  }
+
+  // ---------- MOCK ----------
+  function viewMock(meta, exam) {
+    var base = '#/exam/' + meta.slug, isDeep = meta.depth === 'deep';
+    var pending = LS.get('cc.mock.' + meta.slug, null);
+    if (pending && pending.qs && pending.qs.every(function (id) { return exam.qById[id]; })) {
+      if (Date.now() >= pending.deadline) { /* expired: finalize by running quiz which ticks & finalizes */ }
+      return runQuiz(meta, exam, [], { mode: 'mock', title: u('mock') }, pending), void 0;
+    }
+    current.rerender = function () { viewMock(meta, exam); };
+    var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('mock')]]);
+    h += '<div class="card stack"><h1>' + esc(u('mock')) + '</h1>';
+    h += '<div class="grid g3"><div class="card flat stat"><b>' + meta.mock.count + '</b><span>' + esc(u('questions')) + '</span></div><div class="card flat stat"><b>' + meta.mock.minutes + '</b><span>' + esc(u('minutes')) + '</span></div><div class="card flat stat"><b>720</b><span>' + esc(u('pass')) + ' / 1000</span></div></div>';
+    h += '<h3>' + esc(u('mockRules')) + '</h3><p class="t2">' + esc(isDeep ? u('mockRulesDeep') : u('mockRulesBasic')) + '</p>';
+    if (isDeep) h += '<p class="small muted">' + (lang() === 'vi' ? 'Ngân hàng hiện có ' : 'The bank currently holds ') + exam.questions.length + (lang() === 'vi' ? ' câu, nên các đề có thể lặp câu khi bạn làm nhiều lần.' : ' questions, so repeat attempts may reuse questions.') + '</p>';
+    h += '<div class="row"><button class="btn primary" id="startMock">' + svg('clock') + esc(u('start')) + '</button><a class="btn ghost" href="' + base + '/history">' + esc(u('history')) + '</a></div></div>';
+    render(h);
+    document.getElementById('startMock').onclick = function () {
+      var list;
+      if (isDeep && exam.scenarios) {
+        var picks = shuffle(exam.scenarios).slice(0, meta.mock.scenarios);
+        list = [];
+        picks.forEach(function (s) {
+          var pool = exam.questions.filter(function (q) { return q.scenario === s.id; });
+          // prefer unseen / previously wrong
+          pool = shuffle(pool).sort(function (a, b) { return prio(b) - prio(a); });
+          list = list.concat(pool.slice(0, meta.mock.perScenario));
+        });
+      } else list = shuffle(exam.questions).slice(0, meta.mock.count);
+      runQuiz(meta, exam, list, { mode: 'mock', title: u('mock') });
+    };
+    function prio(q) { var r = prog.q[q.id]; if (!r) return 2; if (r.l === false) return 1.5; return Math.random(); }
+  }
+
+  // ---------- RESULT ----------
+  function viewResult(meta, exam, id) {
+    var r = prog.mocks.filter(function (m) { return m.id === id; })[0];
+    if (!r) return notFound();
+    current.rerender = function () { viewResult(meta, exam, id); };
+    var base = '#/exam/' + meta.slug, passed = r.scaled >= 720;
+    var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('mock')]]);
+    h += '<div class="card"><div class="result-hero">' + ring(Math.round((r.scaled - 100) / 9), String(r.scaled), u('scaled'), passed ? 'var(--ok)' : 'var(--bad)');
+    h += '<div class="stack" style="flex:1;min-width:240px"><div class="row"><span class="pill ' + (passed ? 'ok' : 'bad') + '" style="font-size:.9rem">' + esc(u(passed ? 'pass' : 'fail')) + '</span><span class="muted">' + r.correct + '/' + r.total + ' (' + r.pct + '%) · ' + esc(u('timeUsed')) + ' ' + Math.round(r.dur / 60000) + ' ' + esc(u('minutes')) + '</span></div>';
+    h += '<p class="small muted" style="margin:0">' + esc(u('scaledNote')) + '</p>';
+    h += '<div class="row"><a class="btn primary" href="' + base + '/mock">' + esc(u('retry')) + '</a><a class="btn" href="' + base + '/practice?ids=' + r.qs.filter(function (q) { var e = exam.qById[q]; return e && !sameAns(e, r.ans[q]); }).join(',') + '&title=' + encodeURIComponent(u('practiceMissed')) + '">' + esc(u('practiceMissed')) + '</a><a class="btn ghost" href="' + base + '">' + esc(u('backToExam')) + '</a></div></div></div></div>';
+    h += '<div class="card" style="margin-top:16px"><h3>' + esc(u('byDomainResult')) + '</h3>';
+    meta.domains.forEach(function (d) {
+      var x = r.dom[d.id]; if (!x) return; var p = pct(x[0], x[1]);
+      h += '<div class="drow"><span class="dbadge" style="--dc:' + dc(d.id) + '">D' + d.id + '</span><div><div class="dname">' + T(d.title) + '<small>' + x[0] + '/' + x[1] + '</small></div><div class="bar ' + (p >= 72 ? 'ok' : p >= 50 ? 'warn' : 'bad') + '" style="margin-top:6px"><i style="width:' + p + '%"></i></div></div><a class="dpct" href="' + base + '/learn/d' + d.id + '">' + p + '%</a></div>';
+    });
+    h += '</div>';
+    h += '<div class="card" style="margin-top:16px"><div class="spread"><h3 style="margin:0">' + esc(u('reviewAnswers')) + '</h3><label class="switch small"><input type="checkbox" id="onlyWrongCb"> ' + esc(u('onlyWrong')) + '</label></div><div style="margin-top:12px">';
+    r.qs.forEach(function (qid, k) { var q = exam.qById[qid]; if (!q) return; var lm = {}; (r.opt[qid] || q.options.map(function (o) { return o.id; })).forEach(function (oid, i) { lm[oid] = 'ABCDEFG'[i]; }); h += reviewItem(q, r.ans[qid] || [], lm, k); });
+    h += '</div></div>';
+    render(h); bindReviewItems();
+  }
+  function sameAns(q, a) { a = (a || []).slice().sort(); var b = q.answer.slice().sort(); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+
+  // ---------- REVIEW ----------
+  function viewReview(meta, exam) {
+    current.rerender = function () { viewReview(meta, exam); };
+    var base = '#/exam/' + meta.slug, miss = missedList(exam), sav = savedList(exam);
+    var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('review')]]);
+    h += '<h1>' + esc(u('review')) + '</h1>';
+    if (!miss.length && !sav.length) { h += '<div class="card empty"><div class="big">📭</div><p>' + esc(u('noReview')) + '</p><a class="btn primary" href="' + base + '/practice?smart=1">' + esc(u('smartPractice')) + '</a></div>'; return render(h); }
+    h += '<div class="grid g2">';
+    h += listCard(u('missed'), miss, base + '/practice?ids=' + miss.map(function (q) { return q.id; }).join(',') + '&title=' + encodeURIComponent(u('practiceMissed')), u('practiceMissed'));
+    h += listCard(u('saved'), sav, base + '/practice?ids=' + sav.map(function (q) { return q.id; }).join(',') + '&title=' + encodeURIComponent(u('practiceSaved')), u('practiceSaved'));
+    h += '</div>';
+    render(h);
+    function listCard(title, arr, href, btn) {
+      var s = '<div class="card"><div class="spread"><h3 style="margin:0">' + esc(title) + ' <span class="muted">(' + arr.length + ')</span></h3>' + (arr.length ? '<a class="btn primary sm" href="' + href + '">' + esc(btn) + '</a>' : '') + '</div><ul class="small" style="padding-left:1.1em;margin-top:12px">';
+      arr.slice(0, 40).forEach(function (q) { s += '<li style="margin:.4em 0"><span class="pill gray">D' + q.domain + '</span> ' + esc(pick(q.stem).slice(0, 120)) + '…</li>'; });
+      return s + '</ul></div>';
+    }
+  }
+
+  // ---------- GLOSSARY ----------
+  function viewGlossary(meta, exam) {
+    current.rerender = function () { viewGlossary(meta, exam); };
+    var base = '#/exam/' + meta.slug;
+    var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('glossary')]]);
+    h += '<div class="card"><h1>' + esc(u('glossary')) + '</h1><dl class="glossary">';
+    exam.glossary.slice().sort(function (a, b) { return a.term.replace(/[^a-z]/gi, '').toLowerCase() < b.term.replace(/[^a-z]/gi, '').toLowerCase() ? -1 : 1; }).forEach(function (g) { h += '<dt>' + esc(g.term) + '</dt><dd>' + T(g.def) + '</dd>'; });
+    h += '</dl></div>';
+    render(h);
+  }
+
+  // ---------- HISTORY ----------
+  function viewHistory(meta, exam) {
+    current.rerender = function () { viewHistory(meta, exam); };
+    var base = '#/exam/' + meta.slug, ms = prog.mocks.filter(function (m) { return m.exam === meta.slug; }).slice().reverse();
+    var h = crumbs([[u('home'), '#/'], [pick(meta.short), base], [u('history')]]);
+    h += '<div class="card"><h1>' + esc(u('history')) + '</h1>';
+    if (!ms.length) h += '<div class="empty"><p>' + esc(u('noHistory')) + '</p><a class="btn primary" href="' + base + '/mock">' + esc(u('mock')) + '</a></div>';
+    else {
+      h += '<table class="simple"><thead><tr><th>' + esc(u('date')) + '</th><th>' + esc(u('score')) + '</th><th>%</th><th></th></tr></thead><tbody>';
+      ms.forEach(function (m) { h += '<tr><td>' + new Date(m.at).toLocaleString(lang() === 'vi' ? 'vi-VN' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }) + '</td><td><b>' + m.scaled + '</b> <span class="pill ' + (m.scaled >= 720 ? 'ok' : 'bad') + '">' + esc(u(m.scaled >= 720 ? 'pass' : 'fail')) + '</span></td><td>' + m.correct + '/' + m.total + '</td><td><a class="btn sm" href="' + base + '/result/' + m.id + '">' + esc(u('reviewAnswers')) + '</a></td></tr>'; });
+      h += '</tbody></table>';
+    }
+    h += '</div>';
+    render(h);
+  }
+
+  // ---------- SETTINGS ----------
+  function viewSettings() {
+    current.rerender = viewSettings;
+    var h = crumbs([[u('home'), '#/'], [u('settings')]]);
+    h += '<div class="card stack" style="max-width:720px"><h1>' + esc(u('settingsTitle')) + '</h1>';
+    h += '<div class="grid g2"><div class="field"><label for="sName">' + esc(u('yourName')) + '</label><input type="text" id="sName" maxlength="40" value="' + esc(settings.name) + '"></div>';
+    h += '<div class="field"><label for="sDate">' + esc(u('examDate')) + '</label><input type="date" id="sDate" value="' + esc(settings.examDate) + '"></div>';
+    h += '<div class="field"><label for="sGoal">' + esc(u('dailyGoal')) + '</label><input type="number" id="sGoal" min="5" max="200" step="5" value="' + (settings.goal || 20) + '"></div></div>';
+    h += '<div class="field"><span class="lab">' + esc(u('language')) + '</span><div class="choices"><button class="choice" data-sl="vi" aria-pressed="' + (lang() === 'vi') + '">Tiếng Việt</button><button class="choice" data-sl="en" aria-pressed="' + (lang() === 'en') + '">English</button></div></div>';
+    h += '<label class="switch"><input type="checkbox" id="sBi"' + (settings.bi ? ' checked' : '') + '> <span><b>' + esc(u('bilingual')) + '</b><br><span class="small muted">' + esc(u('biDesc')) + '</span></span></label>';
+    h += '<div class="field"><span class="lab">' + esc(u('theme')) + '</span><div class="choices">' + ['auto', 'light', 'dark'].map(function (t) { return '<button class="choice" data-st="' + t + '" aria-pressed="' + (settings.theme === t) + '">' + esc(u('theme' + t[0].toUpperCase() + t.slice(1))) + '</button>'; }).join('') + '</div></div>';
+    h += '<div class="field"><span class="lab">' + esc(u('explainMode')) + '</span><div class="choices"><button class="choice" data-se="now" aria-pressed="' + (settings.explain === 'now') + '">' + esc(u('explainNow')) + '</button><button class="choice" data-se="end" aria-pressed="' + (settings.explain === 'end') + '">' + esc(u('explainEnd')) + '</button></div></div>';
+    h += '<hr style="border:0;border-top:1px solid var(--border);width:100%"><h3>' + esc(u('data')) + '</h3><p class="small muted">' + esc(u('dataDesc')) + '</p>';
+    h += '<div class="row"><button class="btn" id="exp">' + esc(u('exportData')) + '</button><label class="btn" for="imp">' + esc(u('importData')) + '</label><input type="file" id="imp" accept="application/json" class="hide"><button class="btn danger" id="reset">' + esc(u('resetData')) + '</button></div>';
+    h += '</div>';
+    render(h);
+    function sv() { saveSettings(); toast(u('savedToast')); }
+    document.getElementById('sName').onchange = function (e) { settings.name = e.target.value.trim(); sv(); };
+    document.getElementById('sDate').onchange = function (e) { settings.examDate = e.target.value; sv(); };
+    document.getElementById('sGoal').onchange = function (e) { settings.goal = Math.max(5, Math.min(200, +e.target.value || 20)); sv(); };
+    document.getElementById('sBi').onchange = function (e) { settings.bi = e.target.checked; sv(); applyChrome(); viewSettings(); };
+    main.querySelectorAll('[data-sl]').forEach(function (b) { b.onclick = function () { settings.lang = b.dataset.sl; sv(); applyChrome(); viewSettings(); }; });
+    main.querySelectorAll('[data-st]').forEach(function (b) { b.onclick = function () { settings.theme = b.dataset.st; sv(); applyChrome(); viewSettings(); }; });
+    main.querySelectorAll('[data-se]').forEach(function (b) { b.onclick = function () { settings.explain = b.dataset.se; sv(); viewSettings(); }; });
+    document.getElementById('exp').onclick = function () {
+      var blob = new Blob([JSON.stringify({ app: 'claude-cert-prep', v: 1, settings: settings, progress: prog })], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'claude-cert-progress-' + todayKey() + '.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    };
+    document.getElementById('imp').onchange = function (e) {
+      var f = e.target.files[0]; if (!f) return; var rd = new FileReader();
+      rd.onload = function () { try { var d = JSON.parse(rd.result); if (d.app !== 'claude-cert-prep' || !d.progress) throw 0; prog = Object.assign({ q: {}, bm: {}, learned: {}, cards: {}, days: {}, mocks: [] }, d.progress); saveProg(); if (d.settings) { settings = Object.assign(settings, d.settings); saveSettings(); applyChrome(); } toast(u('imported')); viewSettings(); } catch (x) { toast(u('importFail')); } };
+      rd.readAsText(f);
+    };
+    document.getElementById('reset').onclick = function () {
+      if (!confirm(u('confirmReset'))) return;
+      prog = { q: {}, bm: {}, learned: {}, cards: {}, days: {}, mocks: [] }; saveProg();
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf('cc.mock.') === 0) localStorage.removeItem(k); });
+      toast(u('savedToast'));
+    };
+  }
+
+  // ---------- boot ----------
+  applyChrome();
+  route();
+})();

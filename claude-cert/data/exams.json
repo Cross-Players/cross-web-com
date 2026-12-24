@@ -1,0 +1,352 @@
+{
+"version": 1,
+"updated": "2026-12-24",
+"exams": [
+{
+"slug": "associate",
+"name": {
+"vi": "Claude Certified Associate – Foundations",
+"en": "Claude Certified Associate – Foundations"
+},
+"code": "CCAO-F",
+"format": {
+"vi": "70 câu (60 câu tính điểm + 10 câu thử nghiệm không tính, không được đánh dấu), multiple choice dạng tình huống, mỗi câu ghi rõ cần chọn mấy đáp án; 120 phút; đạt khi scaled score ≥ 720 trên thang 100–1.000; closed book, thi có giám sát qua Pearson (online hoặc tại test center), nội dung bằng tiếng Anh.",
+"en": "70 items (60 scored + 10 unidentified unscored), scenario-based multiple choice where each item states how many responses to select; 120 minutes; pass at a scaled score of 720 on a 100–1,000 scale; closed book, proctored by Pearson online or at a test center; English only."
+},
+"audience": {
+"vi": "Người dùng Claude làm công cụ năng suất hằng ngày và tự dựng Claude Projects: business analyst, PM, operations lead, marketing/truyền thông/HR/giáo dục, consultant, team lead hỗ trợ triển khai AI. Không cần biết code hay API; việc kỹ thuật phức tạp được chuyển cho Developer/Architect.",
+"en": "Professionals who use Claude as a daily productivity tool and build Claude Projects: business analysts, PMs, operations leads, marketing/communications/HR/education staff, consultants and team leads supporting AI adoption. No coding or API experience needed; complex technical work is escalated to Developers and Architects."
+},
+"fee": "$99",
+"sourceNote": {
+"vi": "Theo exam guide chính thức v1.1 (hiệu lực từ 7/12/2026) và FAQ của Anthropic Partner Academy. Kỳ thi trước 7/12/2026 dùng guide v1.0 với 60 câu và 7 domain. Chỉ nhân viên của tổ chức trong Claude Partner Network mới đăng ký được. Đây là tài liệu ôn tập không chính thức; câu hỏi do chúng tôi tự soạn, không phải đề thật.",
+"en": "Based on the official exam guide v1.1 (effective 7 Dec 2026) and the Anthropic Partner Academy FAQ. Exams before 7 Dec 2026 used guide v1.0 with 60 items and 7 domains. Registration is limited to employees of Claude Partner Network organizations. This is unofficial study material; questions are original, not real exam items."
+},
+"depth": "basic",
+"level": "foundations",
+"mock": {
+"count": 20,
+"minutes": 40
+},
+"short": {
+"vi": "Associate Foundations",
+"en": "Associate Foundations"
+},
+"domains": [
+{
+"id": 1,
+"weight": 15,
+"title": {
+"vi": "Task Definition and Prompting",
+"en": "Task Definition and Prompting"
+}
+},
+{
+"id": 2,
+"weight": 20,
+"title": {
+"vi": "Output Evaluation and Quality Control",
+"en": "Output Evaluation and Quality Control"
+}
+},
+{
+"id": 3,
+"weight": 15,
+"title": {
+"vi": "Capability, Model, and Context Selection",
+"en": "Capability, Model, and Context Selection"
+}
+},
+{
+"id": 4,
+"weight": 18,
+"title": {
+"vi": "Workflow Design and Integration",
+"en": "Workflow Design and Integration"
+}
+},
+{
+"id": 5,
+"weight": 15,
+"title": {
+"vi": "Configuration and Knowledge Management",
+"en": "Configuration and Knowledge Management"
+}
+},
+{
+"id": 6,
+"weight": 17,
+"title": {
+"vi": "Responsible Use, Data Protection, and Governance",
+"en": "Responsible Use, Data Protection, and Governance"
+}
+}
+],
+"num": 1
+},
+{
+"slug": "developer-f",
+"name": {
+"vi": "Claude Certified Developer – Foundations",
+"en": "Claude Certified Developer – Foundations"
+},
+"code": "CCDV-F",
+"format": {
+"vi": "70 câu (60 câu tính điểm + 10 câu thử nghiệm không tính, không được đánh dấu), multiple choice dạng tình huống, mỗi câu ghi rõ cần chọn mấy đáp án; 120 phút; đạt khi scaled score ≥ 720 trên thang 100–1.000; closed book, thi có giám sát qua Pearson (online hoặc tại test center), nội dung bằng tiếng Anh.",
+"en": "70 items (60 scored + 10 unidentified unscored), scenario-based multiple choice where each item states how many responses to select; 120 minutes; pass at a scaled score of 720 on a 100–1,000 scale; closed book, proctored by Pearson online or at a test center; English only."
+},
+"audience": {
+"vi": "Kỹ sư trực tiếp xây agent, workflow và tích hợp Claude vào sản phẩm: software, AI/ML, full-stack, backend, solutions engineer. Khuyến nghị 1–5 năm kinh nghiệm phần mềm, ít nhất 6 tháng làm với Claude hoặc LLM tương tự, thành thạo Python và/hoặc TypeScript, REST API, CLI, nắm cơ bản về LLM, agent, context và MCP.",
+"en": "Hands-on engineers who build agents and workflows and integrate Claude into products: software, AI/ML, full-stack, backend and solutions engineers. Recommended 1–5 years of software engineering, at least 6 months with Claude or comparable LLMs, Python and/or TypeScript, REST APIs, CLI, and working knowledge of LLMs, agents, context and MCP."
+},
+"fee": "$125",
+"sourceNote": {
+"vi": "Theo exam guide chính thức v1.1 (hiệu lực từ 7/12/2026) và FAQ của Anthropic Partner Academy. Kỳ thi trước 7/12/2026 dùng guide v1.0 với 53 câu và tỷ trọng khác (Applications and Integration chiếm 33,1%). Không có điều kiện tiên quyết, nhưng chỉ nhân viên tổ chức trong Claude Partner Network mới đăng ký được. Đây là tài liệu ôn tập không chính thức; câu hỏi do chúng tôi tự soạn.",
+"en": "Based on the official exam guide v1.1 (effective 7 Dec 2026) and the Anthropic Partner Academy FAQ. Exams before 7 Dec 2026 used guide v1.0 with 53 items and different weights (Applications and Integration at 33.1%). No prerequisites, but registration is limited to Claude Partner Network employees. Unofficial study material; questions are original."
+},
+"depth": "basic",
+"level": "foundations",
+"mock": {
+"count": 20,
+"minutes": 40
+},
+"short": {
+"vi": "Developer Foundations",
+"en": "Developer Foundations"
+},
+"domains": [
+{
+"id": 1,
+"weight": 17,
+"title": {
+"vi": "Agents and Workflows",
+"en": "Agents and Workflows"
+}
+},
+{
+"id": 2,
+"weight": 20,
+"title": {
+"vi": "Applications and Integration",
+"en": "Applications and Integration"
+}
+},
+{
+"id": 3,
+"weight": 8,
+"title": {
+"vi": "Claude Code",
+"en": "Claude Code"
+}
+},
+{
+"id": 4,
+"weight": 10,
+"title": {
+"vi": "Eval, Testing, and Debugging",
+"en": "Eval, Testing, and Debugging"
+}
+},
+{
+"id": 5,
+"weight": 12,
+"title": {
+"vi": "Model Selection and Optimization",
+"en": "Model Selection and Optimization"
+}
+},
+{
+"id": 6,
+"weight": 15,
+"title": {
+"vi": "Prompt and Context Engineering",
+"en": "Prompt and Context Engineering"
+}
+},
+{
+"id": 7,
+"weight": 8,
+"title": {
+"vi": "Security and Safety",
+"en": "Security and Safety"
+}
+},
+{
+"id": 8,
+"weight": 10,
+"title": {
+"vi": "Tools and MCP",
+"en": "Tools and MCP"
+}
+}
+],
+"num": 2
+},
+{
+"slug": "ccar-f",
+"code": "CCAR-F",
+"depth": "deep",
+"level": "foundations",
+"fee": "$125",
+"name": {
+"vi": "Claude Certified Architect – Foundations",
+"en": "Claude Certified Architect – Foundations"
+},
+"short": {
+"vi": "Architect Foundations",
+"en": "Architect Foundations"
+},
+"format": {
+"vi": "60 câu tính điểm (chọn 1 hoặc nhiều đáp án), 4 scenario bốc ngẫu nhiên từ 6, 120 phút, đạt khi scaled score ≥ 720/1.000.",
+"en": "60 scored items (single and multiple response), 4 scenarios drawn from 6, 120 minutes, pass at a scaled score of 720/1,000."
+},
+"audience": {
+"vi": "Kỹ sư/kiến trúc sư thiết kế hệ thống dùng Claude API, Agent SDK, Claude Code và MCP; khuyến nghị 6+ tháng thực hành.",
+"en": "Engineers and architects designing systems with the Claude API, Agent SDK, Claude Code and MCP; 6+ months hands-on recommended."
+},
+"sourceNote": {
+"vi": "Theo exam guide chính thức của Anthropic (v1.0, tháng 7/2026). Theo Educative, bản cập nhật 7/12/2026 không đổi nội dung thi của Architect Foundations (bản guide 1.1 chỉ cập nhật phần đăng ký, giấy tờ, hỗ trợ).",
+"en": "Based on Anthropic's official exam guide (v1.0, July 2026). Per Educative, the 7 Dec 2026 update did not change what Architect Foundations tests (guide 1.1 only updated registration, ID and support)."
+},
+"mock": {
+"count": 60,
+"minutes": 120,
+"perScenario": 15,
+"scenarios": 4
+},
+"domains": [
+{
+"id": 1,
+"weight": 27,
+"title": {
+"vi": "Kiến trúc agentic và điều phối",
+"en": "Agentic Architecture & Orchestration"
+}
+},
+{
+"id": 2,
+"weight": 18,
+"title": {
+"vi": "Thiết kế tool và tích hợp MCP",
+"en": "Tool Design & MCP Integration"
+}
+},
+{
+"id": 3,
+"weight": 20,
+"title": {
+"vi": "Cấu hình Claude Code & Workflow",
+"en": "Claude Code Configuration & Workflows"
+}
+},
+{
+"id": 4,
+"weight": 20,
+"title": {
+"vi": "Prompt Engineering & Output có cấu trúc",
+"en": "Prompt Engineering & Structured Output"
+}
+},
+{
+"id": 5,
+"weight": 15,
+"title": {
+"vi": "Quản lý Context & Độ tin cậy",
+"en": "Context Management & Reliability"
+}
+}
+],
+"num": 3
+},
+{
+"slug": "architect-p",
+"name": {
+"vi": "Claude Certified Architect – Professional",
+"en": "Claude Certified Architect – Professional"
+},
+"code": "CCAR-P",
+"format": {
+"vi": "70 câu (60 câu tính điểm + 10 câu thử nghiệm không tính, không được đánh dấu), multiple choice dạng tình huống, mỗi câu ghi rõ cần chọn mấy đáp án; 120 phút; đạt khi scaled score ≥ 720 trên thang 100–1.000; closed book, thi có giám sát qua Pearson (online hoặc tại test center), nội dung bằng tiếng Anh.",
+"en": "70 items (60 scored + 10 unidentified unscored), scenario-based multiple choice where each item states how many responses to select; 120 minutes; pass at a scaled score of 720 on a 100–1,000 scale; closed book, proctored by Pearson online or at a test center; English only."
+},
+"audience": {
+"vi": "Chuyên gia kỹ thuật cấp trung đến cấp cao thiết kế, xây dựng và bàn giao giải pháp Claude production ở quy mô doanh nghiệp: solution architect, AI/ML engineer, technical lead, senior software engineer. Khuyến nghị 3+ năm về kiến trúc hệ thống hoặc platform engineering và ít nhất 6 tháng làm Claude trong production.",
+"en": "Mid- to senior-level technical professionals who design, build and deliver production Claude solutions at enterprise scale: solution architects, AI/ML engineers, technical leads, senior software engineers. Recommended 3+ years in systems architecture or platform engineering and at least 6 months of hands-on production Claude experience."
+},
+"fee": "$175",
+"sourceNote": {
+"vi": "Theo exam guide chính thức v1.1 (hiệu lực từ 7/12/2026) và FAQ của Anthropic Partner Academy. Kỳ thi trước 7/12/2026 dùng guide v1.0 với 63 câu và tỷ trọng khác (Stakeholder Communication chiếm 14%). Không bắt buộc có Architect – Foundations trước (chỉ khuyến nghị), nhưng chỉ nhân viên tổ chức trong Claude Partner Network mới đăng ký được. Đây là tài liệu ôn tập không chính thức; câu hỏi do chúng tôi tự soạn.",
+"en": "Based on the official exam guide v1.1 (effective 7 Dec 2026) and the Anthropic Partner Academy FAQ. Exams before 7 Dec 2026 used guide v1.0 with 63 items and different weights (Stakeholder Communication at 14%). Architect – Foundations is recommended, not required, but registration is limited to Claude Partner Network employees. Unofficial study material; questions are original."
+},
+"depth": "basic",
+"level": "professional",
+"mock": {
+"count": 20,
+"minutes": 40
+},
+"short": {
+"vi": "Architect Professional",
+"en": "Architect Professional"
+},
+"domains": [
+{
+"id": 1,
+"weight": 18,
+"title": {
+"vi": "Solution Design and Architecture",
+"en": "Solution Design and Architecture"
+}
+},
+{
+"id": 2,
+"weight": 13,
+"title": {
+"vi": "Claude Models, Prompting, and Context Engineering",
+"en": "Claude Models, Prompting, and Context Engineering"
+}
+},
+{
+"id": 3,
+"weight": 21,
+"title": {
+"vi": "Integration",
+"en": "Integration"
+}
+},
+{
+"id": 4,
+"weight": 17,
+"title": {
+"vi": "Evaluation, Testing, and Optimization",
+"en": "Evaluation, Testing, and Optimization"
+}
+},
+{
+"id": 5,
+"weight": 16,
+"title": {
+"vi": "Governance, Safety, and Risk Management",
+"en": "Governance, Safety, and Risk Management"
+}
+},
+{
+"id": 6,
+"weight": 7,
+"title": {
+"vi": "Stakeholder Communication and Lifecycle Management",
+"en": "Stakeholder Communication and Lifecycle Management"
+}
+},
+{
+"id": 7,
+"weight": 8,
+"title": {
+"vi": "Developer Productivity and Operational Enablement",
+"en": "Developer Productivity and Operational Enablement"
+}
+}
+],
+"num": 4
+}
+]
+}
