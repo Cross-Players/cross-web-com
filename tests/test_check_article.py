@@ -50,3 +50,21 @@ def test_rejects_wrong_paths_and_slug_mismatch(tmp_path):
     problems = check(["content/vi/articles/ten-file.json", "content/vi/pages/home.json"], content)
     assert any("does not match the file name" in p for p in problems), problems
     assert any("not an article file" in p for p in problems), problems
+
+
+def test_blog_archive_heading_count_does_not_limit_publishing():
+    from app.seo_audit import audit
+
+    for path, locale in (("/blog/", "vi"), ("/en/blog/", "en"),
+                         ("/blog/article/", "vi"), ("/products/test/", "vi")):
+        url = "https://www.crosstechedu.com" + path
+        html = (f'<link rel="canonical" href="{url}">'
+                f'<link rel="alternate" hreflang="{locale}" href="{url}">'
+                '<h1>Blog articles</h1><p>Blog articles</p>'
+                + ''.join(f'<h2>Article {i}</h2>' for i in range(35)))
+        problems = audit(html, url, locale)
+        if path in ("/blog/", "/en/blog/"):
+            assert problems == []
+            assert any("duplicate headings" in p for p in audit(html + '<h2>Article 1</h2>', url, locale))
+        else:
+            assert any("headings on the page" in p for p in problems)

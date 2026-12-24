@@ -1,0 +1,220 @@
+{
+  "slug": "products/tiktok-radar",
+  "translation_key": "tiktok-radar",
+  "meta": {
+    "title": "TikTok Radar – TikTok Shop Affiliate Product Research",
+    "description": "Find TikTok Shop Vietnam affiliate products, assess audience fit, inspect source-backed evidence and plan creator experiments with TikTok Radar.",
+    "breadcrumb": "TikTok Radar",
+    "updated": "2026-12-24",
+    "app": {
+      "type": "WebApplication",
+      "name": "TikTok Radar",
+      "description": "Find TikTok Shop Vietnam affiliate products, assess audience fit, inspect source-backed evidence and plan creator experiments with TikTok Radar.",
+      "url": "https://www.crosstechedu.com/en/products/tiktok-radar/",
+      "category": "BusinessApplication",
+      "operating_system": "Web",
+      "features": [
+        "TikTok Shop product discovery",
+        "Audience fit and evidence",
+        "Conditional growth signals",
+        "Watch and exclude candidates",
+        "Video planning and experiments",
+        "Commission scenario calculator",
+        "Multiple categories and channel profiles",
+        "Permission-based integrations"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "TikTok Radar · Cross Tech Edu",
+        "title": "TikTok Radar: find TikTok Shop affiliate products for your audience",
+        "lead": "A best-selling product is not necessarily the right product for your audience. TikTok Radar is Cross Tech Edu's research workspace for TikTok Shop Vietnam: discover candidates across categories, score audience fit, inspect evidence and plan video experiments.",
+        "sub": "V4.4 is an access-controlled operator pilot. It is not an official TikTok tool and does not guarantee sales or viral videos.",
+        "ctas": [
+          {
+            "label": "Ask about the TikTok Radar pilot",
+            "href": "#contact",
+            "style": "primary"
+          },
+          {
+            "label": "Open dashboard (authorized access)",
+            "href": "https://tiktok-radar.crosstechedu.com/copilot",
+            "style": "secondary",
+            "external": true
+          }
+        ],
+        "rate": {
+          "label": "Availability",
+          "amount": "V4.4 · Pilot",
+          "unit": "Web app · Vietnam",
+          "note": "Public self-service registration and commercial pricing have not been announced. Contact Cross Tech Edu to discuss pilot access."
+        },
+        "stats": [
+          {
+            "value": "Multiple niches",
+            "label": "Separate channel and audience profiles"
+          },
+          {
+            "value": "Source clarity",
+            "label": "Listing, observation date and missing fields"
+          },
+          {
+            "value": "7-day periods",
+            "label": "Compare two periods when data is available"
+          },
+          {
+            "value": "Actual KPIs",
+            "label": "Record clicks, orders and commission from published videos"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "features",
+        "title": "From product research to an affiliate plan",
+        "intro": "Prioritize candidates by channel fit and evidence rather than chasing accumulated sales totals.",
+        "items": [
+          {
+            "title": "TikTok Shop product discovery",
+            "body": "Search candidates by keyword through TikToday and inspect stored public observations. Review listing identity, source, observation date, price and reported sales where available."
+          },
+          {
+            "title": "Audience fit and evidence",
+            "body": "Set a channel profile with audience, topics, price range, categories and goals. Weighted fit scores and evidence coverage are shown separately; neither represents a probability of selling."
+          },
+          {
+            "title": "Conditional growth signals",
+            "body": "Compare the latest reported seven-day period with its preceding seven-day period only when the source provides adequate, comparable data. Lifetime sales are not weekly orders."
+          },
+          {
+            "title": "Watch and exclude candidates",
+            "body": "Save products worth investigating, exclude unsuitable items and inspect source details. Similar listing titles from different sources are not automatically merged."
+          },
+          {
+            "title": "Video planning and experiments",
+            "body": "Draft an original content outline from the channel profile and product evidence. Record actual views, clicks, orders and commission after publication. Radar does not publish videos."
+          },
+          {
+            "title": "Commission scenario calculator",
+            "body": "Model outcomes using assumed views, click and conversion rates, price, commission and returns. Estimates are before costs, not guaranteed earnings."
+          },
+          {
+            "title": "Multiple categories and channel profiles",
+            "body": "Kigo English is the starter profile for parents helping children learn English. Configure other profiles for household goods, beauty, fashion, books, toys or other niches."
+          },
+          {
+            "title": "Permission-based integrations",
+            "body": "TikToday is an independent provider. Official TikTok Shop access depends on creator consent, approval and granted scope. Optional additional APIs or AI require configuration and may incur charges."
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "how-it-works",
+        "title": "How to shortlist products to feature",
+        "intro": "Start with an audience hypothesis, then improve it with real video outcomes.",
+        "steps": [
+          {
+            "title": "Define the audience",
+            "body": "Specify viewers, their needs, video topics, budget and unsuitable products. For Kigo English, prioritize parents supporting vocabulary practice.",
+            "duration": "Channel profile"
+          },
+          {
+            "title": "Research and check listings",
+            "body": "Explore terms such as English flashcards, bilingual books and educational toys. Check sources, prices, seller reviews, quality and actual affiliate terms in TikTok Shop.",
+            "duration": "Research"
+          },
+          {
+            "title": "Test content",
+            "body": "Save a few candidates and make a video demonstrating a real use case. Add the product link only when eligible, disclose affiliate content, and avoid exaggerated claims.",
+            "duration": "Experiment"
+          },
+          {
+            "title": "Measure and refine",
+            "body": "Record comparable views, clicks, orders and commission after publishing. Review click and conversion rates, check returns and decide what to test next.",
+            "duration": "Iteration"
+          }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "faq",
+        "title": "TikTok Radar questions",
+        "items": [
+          {
+            "q": "Is TikTok Radar an official TikTok tool?",
+            "a": "No. Cross Tech Edu develops TikTok Radar independently. TikTok Shop integration depends on approvals, creator authorization and API scope; it does not imply endorsement."
+          },
+          {
+            "q": "Where does the product data come from?",
+            "a": "Radar supports TikToday and source-backed public observations, including Tìm Giá Tốt and Tư Vấn Giá. Information may not be real-time. Unverified fields are left blank."
+          },
+          {
+            "q": "Can it guarantee a viral product?",
+            "a": "No. Fit scores prioritize candidates for testing. A trend signal requires comparable reported sales periods. Content quality, the listing and the market all affect the outcome."
+          },
+          {
+            "q": "Is the tool only for educational creators?",
+            "a": "No. Kigo English is the starter profile; other profiles can cover home goods, books, clothing, accessories, beauty and other niches."
+          },
+          {
+            "q": "Does it automatically tag products or publish videos?",
+            "a": "No. Radar supports research, content planning and measurement. Creators must verify eligibility, tag products and publish on TikTok themselves."
+          },
+          {
+            "q": "How much does it cost and how can I try it?",
+            "a": "It is currently an access-controlled pilot, with no announced public self-service signup or commercial pricing. Contact Cross Tech Edu to discuss access."
+          }
+        ]
+      }
+    },
+    {
+      "type": "channels",
+      "data": {
+        "id": "guide",
+        "title": "Access the tool and learn more",
+        "intro": "Learn how to assess products from audience needs to testing and measurement, using Kigo English as an example.",
+        "items": [
+          {
+            "kicker": "TikTok Radar",
+            "title": "Affiliate research dashboard",
+            "body": "V4.4 requires authorized operator access. If you do not have access, use the contact details below to discuss the pilot.",
+            "url": "https://tiktok-radar.crosstechedu.com/copilot",
+            "host": "tiktok-radar.crosstechedu.com",
+            "cta": "Access the research workspace"
+          }
+        ],
+        "note": {
+          "text": "In-depth guide:",
+          "label": "Read the affiliate product research guide",
+          "href": "/en/blog/how-to-find-tiktok-shop-affiliate-products/"
+        }
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Interested in trying TikTok Radar?",
+        "body": "Tell Cross Tech Edu about your TikTok channel, niche and product research workflow. We can discuss pilot eligibility and how the tool may fit your needs.",
+        "email_label": "Email",
+        "phone_label": "Phone",
+        "zalo_label": "Company Zalo",
+        "zalo_cta": "Message us on Zalo",
+        "zalo_hint": "Scan the QR code with the Zalo app, or tap to open the chat.",
+        "zalo_qr_alt": "Cross Tech Edu Zalo QR code",
+        "office_label": "Office",
+        "office_text": "Hanoi, Vietnam"
+      }
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "slug": "products/tiktok-radar",
+  "translation_key": "tiktok-radar",
+  "meta": {
+    "title": "TikTok Radar – Phân tích sản phẩm affiliate TikTok Shop",
+    "description": "TikTok Radar giúp creator Việt Nam tìm sản phẩm affiliate TikTok Shop, đánh giá độ phù hợp với kênh, kiểm tra dữ liệu và lên kế hoạch video.",
+    "breadcrumb": "TikTok Radar",
+    "updated": "2026-12-24",
+    "app": {
+      "type": "WebApplication",
+      "name": "TikTok Radar",
+      "description": "TikTok Radar giúp creator Việt Nam tìm sản phẩm affiliate TikTok Shop, đánh giá độ phù hợp với kênh, kiểm tra dữ liệu và lên kế hoạch video.",
+      "url": "https://www.crosstechedu.com/products/tiktok-radar/",
+      "category": "BusinessApplication",
+      "operating_system": "Web",
+      "features": [
+        "Khám phá sản phẩm TikTok Shop",
+        "Đánh giá độ phù hợp với khán giả",
+        "Tín hiệu tăng trưởng có điều kiện",
+        "Danh sách theo dõi và loại trừ",
+        "Kịch bản video và thử nghiệm",
+        "Mô phỏng hoa hồng",
+        "Nhiều ngành hàng, nhiều hồ sơ kênh",
+        "Kết nối dữ liệu theo quyền"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "TikTok Radar · Cross Tech Edu",
+        "title": "TikTok Radar: tìm sản phẩm affiliate TikTok Shop phù hợp với kênh",
+        "lead": "Không phải sản phẩm bán chạy nào cũng phù hợp với người xem của bạn. TikTok Radar là công cụ nghiên cứu affiliate TikTok Shop Việt Nam của Cross Tech Edu: tìm ứng viên theo ngành hàng, chấm điểm theo tệp khán giả, kiểm tra nguồn dữ liệu và lên kế hoạch thử nghiệm video.",
+        "sub": "V4.4 đang triển khai dưới hình thức pilot dành cho người vận hành được cấp quyền. Không phải công cụ chính thức của TikTok; không cam kết doanh thu hoặc dự đoán chắc chắn video viral.",
+        "ctas": [
+          {
+            "label": "Liên hệ trải nghiệm TikTok Radar",
+            "href": "#contact",
+            "style": "primary"
+          },
+          {
+            "label": "Mở dashboard (cần quyền)",
+            "href": "https://tiktok-radar.crosstechedu.com/copilot",
+            "style": "secondary",
+            "external": true
+          }
+        ],
+        "rate": {
+          "label": "Trạng thái",
+          "amount": "V4.4 · Pilot",
+          "unit": "Web app · Việt Nam",
+          "note": "Đăng ký dùng thử công khai và giá thương mại chưa được công bố. Liên hệ Cross Tech Edu nếu muốn tìm hiểu hoặc tham gia pilot."
+        },
+        "stats": [
+          {
+            "value": "Nhiều ngành",
+            "label": "Hồ sơ riêng theo tệp khách của từng kênh"
+          },
+          {
+            "value": "Nguồn rõ ràng",
+            "label": "Listing, ngày quan sát và dữ liệu còn thiếu"
+          },
+          {
+            "value": "7 ngày",
+            "label": "So sánh hai kỳ khi nguồn cung cấp đủ số liệu"
+          },
+          {
+            "value": "KPI thực tế",
+            "label": "Đo click, đơn và hoa hồng từ video đã đăng"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "features",
+        "title": "Từ nghiên cứu sản phẩm đến kế hoạch affiliate",
+        "intro": "TikTok Radar giúp người sáng tạo ra quyết định dựa trên độ phù hợp với kênh và bằng chứng, thay vì chạy theo tổng lượt bán.",
+        "items": [
+          {
+            "title": "Khám phá sản phẩm TikTok Shop",
+            "body": "Tìm ứng viên theo từ khóa qua nguồn TikToday và quan sát công khai đã lưu. Xem từng listing, nguồn, thời điểm lấy dữ liệu, giá và lượng bán được báo cáo nếu có."
+          },
+          {
+            "title": "Đánh giá độ phù hợp với khán giả",
+            "body": "Tạo hồ sơ theo chủ đề, tệp người xem, khoảng giá, danh mục và mục tiêu. Xếp hạng có trọng số; độ phủ bằng chứng tách khỏi điểm phù hợp. Không phải xác suất bán được hàng."
+          },
+          {
+            "title": "Tín hiệu tăng trưởng có điều kiện",
+            "body": "Chỉ so sánh kỳ 7 ngày gần nhất với kỳ 7 ngày trước khi có số liệu đúng kỳ và đủ điều kiện. Tổng lượt đã bán không được dùng thay cho số đơn theo tuần."
+          },
+          {
+            "title": "Danh sách theo dõi và loại trừ",
+            "body": "Lưu các sản phẩm đáng kiểm tra, loại các ứng viên không hợp kênh và xem lại thông tin nguồn. Mỗi nguồn được lưu riêng, không gộp listing chỉ vì tên tương tự."
+          },
+          {
+            "title": "Kịch bản video và thử nghiệm",
+            "body": "Lập mẫu video theo hồ sơ kênh, từ hook đến hoạt động minh họa và lời kêu gọi phù hợp. Ghi lượt xem, click, đơn, hoa hồng thực tế sau khi đăng; không tự đăng video."
+          },
+          {
+            "title": "Mô phỏng hoa hồng",
+            "body": "Tính kịch bản dựa trên lượt xem, CTR, CVR, giá, hoa hồng và tỷ lệ hoàn/hủy do bạn nhập hoặc được nguồn xác nhận. Đây là ước tính trước chi phí, không phải dự báo."
+          },
+          {
+            "title": "Nhiều ngành hàng, nhiều hồ sơ kênh",
+            "body": "Kigo English là hồ sơ mẫu cho nhóm phụ huynh có trẻ học ngoại ngữ. Có thể thiết lập hồ sơ cho làm đẹp, gia dụng, thời trang, sách, đồ chơi hay các ngách khác."
+          },
+          {
+            "title": "Kết nối dữ liệu theo quyền",
+            "body": "TikToday là nguồn độc lập; tích hợp TikTok Shop qua quyền creator và phạm vi được cấp. Các nguồn API bổ sung hoặc AI chỉ hoạt động khi được cấu hình và có thể phát sinh phí."
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "how-it-works",
+        "title": "Cách dùng TikTok Radar để chọn sản phẩm gắn giỏ",
+        "intro": "Bắt đầu bằng một giả thuyết về khách hàng rồi kiểm tra bằng kết quả video thật.",
+        "steps": [
+          {
+            "title": "Xác định khán giả",
+            "body": "Ghi lại nhóm người xem, nhu cầu, chủ đề video, ngân sách mua và mặt hàng muốn tránh. Với Kigo English, ưu tiên phụ huynh đang hỗ trợ con học từ vựng.",
+            "duration": "Thiết lập hồ sơ"
+          },
+          {
+            "title": "Tìm và kiểm tra listing",
+            "body": "Chọn từ khóa như flashcard tiếng Anh, sách song ngữ hoặc đồ chơi giáo dục. Đối chiếu nguồn, giá, đánh giá shop, chất lượng sản phẩm, hoa hồng thực tế và điều kiện affiliate trong TikTok Shop.",
+            "duration": "Nghiên cứu"
+          },
+          {
+            "title": "Thử nghiệm nội dung",
+            "body": "Lưu một số ứng viên; xây video ứng dụng sản phẩm vào bài học thực sự. Gắn giỏ khi đủ quyền và điều kiện, công khai nội dung tiếp thị liên kết. Không dùng lời hứa quá mức.",
+            "duration": "Thử video"
+          },
+          {
+            "title": "Đo lường và điều chỉnh",
+            "body": "Nhập view, click, đơn và hoa hồng cùng kỳ sau khi video chạy. So sánh tỷ lệ click và chuyển đổi, kiểm tra hoàn/hủy rồi quyết định nên thử thêm hay dừng.",
+            "duration": "Tối ưu"
+          }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "faq",
+        "title": "Câu hỏi về TikTok Radar",
+        "items": [
+          {
+            "q": "TikTok Radar có phải công cụ chính thức của TikTok không?",
+            "a": "Không. TikTok Radar do Cross Tech Edu phát triển độc lập. Việc kết nối TikTok Shop phụ thuộc phê duyệt, quyền creator và phạm vi API; không hàm ý được TikTok chứng thực."
+          },
+          {
+            "q": "Dữ liệu sản phẩm lấy từ đâu?",
+            "a": "Radar hỗ trợ nguồn TikToday và lưu quan sát công khai có nguồn, như Tìm Giá Tốt hoặc Tư Vấn Giá. Chỉ số có thể chưa cập nhật theo thời gian thực. Trường thiếu bằng chứng sẽ để trống."
+          },
+          {
+            "q": "Có tìm được sản phẩm viral chắc chắn không?",
+            "a": "Không. Điểm phù hợp giúp ưu tiên ứng viên để nghiên cứu và thử nghiệm; tín hiệu trend cần đủ dữ liệu hai kỳ. Sức bán còn phụ thuộc nội dung, chất lượng listing và thị trường."
+          },
+          {
+            "q": "Chỉ dành cho kênh trẻ em hay dùng được nhiều ngành?",
+            "a": "Radar dùng Kigo English làm hồ sơ khởi đầu. Bạn có thể cấu hình các hồ sơ kênh khác, chẳng hạn gia dụng, sách, thời trang, phụ kiện hay làm đẹp."
+          },
+          {
+            "q": "Có tự gắn giỏ hàng hoặc đăng video không?",
+            "a": "Không. Radar hỗ trợ nghiên cứu, lập kế hoạch và theo dõi kết quả. Creator cần tự kiểm tra điều kiện affiliate, chọn listing, gắn giỏ và đăng nội dung trên TikTok."
+          },
+          {
+            "q": "TikTok Radar giá bao nhiêu và làm sao dùng thử?",
+            "a": "Hiện là pilot yêu cầu quyền truy cập, chưa công bố giá hoặc đăng ký tự phục vụ. Liên hệ Cross Tech Edu để trao đổi về nhu cầu và trải nghiệm."
+          }
+        ]
+      }
+    },
+    {
+      "type": "channels",
+      "data": {
+        "id": "guide",
+        "title": "Truy cập công cụ và đọc thêm",
+        "intro": "Tìm hiểu cách đánh giá sản phẩm từ nhu cầu khán giả đến thử nghiệm và đo lường, với ví dụ từ Kigo English.",
+        "items": [
+          {
+            "kicker": "TikTok Radar",
+            "title": "Dashboard nghiên cứu affiliate",
+            "body": "Phiên bản V4.4 dành cho người vận hành đã được cấp quyền. Nếu chưa có quyền, dùng thông tin liên hệ bên dưới để trao đổi về pilot.",
+            "url": "https://tiktok-radar.crosstechedu.com/copilot",
+            "host": "tiktok-radar.crosstechedu.com",
+            "cta": "Truy cập công cụ nghiên cứu"
+          }
+        ],
+        "note": {
+          "text": "Bài viết chuyên sâu:",
+          "label": "Đọc hướng dẫn chọn sản phẩm affiliate",
+          "href": "/blog/cach-tim-san-pham-affiliate-tiktok-shop/"
+        }
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Muốn trải nghiệm TikTok Radar?",
+        "body": "Trao đổi với Cross Tech Edu về kênh TikTok, ngách sản phẩm và cách bạn đang nghiên cứu affiliate. Chúng tôi sẽ xác nhận khả năng tham gia pilot và hướng dẫn sử dụng phù hợp.",
+        "email_label": "Email",
+        "phone_label": "Điện thoại",
+        "zalo_label": "Zalo công ty",
+        "zalo_cta": "Nhắn tin qua Zalo",
+        "zalo_hint": "Quét mã QR bằng ứng dụng Zalo, hoặc bấm để mở cuộc trò chuyện.",
+        "zalo_qr_alt": "Mã QR Zalo của Cross Tech Edu",
+        "office_label": "Văn phòng",
+        "office_text": "Hà Nội, Việt Nam"
+      }
+    }
+  ]
+}
