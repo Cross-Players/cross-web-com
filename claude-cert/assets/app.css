@@ -285,4 +285,5 @@ details.acc>div{padding-bottom:16px}
 @media print{.topbar,.foot,.quiz-actions,.toc{display:none}.card{box-shadow:none}}
 
 .gbtn{min-height:44px;display:flex;align-items:center;justify-content:center;width:100%;}
-.gbtn iframe{margin:0 auto!important;}
+.gbtn iframe{margin:0 auto!important;color-scheme:light;background:transparent!important;}
+.gbtn{color-scheme:light;}
