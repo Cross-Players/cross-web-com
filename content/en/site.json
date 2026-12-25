@@ -35,6 +35,7 @@
     "cta_title": "Need a tool built for your business?",
     "cta_body": "Cross Tech Edu builds websites, apps and AI integrations for small and medium businesses. Free 30-minute consultation.",
     "cta_label": "Book a call",
+    "related": "Related articles",
     "back": "All articles",
     "more": "Read more articles"
   },
@@ -45,9 +46,11 @@
       {
         "title": "Services",
         "links": [
-          {"label": "Web & mobile", "href": "#services"},
+          {"label": "Web & mobile outsourcing", "href": "/en/outsourcing-web-mobile-small-business-hanoi/"},
           {"label": "Dedicated team", "href": "#services"},
-          {"label": "Maintenance & support", "href": "#services"}
+          {"label": "Maintenance & support", "href": "#services"},
+          {"label": "Outsourcing prices", "href": "/en/pricing-sme/"},
+          {"label": "Vietnam outsourcing guide", "href": "/en/blog/software-outsourcing-vietnam-guide/"}
         ]
       },
       {
@@ -58,6 +61,7 @@
           {"label": "Kigo English app", "href": "/en/products/kigo-english/"},
           {"label": "FamHub app", "href": "/products/fam-hub/"},
           {"label": "Our clients", "href": "#clients"},
+          {"label": "Team and clients", "href": "/en/about-us/"},
           {"label": "About Cross Tech Edu", "href": "https://www.crosstechedu.site/about"},
           {"label": "Request a quote", "href": "#contact"}
         ]

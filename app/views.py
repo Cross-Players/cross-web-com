@@ -114,6 +114,9 @@ def _render_article(locale: str, slug: str) -> str:
         meta=meta,
         og_type="article",
         article=article,
+        related=[
+            (a, seo.blog_path(locale, default, a.slug)) for a in repo.related_articles(article)
+        ],
         blog_home=seo.blog_path(locale, default),
         jsonld=seo.article_jsonld(site, article, cfg["SITE_URL"], ctx["canonical"], blog_url, image_url),
         **ctx,

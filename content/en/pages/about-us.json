@@ -2,9 +2,9 @@
   "slug": "about-us",
   "translation_key": "about-us",
   "meta": {
-    "title": "About Cross Tech Edu — E-E-A-T, Team, Clients in Hanoi",
-    "description": "Cross Tech Edu is a Hanoi-based software outsourcing company: web, mobile, backend, cloud and AI. E-E-A-T: real experience, specialist team, real clients.",
-    "updated": "2026-11-05",
+    "title": "About Cross Tech Edu: Software Team in Hanoi, Vietnam",
+    "description": "Meet Cross Tech Edu, a Hanoi software outsourcing company building web, mobile, backend, cloud and AI products for clients in Vietnam, Japan and Korea.",
+    "updated": "2026-12-26",
     "og_image": "img/og-image-en.png"
   },
   "body": "# About Cross Tech Edu — your engineering team in Vietnam\n\nCross Tech Edu is a software outsourcing company based in Hanoi, Vietnam, delivering web, mobile app, backend, cloud and AI development for clients in Japan, Korea and Europe. Your engineering team, based in Vietnam — two-week sprints, 12-month code warranty.\n\n## E-E-A-T: experience, expertise, authoritativeness, trustworthiness\n- **Experience:** Built products for Vingroup (VinWonders), GMO ReTech (GMO賃貸DX), Zuellig Pharma (EZ Rx) and many small businesses across Vietnam and Japan.\n- **Expertise:** Next.js, React, Laravel, Flutter, React Native, Node, Go, .NET, PostgreSQL, AWS, GCP, Docker, Kubernetes, LLM integration and RAG.\n- **Authoritativeness:** Long-term technology partners Twendee Soft, JVB Corp, ITED, VFast Soft and Bfast VN work with our engineering team.\n- **Trustworthiness:** 12-month code warranty after handover, 4-hour response SLA, contracts with no minimum term, cancel with 15 days' notice.\n\n## Pricing at a glance\nDedicated developers from 300 USD per developer per month. Fixed-price projects from 39 USD. Detailed quote within 48 hours.\n\n## CTA\nBook a free 30-minute consultation or request a detailed quote within 48 hours.\n\n## Internal links\n[See pricing](/en/pricing-sme/) · [Web & mobile outsourcing](/en/outsourcing-web-mobile-small-business-hanoi/) · [Book a 30-minute call](#contact) · [Blog](/en/blog/)\n",
@@ -15,7 +15,7 @@
         "kicker": "Company introduction · Hanoi, Vietnam",
         "title": "About Cross Tech Edu — your engineering team in Vietnam",
         "lead": "Cross Tech Edu is a software outsourcing company based in Hanoi, Vietnam, delivering web, mobile app, backend, cloud and AI development for clients in Japan, Korea and Europe. Your engineering team, based in Vietnam — two-week sprints, 12-month code warranty.",
-        "sub": "About Cross Tech Edu — E-E-A-T: real experience, specialist team, real clients and partners, and a 12-month code warranty.",
+        "sub": "About Cross Tech Edu: real experience, specialist team, real clients and partners, and a 12-month code warranty.",
         "sub_lang": "en",
         "ctas": [
           {"label": "See pricing", "href": "/en/pricing-sme/", "style": "primary"},
@@ -40,7 +40,7 @@
       "data": {
         "id": "advantages",
         "kicker": "Why choose us",
-        "title": "E-E-A-T: experience, expertise, authoritativeness, trustworthiness",
+        "title": "Experience, a fixed team and clear terms",
         "intro": "Cross Tech Edu builds credibility through real clients and technology partners across Vietnam, Japan and Korea.",
         "items": [
           {"title": "Real experience", "body": "Built products for Vingroup, GMO ReTech, Zuellig Pharma and many SMEs across Vietnam and Japan."},

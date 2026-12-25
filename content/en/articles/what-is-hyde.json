@@ -1,10 +1,10 @@
 {
   "slug": "what-is-hyde",
   "translation_key": "hyde-rag",
-  "title": "What is HyDE? Hypothetical documents for better retrieval",
-  "description": "What is HyDE? How an LLM-written hypothetical document improves retrieval in RAG: the mechanism, the pipeline, parameters, and how to measure the gain.",
+  "title": "HyDE in RAG: how hypothetical documents improve search",
+  "description": "What HyDE is in RAG: an LLM writes a hypothetical document, and its embedding finds the real one. How it works, when it helps, when it hurts, with code.",
   "published": "2026-10-21",
-  "updated": "2026-10-21",
+  "updated": "2026-12-26",
   "author": "Cross Tech Edu",
   "cover": "img/articles/rag-hyde.jpg",
   "cover_alt": "Illustration of RAG + HyDE: a person works with PDF documents on a laptop showing RAG + HyDE and a source list.",

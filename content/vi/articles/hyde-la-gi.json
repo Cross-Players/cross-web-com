@@ -1,10 +1,10 @@
 {
   "slug": "hyde-la-gi",
   "translation_key": "hyde-rag",
-  "title": "HyDE là gì? Tìm tài liệu thật bằng tài liệu giả định",
-  "description": "HyDE là gì? Cách LLM viết tài liệu giả định để tìm tài liệu thật: cơ chế, pipeline, tham số, cách đo hiệu quả và lúc nào nên bật cho cửa hàng bán lẻ ngay.",
+  "title": "HyDE là gì? Kỹ thuật HyDE trong RAG, ví dụ và code",
+  "description": "HyDE là gì? LLM viết một tài liệu giả định, hệ thống dùng nó để tìm tài liệu thật. Có ví dụ từng bước, code mẫu, khi nào nên dùng và khi nào không.",
   "published": "2026-10-21",
-  "updated": "2026-10-21",
+  "updated": "2026-12-26",
   "author": "Cross Tech Edu",
   "cover": "img/articles/rag-hyde.jpg",
   "cover_alt": "Minh họa RAG + HyDE: người dùng làm việc với tài liệu PDF trên máy tính, màn hình hiển thị RAG + HyDE và danh sách nguồn.",

@@ -93,6 +93,9 @@ class ContentRepository(Protocol):
     def get_article(self, locale: str, slug: str) -> Article | None:
         """A single article, or None when it does not exist in that locale."""
 
+    def related_articles(self, article: Article, limit: int = 4) -> list[Article]:
+        """Articles to link to from ``article``, closest topic first."""
+
 
 class JsonFileRepository:
     """Reads ``content/site.json``, ``content/<locale>/site.json`` and
@@ -141,6 +144,34 @@ class JsonFileRepository:
 
     def get_article(self, locale: str, slug: str) -> Article | None:
         return next((a for a in self.list_articles(locale) if a.slug == slug), None)
+
+    def _topic_groups(self, locale: str) -> list[list[Article]]:
+        """Articles grouped by ``content/topics.json`` (topic -> translation keys).
+        Articles that are not listed there form the last group."""
+        path = self.root / "topics.json"
+        topics = self._load(path) if path.exists() else {}
+        by_key = {a.translation_key: a for a in self.list_articles(locale)}
+        groups = [[by_key.pop(k) for k in keys if k in by_key] for keys in topics.values()]
+        groups.append(list(by_key.values()))
+        return [g for g in groups if g]
+
+    def related_articles(self, article: Article, limit: int = 4) -> list[Article]:
+        # Walk the article's own topic as a ring, starting after the article, so
+        # every article is also linked *from* its neighbours and none is an orphan.
+        # Small topics are topped up from the topics that follow in topics.json.
+        groups = self._topic_groups(article.locale)
+        at = next(
+            (i for i, g in enumerate(groups) if any(a.slug == article.slug for a in g)), None
+        )
+        if at is None:
+            return []
+        own = groups[at]
+        pos = next(i for i, a in enumerate(own) if a.slug == article.slug)
+        ordered = own[pos + 1:] + own[:pos]
+        for group in groups[at + 1:] + groups[:at]:
+            ordered += group
+        # Links already in the body would only repeat themselves.
+        return [a for a in ordered if f"/blog/{a.slug}/" not in article.body][:limit]
 
     @staticmethod
     def _to_article(locale: str, raw: dict[str, Any]) -> Article:

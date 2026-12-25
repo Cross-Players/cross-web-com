@@ -609,7 +609,7 @@ html.dark .logo-card:hover { background: #ffffff; }
   border-radius: var(--radius-xl); background: var(--color-surface);
   border: var(--rule); box-shadow: var(--shadow-md);
 }
-.article__head, .prose, .article__cta { max-width: 46rem; margin-inline: auto; }
+.article__head, .prose, .article__related, .article__cta { max-width: 46rem; margin-inline: auto; }
 .article__head { margin-bottom: 32px; }
 .article__crumbs { margin: 0 0 18px; }
 .article__crumbs a { text-decoration: none; }
@@ -643,6 +643,12 @@ html.dark .logo-card:hover { background: #ffffff; }
 .prose th { font-family: var(--font-heading); font-weight: 800; border-bottom: 2px solid var(--color-divider); }
 .prose hr { border: 0; height: 1px; background: var(--color-divider); margin: 2em 0; }
 .prose img { height: auto; border-radius: var(--radius-md); }
+
+.article__related { margin-top: 48px; padding-top: 18px; border-top: var(--rule); }
+.article__related-title { font-family: var(--font-heading); font-weight: 800; font-size: 21px; margin: 0 0 12px; }
+.article__related ul { margin: 0; padding-left: 1.4em; }
+.article__related li + li { margin-top: 0.45em; }
+.article__related li::marker { color: var(--color-accent); }
 
 .article__cta {
   margin-top: 48px; padding: 28px; border-radius: var(--radius-lg);

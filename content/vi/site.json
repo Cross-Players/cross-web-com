@@ -35,6 +35,7 @@
     "cta_title": "Cần một công cụ riêng cho doanh nghiệp của bạn?",
     "cta_body": "Cross Tech Edu làm web, app và tích hợp AI cho doanh nghiệp vừa và nhỏ. Tư vấn 30 phút miễn phí.",
     "cta_label": "Đặt lịch tư vấn",
+    "related": "Bài viết liên quan",
     "back": "Tất cả bài viết",
     "more": "Đọc bài viết khác"
   },
@@ -45,9 +46,10 @@
       {
         "title": "Dịch vụ",
         "links": [
-          {"label": "Web & mobile", "href": "#services"},
+          {"label": "Outsourcing web & mobile", "href": "/dich-vu-outsourcing-web-mobile/"},
           {"label": "Dedicated team", "href": "#services"},
-          {"label": "Bảo trì & hỗ trợ", "href": "#services"}
+          {"label": "Bảo trì & hỗ trợ", "href": "#services"},
+          {"label": "Bảng giá outsourcing", "href": "/bang-gia/"}
         ]
       },
       {
@@ -60,6 +62,7 @@
           {"label": "Ứng dụng ôn thi GPLX", "href": "/products/gplx/"},
           {"label": "Ứng dụng Kigo", "href": "/products/kigo/"},
           {"label": "Khách hàng của chúng tôi", "href": "#clients"},
+          {"label": "Đội ngũ và khách hàng", "href": "/ve-chung-toi/"},
           {"label": "Giới thiệu Cross Tech Edu", "href": "https://www.crosstechedu.site/about"},
           {"label": "Liên hệ báo giá", "href": "#contact"}
         ]

@@ -1,10 +1,10 @@
 {
   "slug": "dense-vs-sparse-retrieval",
   "translation_key": "dense-vs-sparse-retrieval",
-  "title": "Dense vs sparse retrieval: how they differ in RAG for shops",
-  "description": "How dense and sparse retrieval differ in RAG: BM25 versus vector search, hybrid fusion with RRF, the metrics to track, and notes for Vietnamese content.",
+  "title": "Dense vs sparse retrieval in RAG: BM25, vectors or both?",
+  "description": "Dense vs sparse retrieval compared for RAG: how BM25 and embeddings work, where each one fails, when to combine them with RRF, and how to measure it.",
   "published": "2026-10-22",
-  "updated": "2026-10-22",
+  "updated": "2026-12-26",
   "author": "Cross Tech Edu",
   "cover": "img/articles/dense-sparse-retrieval.jpg",
   "cover_alt": "Flat diagram comparing the sparse and dense retrieval paths in a RAG pipeline",

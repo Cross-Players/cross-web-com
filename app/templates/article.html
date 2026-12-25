@@ -36,6 +36,17 @@
     {{ article.body|markdown }}
   </div>
 
+  {% if related %}
+  <nav class="article__related" aria-label="{{ site.blog.related }}">
+    <p class="article__related-title">{{ site.blog.related }}</p>
+    <ul>
+      {% for item, href in related %}
+      <li><a href="{{ href }}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
   <aside class="article__cta" aria-label="{{ site.blog.cta_title }}">
     <p class="article__cta-title">{{ site.blog.cta_title }}</p>
     <p class="text-muted">{{ site.blog.cta_body }}</p>

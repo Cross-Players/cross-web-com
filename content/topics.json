@@ -1,0 +1,62 @@
+{
+  "outsourcing": [
+    "vietnam-outsourcing-guide",
+    "vietnam-fintech-development",
+    "vietnam-testing-outsourcing"
+  ],
+  "law": [
+    "pdpa-consent",
+    "vietnam-ai-law-small-business",
+    "e-invoice-cash-register",
+    "year-end-tax-2026-small-business",
+    "child-safety-abduction"
+  ],
+  "rag": [
+    "rag-basics",
+    "rag-guide-small-business",
+    "chunking-rag",
+    "dense-vs-sparse-retrieval",
+    "hyde-rag",
+    "cross-encoder-rerank",
+    "ml-to-rag-ladder"
+  ],
+  "chatbot": [
+    "chatbot-ai-smb",
+    "chatbot-decay",
+    "ai-hallucination",
+    "ai-agent-smb",
+    "zalo-oa-chatbot"
+  ],
+  "tools": [
+    "free-ai-tools",
+    "chatgpt-guide",
+    "google-gemini-guide",
+    "copilot-guide",
+    "notebooklm-guide",
+    "canva-guide",
+    "facefind-intro"
+  ],
+  "video": [
+    "capcut-guide",
+    "ai-video-guide",
+    "automated-video-guide",
+    "claude-code-video-guide"
+  ],
+  "affiliate": [
+    "tiktok-shop-affiliate-product-research",
+    "affiliate-niche-research",
+    "tiktok-affiliate-commission",
+    "tiktok-shop-analytics-tools-vietnam",
+    "radar-vs-kalodata-fastmoss",
+    "kigo-english-affiliate-playbook"
+  ],
+  "kids": [
+    "tieng-anh-cho-be-bat-dau-tu-dau",
+    "app-hoc-tieng-anh-cho-be",
+    "tet-2027-nam-con-gi-day-be-noi-goat",
+    "con-giap-thu-tu-la-meo-hay-tho",
+    "goi-banh-chung-cung-con-wash-leaf-square",
+    "chon-gao-nep-goi-banh-chung-day-be-white-round",
+    "vi-sao-banh-chung-vuong-banh-giay-tron"
+  ]
+}
