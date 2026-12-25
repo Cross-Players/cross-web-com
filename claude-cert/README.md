@@ -22,7 +22,7 @@ environment variables exist; without them the site works as before (no gate, no 
 | Feature | Needs |
 |---|---|
 | Visit counter (footer) | Upstash Redis: `KV_REST_API_URL` + `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) |
-| Email sign-in gate + progress sync | Redis above + `BREVO_API_KEY` (sender `BREVO_SENDER_EMAIL`, default contact@crosstechedu.com, must be a verified Brevo sender) |
+| Email sign-in gate + progress sync | Redis above. Without Brevo it is email-only (no code). Add `BREVO_API_KEY` (sender `BREVO_SENDER_EMAIL`, default contact@crosstechedu.com, verified in Brevo) to switch to 6-digit email codes |
 | Marketing list | optional `BREVO_LIST_ID`: users who tick the consent box are added to that Brevo list |
 | Email export | `CC_ADMIN_KEY`; `curl -H "x-admin-key: …" "https://www.crosstechedu.com/api/cc/?a=export"` (consented emails; `&list=all` for every sign-in) |
 

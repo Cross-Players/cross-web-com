@@ -186,6 +186,8 @@
     visits: ['lượt ghé thăm', 'visits'],
     gateTitle: ['Đăng nhập để bắt đầu học', 'Sign in to start studying'],
     gateLead: ['Đăng nhập bằng email để lưu tiến độ học và học tiếp trên mọi thiết bị. Không cần mật khẩu: mình gửi mã 6 số vào email của bạn.', 'Sign in with your email to save your progress and continue on any device. No password: we email you a 6-digit code.'],
+    gateLeadEmail: ['Nhập email để lưu tiến độ học và học tiếp trên mọi thiết bị. Không cần mật khẩu.', 'Enter your email to save your progress and continue on any device. No password needed.'],
+    continueBtn: ['Vào học', 'Start studying'],
     email: ['Email', 'Email'],
     emailPh: ['ban@vidu.com', 'you@example.com'],
     consent: ['Tôi đồng ý nhận email về tài liệu ôn thi, khoá học và ưu đãi từ Cross Tech Edu. Có thể huỷ bất cứ lúc nào.', 'I agree to receive emails about study material, courses and offers from Cross Tech Edu. You can unsubscribe at any time.'],
@@ -228,7 +230,7 @@
 
   // ---------- backend (visits, sign-in, sync) ----------
   var API = '/api/cc/';
-  var cfg = { counter: false, auth: false };
+  var cfg = { counter: false, auth: false, mode: 'email' };
   var acct = LS.get('cc.account', null); // {token, email, marketing, syncedAt}
   function api(action, opts) {
     opts = opts || {};
@@ -1051,12 +1053,12 @@
     current.rerender = viewGate;
     var h = '<div class="gate"><div class="card gate-card stack">';
     h += '<div class="logo big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
-    h += '<h1>' + esc(u('gateTitle')) + '</h1><p class="t2">' + esc(u('gateLead')) + '</p>';
+    h += '<h1>' + esc(u('gateTitle')) + '</h1><p class="t2">' + esc(u(cfg.mode === 'email' ? 'gateLeadEmail' : 'gateLead')) + '</p>';
     if (st.step === 'email') {
       h += '<form id="gEmail" class="stack" novalidate><div class="field"><label for="gE">' + esc(u('email')) + '</label><input type="email" id="gE" autocomplete="email" inputmode="email" required placeholder="' + esc(u('emailPh')) + '" value="' + esc(st.email) + '"></div>';
       h += '<label class="switch small consent"><input type="checkbox" id="gC"' + (st.consent ? ' checked' : '') + '> <span>' + esc(u('consent')) + '</span></label>';
       if (st.err) h += '<p class="gate-err" role="alert">' + esc(st.err) + '</p>';
-      h += '<button class="btn primary" type="submit"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? '<span class="spinner sm"></span>' : '') + esc(u('sendCode')) + '</button>';
+      h += '<button class="btn primary" type="submit"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? '<span class="spinner sm"></span>' : '') + esc(u(cfg.mode === 'email' ? 'continueBtn' : 'sendCode')) + '</button>';
       h += '<p class="tiny muted">' + esc(u('privacy')) + '</p></form>';
     } else {
       h += '<p class="gate-info">' + esc(u('codeSent', { e: st.email })) + '</p>';
@@ -1082,6 +1084,20 @@
         var k = document.getElementById('gK'); if (k) k.focus();
       }, function () { st.busy = false; st.err = u('errServer'); viewGate(); });
     }
+    function done(j) {
+      acct = { token: j.token, email: j.email, marketing: !!j.marketing, syncedAt: 0 }; LS.set('cc.account', acct);
+      viewGate.st = null; clearInterval(viewGate.ti);
+      pullProgress().then(function () { toast(u('welcome')); route(); }, route);
+    }
+    function login(email) {
+      st.busy = true; st.err = ''; viewGate();
+      api('login', { method: 'POST', body: { email: email, consent: st.consent, lang: lang() } }).then(function (j) {
+        st.busy = false;
+        if (j.token) return done(j);
+        if (j.error === 'code_required') { cfg.mode = 'code'; return start(email); }
+        st.err = errText(j); viewGate();
+      }, function () { st.busy = false; st.err = u('errServer'); viewGate(); });
+    }
     function tickResend() { clearInterval(viewGate.ti); viewGate.ti = setInterval(function () { var b = document.getElementById('gResend'); if (!b) return clearInterval(viewGate.ti); var left = Math.max(0, Math.ceil((st.until - Date.now()) / 1000)); b.disabled = !!left; b.textContent = left ? u('resendIn', { n: left }) : u('resend'); if (!left) clearInterval(viewGate.ti); }, 1000); }
     var fe = document.getElementById('gEmail');
     if (fe) {
@@ -1090,6 +1106,7 @@
         ev.preventDefault();
         var email = document.getElementById('gE').value.trim().toLowerCase(); st.email = email;
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.err = u('errBadEmail'); return viewGate(); }
+        if (cfg.mode === 'email') return login(email);
         start(email);
       };
       setTimeout(function () { var i = document.getElementById('gE'); if (i && !i.value) i.focus(); }, 30);
@@ -1119,7 +1136,7 @@
 
   // ---------- boot ----------
   applyChrome();
-  api('config', { timeout: 4000 }).then(function (c) { cfg.counter = !!c.counter; cfg.auth = !!c.auth; }, function () {}).then(function () {
+  api('config', { timeout: 4000 }).then(function (c) { cfg.counter = !!c.counter; cfg.auth = !!c.auth; cfg.mode = c.mode || 'code'; }, function () {}).then(function () {
     if (cfg.counter) countVisit();
     if (cfg.auth && acct && acct.token) return pullProgress().then(route, route);
     route();

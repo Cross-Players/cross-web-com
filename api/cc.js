@@ -1,6 +1,6 @@
 // Claude Cert Prep backend (served at /api/cc/?a=...).
 // Storage: Upstash Redis REST (env KV_REST_API_URL + KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN).
-// Email codes + marketing list: Brevo (env BREVO_API_KEY, optional BREVO_SENDER_EMAIL, BREVO_SENDER_NAME, BREVO_LIST_ID).
+// Email codes + marketing list: Brevo (optional; without it sign-in is email-only, no code) (env BREVO_API_KEY, optional BREVO_SENDER_EMAIL, BREVO_SENDER_NAME, BREVO_LIST_ID).
 // Admin export of consented emails: env CC_ADMIN_KEY, GET ?a=export with header x-admin-key.
 // Every feature turns itself on only when its env vars exist, so the static site keeps working without them.
 'use strict';
@@ -19,7 +19,8 @@ const SESSION_DAYS = 180;
 const MAX_PROGRESS = 400 * 1024;
 
 const hasRedis = () => !!(R_URL && R_TOKEN);
-const hasAuth = () => hasRedis() && !!BREVO_KEY;
+const hasAuth = () => hasRedis();
+const authMode = () => (BREVO_KEY ? 'code' : 'email'); // 'email' = email-only sign-in (no code) until Brevo is configured
 
 async function redis(cmd) {
   const r = await fetch(R_URL, { method: 'POST', headers: { Authorization: 'Bearer ' + R_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify(cmd) });
@@ -69,10 +70,29 @@ async function brevo(path, payload) {
   return r.status === 204 ? {} : r.json().catch(() => ({}));
 }
 
+async function createSession(email, consent, lang) {
+  const token = crypto.randomBytes(32).toString('base64url');
+  const now = new Date().toISOString();
+  const ukey = P + 'user:' + email;
+  const prev = JSON.parse((await redis(['GET', ukey])) || 'null');
+  const user = Object.assign({ email, createdAt: now }, prev || {}, { lastLogin: now, lang });
+  if (consent) { user.marketing = true; user.consentAt = now; }
+  await pipeline([
+    ['SET', P + 'sess:' + h(token), email, 'EX', String(SESSION_DAYS * 86400)],
+    ['SET', ukey, JSON.stringify(user)],
+    ['SADD', P + 'emails', email],
+    ...(user.marketing ? [['SADD', P + 'marketing', email]] : [])
+  ]);
+  if (consent && LIST_ID && BREVO_KEY) {
+    try { await brevo('/contacts', { email, listIds: [LIST_ID], updateEnabled: true, attributes: { SOURCE: 'claude-cert-prep' } }); } catch (e) { console.error(e.message); }
+  }
+  return { token, email, marketing: !!user.marketing };
+}
+
 module.exports = async function handler(req, res) {
   const a = String((req.query && req.query.a) || new URL(req.url, 'http://x').searchParams.get('a') || '');
   try {
-    if (a === 'config') return send(res, 200, { counter: hasRedis(), auth: hasAuth() });
+    if (a === 'config') return send(res, 200, { counter: hasRedis(), auth: hasAuth(), mode: authMode() });
 
     if (!hasRedis()) return send(res, 503, { error: 'not_configured' });
 
@@ -92,7 +112,7 @@ module.exports = async function handler(req, res) {
     if (a === 'visits') return send(res, 200, { visits: parseInt(await redis(['GET', P + 'visits']) || '0', 10) });
 
     if (a === 'start' && req.method === 'POST') {
-      if (!hasAuth()) return send(res, 503, { error: 'auth_not_configured' });
+      if (authMode() !== 'code') return send(res, 400, { error: 'email_mode' });
       const b = await body(req);
       const email = normEmail(b.email);
       if (!validEmail(email)) return send(res, 400, { error: 'bad_email' });
@@ -110,8 +130,18 @@ module.exports = async function handler(req, res) {
       return send(res, 200, { ok: true });
     }
 
+    if (a === 'login' && req.method === 'POST') {
+      // email-only sign-in, allowed only while no email provider is configured
+      if (authMode() !== 'email') return send(res, 400, { error: 'code_required' });
+      const b = await body(req);
+      const email = normEmail(b.email);
+      if (!validEmail(email)) return send(res, 400, { error: 'bad_email' });
+      if (!(await limit('ipl:' + h(ip(req)).slice(0, 20), 30, 3600))) return send(res, 429, { error: 'too_many' });
+      return send(res, 200, await createSession(email, !!b.consent, b.lang === 'en' ? 'en' : 'vi'));
+    }
+
     if (a === 'verify' && req.method === 'POST') {
-      if (!hasAuth()) return send(res, 503, { error: 'auth_not_configured' });
+      if (authMode() !== 'code') return send(res, 400, { error: 'email_mode' });
       const b = await body(req);
       const email = normEmail(b.email), code = String(b.code || '').replace(/\D/g, '');
       const key = P + 'otp:' + h(email);
@@ -122,22 +152,7 @@ module.exports = async function handler(req, res) {
       const ok = crypto.timingSafeEqual(Buffer.from(o.c), Buffer.from(h(email + ':' + code)));
       if (!ok) { o.n++; await redis(['SET', key, JSON.stringify(o), 'KEEPTTL']); return send(res, 400, { error: 'wrong_code', left: 5 - o.n }); }
       await redis(['DEL', key]);
-      const token = crypto.randomBytes(32).toString('base64url');
-      const now = new Date().toISOString();
-      const ukey = P + 'user:' + email;
-      const prev = JSON.parse((await redis(['GET', ukey])) || 'null');
-      const user = Object.assign({ email, createdAt: now }, prev || {}, { lastLogin: now, lang: o.lang });
-      if (o.consent) { user.marketing = true; user.consentAt = now; }
-      await pipeline([
-        ['SET', P + 'sess:' + h(token), email, 'EX', String(SESSION_DAYS * 86400)],
-        ['SET', ukey, JSON.stringify(user)],
-        ['SADD', P + 'emails', email],
-        ...(user.marketing ? [['SADD', P + 'marketing', email]] : [])
-      ]);
-      if (o.consent && LIST_ID) {
-        try { await brevo('/contacts', { email, listIds: [LIST_ID], updateEnabled: true, attributes: { SOURCE: 'claude-cert-prep' } }); } catch (e) { console.error(e.message); }
-      }
-      return send(res, 200, { token, email, marketing: !!user.marketing });
+      return send(res, 200, await createSession(email, o.consent, o.lang));
     }
 
     if (a === 'progress') {
