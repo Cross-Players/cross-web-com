@@ -100,3 +100,20 @@ def test_article_json_files_are_well_formed():
         data = json.loads(f.read_text(encoding="utf-8"))
         assert data["slug"] == f.stem
         assert {"title", "description", "published", "body", "translation_key"} <= data.keys()
+
+
+def test_every_article_links_to_related_articles_and_none_is_an_orphan(client):
+    """Google leaves pages with few internal links in "Discovered - not indexed"."""
+    repo = client.application.extensions["content"]
+    for locale in ("vi", "en"):
+        articles = repo.list_articles(locale)
+        linked: set[str] = set()
+        for a in articles:
+            related = repo.related_articles(a)
+            assert len(related) == 4 and a.slug not in {r.slug for r in related}
+            linked |= {r.slug for r in related} | {
+                o.slug for o in articles if f"/blog/{o.slug}/" in a.body
+            }
+        assert linked == {a.slug for a in articles}
+    html = client.get("/en/blog/software-outsourcing-vietnam-guide/").get_data(as_text=True)
+    assert "Related articles" in html

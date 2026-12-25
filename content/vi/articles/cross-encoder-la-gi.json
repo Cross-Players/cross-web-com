@@ -1,10 +1,10 @@
 {
   "slug": "cross-encoder-la-gi",
   "translation_key": "cross-encoder-rerank",
-  "title": "Cross-encoder là gì? Rerank trong RAG và bi-encoder",
-  "description": "Cross-encoder là gì, khác gì bi-encoder, vì sao RAG cần rerank, chi phí độ trễ và cách đo bằng nDCG@10. áp dụng khi tìm lại đoạn hợp đồng và mẫu đơn bán hàng.",
+  "title": "Cross-encoder là gì? Khác bi-encoder thế nào trong RAG",
+  "description": "Cross-encoder là gì, khác bi-encoder ở đâu, vì sao RAG cần bước rerank? Có bảng so sánh, code mẫu Python, model cho tiếng Việt và cách đo độ trễ.",
   "published": "2026-10-23",
-  "updated": "2026-10-23",
+  "updated": "2026-12-26",
   "author": "Cross Tech Edu",
   "cover": "img/articles/cross-encoder-rerank.jpg",
   "cover_alt": "Sơ đồ hai giai đoạn truy xuất: bi-encoder lấy ứng viên, cross-encoder xếp lại",
