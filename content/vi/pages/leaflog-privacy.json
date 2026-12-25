@@ -1,0 +1,20 @@
+{
+  "slug": "products/leaflog/privacy",
+  "translation_key": "leaflog-privacy",
+  "meta": {
+    "lang": "en",
+    "title": "Leaflog Privacy Policy | Cross Tech Edu",
+    "description": "How the Leaflog reading tracker handles your data: stored on your device, optional Firebase sync, no ads and no analytics.",
+    "breadcrumb": "Leaflog Privacy Policy",
+    "updated": "2026-12-26"
+  },
+  "blocks": [
+    {
+      "type": "legal",
+      "data": {
+        "title": "Leaflog Privacy Policy",
+        "body": "*Effective December 26, 2026*\n\nLeaflog is a reading tracker provided by Cross Tech & Edu (\"we\"). In short: your reading data stays on your device unless you turn on sync, and we do not run ads or analytics.\n\n## Data stored on your device\n\nYour books, reading logs, quotes, goals and settings are stored in a local database on your device. We do not receive this data.\n\n## Camera\n\nIf you choose to scan a book's barcode, Leaflog uses the camera to read the ISBN. Images are processed on the device and are not saved or sent anywhere.\n\n## Book lookup\n\nWhen you scan or search for a book, the ISBN or search text is sent to [Open Library](https://openlibrary.org) (Internet Archive) to fetch the title and author. Open Library receives your IP address as part of the request and handles it under its own [terms and privacy policy](https://archive.org/about/terms.php). You can skip this and add books by hand.\n\n## Optional sync\n\nSync is off by default. If you create an account to turn it on, we store your email address and a copy of your books and reading logs on Google Firebase (Authentication and Cloud Firestore) so they can be shared between your devices. Only you can read your data. To delete your account and its cloud data, email us at the address below.\n\n## Import and export\n\nImporting a Goodreads CSV file is done on your device. Exporting creates a file that you choose where to save or share.\n\n## What we do not do\n\n- No advertising and no third-party analytics or tracking SDKs.\n- We do not sell or share your data.\n- We do not knowingly collect data from children under 13.\n\n## Your choices\n\nYou can delete all data on your device by deleting the app. If you use sync, you can ask us to delete your cloud data at any time.\n\n## Changes\n\nIf this policy changes, we will update this page and the effective date.\n\n## Contact\n\nCross Tech & Edu · [contact@crosstechedu.com](mailto:contact@crosstechedu.com)"
+      }
+    }
+  ]
+}
