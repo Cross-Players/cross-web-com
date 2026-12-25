@@ -791,7 +791,7 @@
     h += '<div class="card stack"><h1>' + esc(u('mock')) + '</h1>';
     h += '<div class="grid g3"><div class="card flat stat"><b>' + meta.mock.count + '</b><span>' + esc(u('questions')) + '</span></div><div class="card flat stat"><b>' + meta.mock.minutes + '</b><span>' + esc(u('minutes')) + '</span></div><div class="card flat stat"><b>720</b><span>' + esc(u('pass')) + ' / 1000</span></div></div>';
     h += '<h3>' + esc(u('mockRules')) + '</h3><p class="t2">' + esc(isDeep ? u('mockRulesDeep') : u('mockRulesBasic')) + '</p>';
-    if (isDeep) h += '<p class="small muted">' + (lang() === 'vi' ? 'Ngân hàng hiện có ' : 'The bank currently holds ') + exam.questions.length + (lang() === 'vi' ? ' câu, nên các đề có thể lặp câu khi bạn làm nhiều lần.' : ' questions, so repeat attempts may reuse questions.') + '</p>';
+    if (isDeep) h += '<p class="small muted">' + (lang() === 'vi' ? 'Ngân hàng hiện có ' + exam.questions.length + ' câu. Mỗi đề ưu tiên câu bạn chưa làm và câu từng sai, nên làm lại nhiều lần vẫn gặp câu mới.' : 'The bank holds ' + exam.questions.length + ' questions. Each attempt favours questions you have not seen or got wrong, so retakes keep bringing new ones.') + '</p>';
     h += '<div class="row"><button class="btn primary" id="startMock">' + svg('clock') + esc(u('start')) + '</button><a class="btn ghost" href="' + base + '/history">' + esc(u('history')) + '</a></div></div>';
     render(h);
     document.getElementById('startMock').onclick = function () {
