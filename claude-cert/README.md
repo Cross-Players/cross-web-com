@@ -13,3 +13,18 @@ copies this folder into `build/claude-cert` after `freeze.py` runs.
 Questions are original, written from public Anthropic docs and the published exam guides.
 They are not real exam questions, and the site is not affiliated with Anthropic.
 Bump the `?v=` query on the CSS/JS links in `index.html` when those files change.
+
+## Backend: visits, email sign-in, progress sync (`api/cc.js`)
+
+One Vercel Node function at `/api/cc/?a=...`. Each feature switches on by itself when its
+environment variables exist; without them the site works as before (no gate, no counter).
+
+| Feature | Needs |
+|---|---|
+| Visit counter (footer) | Upstash Redis: `KV_REST_API_URL` + `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) |
+| Email sign-in gate + progress sync | Redis above + `BREVO_API_KEY` (sender `BREVO_SENDER_EMAIL`, default contact@crosstechedu.com, must be a verified Brevo sender) |
+| Marketing list | optional `BREVO_LIST_ID`: users who tick the consent box are added to that Brevo list |
+| Email export | `CC_ADMIN_KEY`; `curl -H "x-admin-key: …" "https://www.crosstechedu.com/api/cc/?a=export"` (consented emails; `&list=all` for every sign-in) |
+
+Sign-in is a 6-digit code sent by email (10 minutes, 5 tries, rate-limited). Sessions last 180 days.
+Redeploy after adding environment variables.

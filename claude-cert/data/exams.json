@@ -82,7 +82,15 @@
 }
 }
 ],
-"num": 1
+"num": 1,
+"stats": {
+"lessons": 6,
+"questions": 20,
+"cards": 0,
+"hours": 2,
+"examItems": 70,
+"examMinutes": 120
+}
 },
 {
 "slug": "developer-f",
@@ -180,7 +188,15 @@
 }
 }
 ],
-"num": 2
+"num": 2,
+"stats": {
+"lessons": 8,
+"questions": 20,
+"cards": 0,
+"hours": 3,
+"examItems": 70,
+"examMinutes": 120
+}
 },
 {
 "slug": "ccar-f",
@@ -256,7 +272,15 @@
 }
 }
 ],
-"num": 3
+"num": 3,
+"stats": {
+"lessons": 30,
+"questions": 390,
+"cards": 66,
+"hours": 18,
+"examItems": 60,
+"examMinutes": 120
+}
 },
 {
 "slug": "architect-p",
@@ -346,7 +370,15 @@
 }
 }
 ],
-"num": 4
+"num": 4,
+"stats": {
+"lessons": 7,
+"questions": 20,
+"cards": 0,
+"hours": 3,
+"examItems": 70,
+"examMinutes": 120
+}
 }
 ]
 }

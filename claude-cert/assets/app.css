@@ -253,5 +253,33 @@ details.acc summary::after{content:"+";margin-left:auto;color:var(--muted);font-
 details.acc[open] summary::after{content:"–"}
 details.acc>div{padding-bottom:16px}
 .hide{display:none!important}
+/* card footer: lessons, hours, domains */
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;color:var(--text-2);font-size:.92rem}
+.facts span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.facts svg{width:17px;height:17px;color:var(--muted)}
+.facts b{color:var(--text);font-weight:750}
+.card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.foot-row{gap:8px}
+.go{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent)}
+.go svg{width:18px;height:18px;transition:transform .15s}
+.card.link:hover .go svg{transform:translateX(3px)}
+/* visits */
+.visits{display:inline-flex;align-items:center;gap:6px;justify-content:center;margin:6px auto!important;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2)}
+.visits svg{width:16px;height:16px}
+.visits b{color:var(--text)}
+.visits[hidden]{display:none}
+/* sign-in gate */
+.gate{display:grid;place-items:center;min-height:62vh}
+.gate-card{max-width:440px;width:100%;text-align:left}
+.gate-card h1{font-size:1.6rem;margin:0}
+.logo.big{width:48px;height:48px;border-radius:14px}
+.logo.big svg{width:26px;height:26px}
+.gate-card input[type=email],.gate-card input[type=text]{width:100%;font-size:1rem;padding:11px 13px}
+.code-input{letter-spacing:.5em;font-family:var(--mono);font-size:1.4rem!important;text-align:center}
+.gate-err{color:var(--bad);background:var(--bad-soft);padding:8px 12px;border-radius:10px;margin:0;font-size:.9rem}
+.gate-info{color:var(--text-2);background:var(--info-soft);padding:10px 12px;border-radius:10px;margin:0;font-size:.92rem}
+.consent{align-items:flex-start;line-height:1.45}
+.consent input{margin-top:2px;flex:none}
+.spinner.sm{width:16px;height:16px;border-width:2px;border-top-color:currentColor}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.topbar,.foot,.quiz-actions,.toc{display:none}.card{box-shadow:none}}

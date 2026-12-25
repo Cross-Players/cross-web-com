@@ -178,7 +178,41 @@
     progressQ: ['Ngân hàng câu', 'Question bank'],
     bestMock: ['Thi thử tốt nhất', 'Best mock'],
     none: ['Chưa có', 'None yet'],
-    allTasks: ['Tất cả task', 'All tasks']
+    allTasks: ['Tất cả task', 'All tasks'],
+    lessonsN: ['bài', 'lessons'],
+    hoursN: ['giờ học', 'study hours'],
+    examLine: ['Đề thi {q} câu · {m} phút · {f}', 'Exam: {q} questions · {m} min · {f}'],
+    goStudy: ['Vào học', 'Start studying'],
+    visits: ['lượt ghé thăm', 'visits'],
+    gateTitle: ['Đăng nhập để bắt đầu học', 'Sign in to start studying'],
+    gateLead: ['Đăng nhập bằng email để lưu tiến độ học và học tiếp trên mọi thiết bị. Không cần mật khẩu: mình gửi mã 6 số vào email của bạn.', 'Sign in with your email to save your progress and continue on any device. No password: we email you a 6-digit code.'],
+    email: ['Email', 'Email'],
+    emailPh: ['ban@vidu.com', 'you@example.com'],
+    consent: ['Tôi đồng ý nhận email về tài liệu ôn thi, khoá học và ưu đãi từ Cross Tech Edu. Có thể huỷ bất cứ lúc nào.', 'I agree to receive emails about study material, courses and offers from Cross Tech Edu. You can unsubscribe at any time.'],
+    privacy: ['Email được dùng để đăng nhập và đồng bộ tiến độ. Chỉ khi bạn tick ô trên, Cross Tech Edu mới gửi email tin tức, ưu đãi.', 'Your email is used to sign in and sync progress. Cross Tech Edu sends news and offers only if you tick the box above.'],
+    sendCode: ['Gửi mã đăng nhập', 'Email me a code'],
+    codeSent: ['Mã đã được gửi tới {e}. Kiểm tra cả hộp thư Spam / Quảng cáo.', 'We sent a code to {e}. Check your spam or promotions folder too.'],
+    code: ['Mã 6 số', '6-digit code'],
+    signIn: ['Đăng nhập', 'Sign in'],
+    changeEmail: ['Đổi email', 'Use another email'],
+    resend: ['Gửi lại mã', 'Resend code'],
+    resendIn: ['Gửi lại sau {n}s', 'Resend in {n}s'],
+    errBadEmail: ['Email chưa đúng định dạng.', 'That email address looks wrong.'],
+    errWait: ['Vừa gửi mã rồi, đợi khoảng 1 phút rồi thử lại nhé.', 'A code was just sent. Wait about a minute and try again.'],
+    errTooMany: ['Thử quá nhiều lần. Vui lòng thử lại sau.', 'Too many attempts. Please try again later.'],
+    errWrong: ['Mã chưa đúng. Còn {n} lần thử.', 'Wrong code. {n} tries left.'],
+    errExpired: ['Mã đã hết hạn hoặc sai quá nhiều lần. Gửi lại mã mới nhé.', 'The code expired or had too many wrong tries. Request a new one.'],
+    errServer: ['Máy chủ đang bận, thử lại sau ít phút.', 'The server is busy, try again in a few minutes.'],
+    welcome: ['Đã đăng nhập, tiến độ đã được đồng bộ', 'Signed in, progress synced'],
+    account: ['Tài khoản', 'Account'],
+    signedInAs: ['Đăng nhập với', 'Signed in as'],
+    lastSync: ['Đồng bộ lần cuối', 'Last synced'],
+    syncNow: ['Đồng bộ ngay', 'Sync now'],
+    signOut: ['Đăng xuất', 'Sign out'],
+    synced: ['Đã đồng bộ', 'Synced'],
+    syncFail: ['Chưa đồng bộ được, sẽ thử lại', "Couldn't sync, will retry"],
+    signedOutNote: ['Đăng xuất sẽ xoá tiến độ trên trình duyệt này (bản trên máy chủ vẫn còn).', 'Signing out clears progress in this browser (your server copy stays).'],
+    notSignedIn: ['Chưa đăng nhập. Tiến độ chỉ lưu trên trình duyệt này.', 'Not signed in. Progress is stored in this browser only.']
   };
 
   // ---------- State ----------
@@ -190,7 +224,69 @@
   // progress: { q: {id: {s:seen,c:correct,l:lastCorrect(bool),t:lastTs,w:wrongCount}}, bm: {id:1}, learned:{taskKey:1}, cards:{id:1}, days:{'YYYY-MM-DD':n}, mocks:[...] }
   var prog = Object.assign({ q: {}, bm: {}, learned: {}, cards: {}, days: {}, mocks: [] }, LS.get('cc.progress', {}));
   function saveSettings() { LS.set('cc.settings', settings); }
-  function saveProg() { LS.set('cc.progress', prog); }
+  function saveProg() { LS.set('cc.progress', prog); schedulePush(); }
+
+  // ---------- backend (visits, sign-in, sync) ----------
+  var API = '/api/cc/';
+  var cfg = { counter: false, auth: false };
+  var acct = LS.get('cc.account', null); // {token, email, marketing, syncedAt}
+  function api(action, opts) {
+    opts = opts || {};
+    var hdr = { 'Content-Type': 'application/json' };
+    if (acct && acct.token) hdr.Authorization = 'Bearer ' + acct.token;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, opts.timeout || 10000);
+    return fetch(API + '?a=' + action, { method: opts.method || 'GET', headers: hdr, body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ctl ? ctl.signal : undefined, cache: 'no-store' })
+      .then(function (r) { clearTimeout(timer); return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+  function emptyProg() { return { q: {}, bm: {}, learned: {}, cards: {}, days: {}, mocks: [] }; }
+  function mergeProg(a, b) {
+    a = Object.assign(emptyProg(), a || {}); b = Object.assign(emptyProg(), b || {});
+    var o = emptyProg();
+    Object.keys(a.q).concat(Object.keys(b.q)).forEach(function (id) {
+      var x = a.q[id], y = b.q[id];
+      o.q[id] = !x ? y : !y ? x : (x.s !== y.s ? (x.s > y.s ? x : y) : ((x.t || 0) >= (y.t || 0) ? x : y));
+    });
+    ['bm', 'learned', 'cards'].forEach(function (k) { o[k] = Object.assign({}, b[k], a[k]); });
+    Object.keys(a.days).concat(Object.keys(b.days)).forEach(function (d) { o.days[d] = Math.max(a.days[d] || 0, b.days[d] || 0); });
+    var seen = {};
+    o.mocks = a.mocks.concat(b.mocks).filter(function (m) { if (!m || seen[m.id]) return false; seen[m.id] = 1; return true; }).sort(function (x, y) { return x.at - y.at; }).slice(-30);
+    return o;
+  }
+  var pushTimer = null, pushing = false;
+  function schedulePush() { if (!acct || !acct.token) return; clearTimeout(pushTimer); pushTimer = setTimeout(pushProgress, 2500); }
+  function pushProgress() {
+    if (!acct || !acct.token || pushing) return Promise.resolve(false);
+    pushing = true;
+    return api('progress', { method: 'PUT', body: { progress: prog } }).then(function (j) {
+      pushing = false;
+      if (j._status === 401) { signedOut(); return false; }
+      if (j.ok) { acct.syncedAt = Date.now(); LS.set('cc.account', acct); return true; }
+      return false;
+    }, function () { pushing = false; return false; });
+  }
+  function pullProgress() {
+    if (!acct || !acct.token) return Promise.resolve();
+    return api('progress').then(function (j) {
+      if (j._status === 401) { signedOut(); return; }
+      if (j._status === 200) { prog = mergeProg(prog, j.progress); LS.set('cc.progress', prog); return pushProgress(); }
+    }, function () {});
+  }
+  function signedOut() { acct = null; localStorage.removeItem('cc.account'); prog = emptyProg(); LS.set('cc.progress', prog); }
+  function countVisit() {
+    var sid = localStorage.getItem('cc.sid');
+    if (!sid) { sid = (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 24); localStorage.setItem('cc.sid', sid); }
+    api('visit', { method: 'POST', body: { sid: sid }, timeout: 6000 }).then(function (j) {
+      if (typeof j.visits !== 'number') return;
+      var el = document.getElementById('visits'); if (!el) return;
+      el.dataset.n = j.visits; renderVisits(); el.hidden = false;
+    }, function () {});
+  }
+  function renderVisits() {
+    var el = document.getElementById('visits'); if (!el || !el.dataset.n) return;
+    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>' + Number(el.dataset.n).toLocaleString(lang() === 'vi' ? 'vi-VN' : 'en-US') + '</b> ' + esc(u('visits'));
+  }
+  function needGate() { return cfg.auth && !(acct && acct.token); }
 
   var DATA = { exams: null, byExam: {} };
   var main = document.getElementById('main');
@@ -236,6 +332,7 @@
       flag: '<path d="M5 21V4h11l-1.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
       star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
       starf: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+      bookmark: '<path d="M6 3.5h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
       arrowR: '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
       arrowL: '<path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
     }[name] || '';
@@ -317,6 +414,7 @@
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang())); });
     var bi = document.getElementById('biToggle'); bi.setAttribute('aria-pressed', String(!!settings.bi));
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = u(el.dataset.i18n); });
+    renderVisits();
   }
   document.querySelectorAll('[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { settings.lang = b.dataset.lang; saveSettings(); applyChrome(); rerender(); });
@@ -335,6 +433,7 @@
     var h = (location.hash || '#/').slice(1).split('?')[0];
     var parts = h.split('/').filter(Boolean);
     var q = parseQuery();
+    if (needGate()) return viewGate();
     loadExams().then(function () {
       if (!parts.length) return viewHome();
       if (parts[0] === 'settings') return viewSettings();
@@ -403,14 +502,24 @@
       h += '<div class="spread"><span class="code">' + e.num + ' · ' + esc(e.code) + '</span><span class="pill ' + (isDeep ? '' : 'gray') + '">' + esc(u(isDeep ? 'deep' : 'basic')) + '</span></div>';
       h += '<h3>' + P(e.name) + '</h3>';
       h += '<p class="t2 small" style="margin:0">' + P(e.format) + '</p>';
-      h += '<div class="meta"><span class="pill gray">' + e.domains.length + ' ' + esc(u('domain')).toLowerCase() + '</span><span class="pill gray">' + esc(e.fee) + '</span>';
-      if (ex) { var s = examStats(ex); h += '<span class="pill info">' + s.seen + '/' + s.total + ' ' + esc(u('questions')) + '</span>'; }
-      h += '</div></a>';
+      if (ex) { var s = examStats(ex); if (s.seen) h += '<div class="bar" style="margin-top:4px" title="' + s.seen + '/' + s.total + '"><i style="width:' + pct(s.seen, s.total) + '%"></i></div>'; }
+      h += cardFoot(e);
+      h += '</a>';
     });
     h += '</section>';
     render(h);
     // lazy-load question counts for cards
     exams.forEach(function (e) { if (!DATA.byExam[e.slug]) loadExam(e.slug).then(function () { if (current.rerender === viewHome && !viewHome._p) { viewHome._p = 1; setTimeout(function () { viewHome._p = 0; if (current.rerender === viewHome) viewHome(); }, 300); } }).catch(function () {}); });
+  }
+  function cardFoot(e) {
+    var st = e.stats || {};
+    var h = '<div class="card-foot"><div class="facts">';
+    h += '<span>' + svg('bookmark') + '<b>' + (st.lessons || e.domains.length) + '</b> ' + esc(u('lessonsN')) + '</span>';
+    h += '<span>' + svg('clock') + '<b>~' + (st.hours || 1) + '</b> ' + esc(u('hoursN')) + '</span>';
+    h += '<span>' + svg('list') + '<b>' + e.domains.length + '</b> domain</span>';
+    h += '<span>' + svg('target') + '<b>' + (st.questions || 0) + '</b> ' + esc(u('questions')) + '</span>';
+    h += '</div><div class="spread foot-row"><span class="muted small">' + esc(u('examLine', { q: st.examItems || '', m: st.examMinutes || 120, f: e.fee })) + '</span><span class="go">' + esc(u('goStudy')) + ' ' + svg('arrowR') + '</span></div></div>';
+    return h;
   }
   function bestMock(slug) { var m = prog.mocks.filter(function (x) { return x.exam === slug; }); if (!m.length) return null; return m.reduce(function (a, b) { return b.scaled > a.scaled ? b : a; }); }
 
@@ -428,6 +537,7 @@
     h += '<div class="row"><span class="pill">' + esc(meta.code) + '</span><span class="pill ' + (isDeep ? '' : 'gray') + '">' + esc(u(isDeep ? 'deep' : 'basic')) + '</span></div>';
     h += '<h1 style="margin:0">' + P(meta.name) + '</h1>';
     h += '<p class="lead" style="margin:0">' + T(meta.format) + '</p>';
+    h += '<div class="facts">' + (function (st) { return '<span>' + svg('bookmark') + '<b>' + (st.lessons || meta.domains.length) + '</b> ' + esc(u('lessonsN')) + '</span><span>' + svg('clock') + '<b>~' + (st.hours || 1) + '</b> ' + esc(u('hoursN')) + '</span><span>' + svg('list') + '<b>' + meta.domains.length + '</b> domain</span><span>' + svg('target') + '<b>' + exam.questions.length + '</b> ' + esc(u('questions')) + '</span>'; })(meta.stats || {}) + '</div>';
     h += '</div>';
     h += '<div class="row" style="gap:18px">' + ring(es.acc === null ? 0 : es.acc, es.acc === null ? '—' : es.acc + '%', u('accuracy')) + ring(pct(es.seen, es.total), es.seen + '/' + es.total, u('progressQ'), 'var(--info)') + '</div>';
     h += '</div></section>';
@@ -893,6 +1003,11 @@
     h += '<label class="switch"><input type="checkbox" id="sBi"' + (settings.bi ? ' checked' : '') + '> <span><b>' + esc(u('bilingual')) + '</b><br><span class="small muted">' + esc(u('biDesc')) + '</span></span></label>';
     h += '<div class="field"><span class="lab">' + esc(u('theme')) + '</span><div class="choices">' + ['auto', 'light', 'dark'].map(function (t) { return '<button class="choice" data-st="' + t + '" aria-pressed="' + (settings.theme === t) + '">' + esc(u('theme' + t[0].toUpperCase() + t.slice(1))) + '</button>'; }).join('') + '</div></div>';
     h += '<div class="field"><span class="lab">' + esc(u('explainMode')) + '</span><div class="choices"><button class="choice" data-se="now" aria-pressed="' + (settings.explain === 'now') + '">' + esc(u('explainNow')) + '</button><button class="choice" data-se="end" aria-pressed="' + (settings.explain === 'end') + '">' + esc(u('explainEnd')) + '</button></div></div>';
+    h += '<hr style="border:0;border-top:1px solid var(--border);width:100%"><h3>' + esc(u('account')) + '</h3>';
+    if (acct && acct.token) {
+      h += '<p>' + esc(u('signedInAs')) + ' <b>' + esc(acct.email) + '</b><br><span class="small muted">' + esc(u('lastSync')) + ': ' + (acct.syncedAt ? new Date(acct.syncedAt).toLocaleString(lang() === 'vi' ? 'vi-VN' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }) : '—') + '</span></p>';
+      h += '<div class="row"><button class="btn" id="syncNow">' + esc(u('syncNow')) + '</button><button class="btn danger" id="signOut">' + esc(u('signOut')) + '</button></div><p class="tiny muted">' + esc(u('signedOutNote')) + '</p>';
+    } else h += '<p class="small muted">' + esc(u('notSignedIn')) + '</p>';
     h += '<hr style="border:0;border-top:1px solid var(--border);width:100%"><h3>' + esc(u('data')) + '</h3><p class="small muted">' + esc(u('dataDesc')) + '</p>';
     h += '<div class="row"><button class="btn" id="exp">' + esc(u('exportData')) + '</button><label class="btn" for="imp">' + esc(u('importData')) + '</label><input type="file" id="imp" accept="application/json" class="hide"><button class="btn danger" id="reset">' + esc(u('resetData')) + '</button></div>';
     h += '</div>';
@@ -905,6 +1020,14 @@
     main.querySelectorAll('[data-sl]').forEach(function (b) { b.onclick = function () { settings.lang = b.dataset.sl; sv(); applyChrome(); viewSettings(); }; });
     main.querySelectorAll('[data-st]').forEach(function (b) { b.onclick = function () { settings.theme = b.dataset.st; sv(); applyChrome(); viewSettings(); }; });
     main.querySelectorAll('[data-se]').forEach(function (b) { b.onclick = function () { settings.explain = b.dataset.se; sv(); viewSettings(); }; });
+    var sn = document.getElementById('syncNow');
+    if (sn) sn.onclick = function () { sn.disabled = true; pullProgress().then(function () { toast(acct && acct.syncedAt ? u('synced') : u('syncFail')); viewSettings(); }); };
+    var so = document.getElementById('signOut');
+    if (so) so.onclick = function () {
+      so.disabled = true;
+      var finish = function () { signedOut(); location.hash = '#/'; route(); };
+      pushProgress().then(function () { return api('logout', { method: 'POST' }); }).then(finish, finish);
+    };
     document.getElementById('exp').onclick = function () {
       var blob = new Blob([JSON.stringify({ app: 'claude-cert-prep', v: 1, settings: settings, progress: prog })], { type: 'application/json' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'claude-cert-progress-' + todayKey() + '.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
@@ -922,7 +1045,84 @@
     };
   }
 
+  // ---------- SIGN-IN GATE ----------
+  function viewGate() {
+    var st = viewGate.st || (viewGate.st = { step: 'email', email: '', consent: false, err: '', info: '', until: 0, busy: false });
+    current.rerender = viewGate;
+    var h = '<div class="gate"><div class="card gate-card stack">';
+    h += '<div class="logo big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+    h += '<h1>' + esc(u('gateTitle')) + '</h1><p class="t2">' + esc(u('gateLead')) + '</p>';
+    if (st.step === 'email') {
+      h += '<form id="gEmail" class="stack" novalidate><div class="field"><label for="gE">' + esc(u('email')) + '</label><input type="email" id="gE" autocomplete="email" inputmode="email" required placeholder="' + esc(u('emailPh')) + '" value="' + esc(st.email) + '"></div>';
+      h += '<label class="switch small consent"><input type="checkbox" id="gC"' + (st.consent ? ' checked' : '') + '> <span>' + esc(u('consent')) + '</span></label>';
+      if (st.err) h += '<p class="gate-err" role="alert">' + esc(st.err) + '</p>';
+      h += '<button class="btn primary" type="submit"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? '<span class="spinner sm"></span>' : '') + esc(u('sendCode')) + '</button>';
+      h += '<p class="tiny muted">' + esc(u('privacy')) + '</p></form>';
+    } else {
+      h += '<p class="gate-info">' + esc(u('codeSent', { e: st.email })) + '</p>';
+      h += '<form id="gCode" class="stack" novalidate><div class="field"><label for="gK">' + esc(u('code')) + '</label><input type="text" id="gK" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required></div>';
+      if (st.err) h += '<p class="gate-err" role="alert">' + esc(st.err) + '</p>';
+      h += '<button class="btn primary" type="submit"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? '<span class="spinner sm"></span>' : '') + esc(u('signIn')) + '</button>';
+      var left = Math.max(0, Math.ceil((st.until - Date.now()) / 1000));
+      h += '<div class="spread"><button type="button" class="btn ghost sm" id="gBack">' + esc(u('changeEmail')) + '</button><button type="button" class="btn ghost sm" id="gResend"' + (left ? ' disabled' : '') + '>' + esc(left ? u('resendIn', { n: left }) : u('resend')) + '</button></div></form>';
+    }
+    h += '</div></div>';
+    render(h);
+    function errText(j) {
+      var e = j && j.error;
+      return e === 'bad_email' ? u('errBadEmail') : e === 'wait' ? u('errWait') : e === 'too_many' ? u('errTooMany') : e === 'wrong_code' ? u('errWrong', { n: j.left }) : e === 'expired' ? u('errExpired') : u('errServer');
+    }
+    function start(email) {
+      st.busy = true; st.err = ''; viewGate();
+      return api('start', { method: 'POST', body: { email: email, consent: st.consent, lang: lang() } }).then(function (j) {
+        st.busy = false;
+        if (j.ok) { st.step = 'code'; st.until = Date.now() + 60000; tickResend(); }
+        else st.err = errText(j);
+        viewGate();
+        var k = document.getElementById('gK'); if (k) k.focus();
+      }, function () { st.busy = false; st.err = u('errServer'); viewGate(); });
+    }
+    function tickResend() { clearInterval(viewGate.ti); viewGate.ti = setInterval(function () { var b = document.getElementById('gResend'); if (!b) return clearInterval(viewGate.ti); var left = Math.max(0, Math.ceil((st.until - Date.now()) / 1000)); b.disabled = !!left; b.textContent = left ? u('resendIn', { n: left }) : u('resend'); if (!left) clearInterval(viewGate.ti); }, 1000); }
+    var fe = document.getElementById('gEmail');
+    if (fe) {
+      document.getElementById('gC').onchange = function (e) { st.consent = e.target.checked; };
+      fe.onsubmit = function (ev) {
+        ev.preventDefault();
+        var email = document.getElementById('gE').value.trim().toLowerCase(); st.email = email;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.err = u('errBadEmail'); return viewGate(); }
+        start(email);
+      };
+      setTimeout(function () { var i = document.getElementById('gE'); if (i && !i.value) i.focus(); }, 30);
+    }
+    var fc = document.getElementById('gCode');
+    if (fc) {
+      document.getElementById('gBack').onclick = function () { st.step = 'email'; st.err = ''; viewGate(); };
+      document.getElementById('gResend').onclick = function () { start(st.email); };
+      var k = document.getElementById('gK');
+      k.oninput = function () { k.value = k.value.replace(/\D/g, '').slice(0, 6); if (k.value.length === 6) fc.requestSubmit ? fc.requestSubmit() : fc.onsubmit(new Event('submit')); };
+      fc.onsubmit = function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var code = k.value.replace(/\D/g, ''); if (code.length !== 6 || st.busy) return;
+        st.busy = true; st.err = '';
+        var btn = fc.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
+        api('verify', { method: 'POST', body: { email: st.email, code: code } }).then(function (j) {
+          st.busy = false;
+          if (j.token) {
+            acct = { token: j.token, email: j.email, marketing: !!j.marketing, syncedAt: 0 }; LS.set('cc.account', acct);
+            viewGate.st = null; clearInterval(viewGate.ti);
+            pullProgress().then(function () { toast(u('welcome')); route(); }, route);
+          } else { st.err = errText(j); viewGate(); }
+        }, function () { st.busy = false; st.err = u('errServer'); viewGate(); });
+      };
+    }
+  }
+
   // ---------- boot ----------
   applyChrome();
-  route();
+  api('config', { timeout: 4000 }).then(function (c) { cfg.counter = !!c.counter; cfg.auth = !!c.auth; }, function () {}).then(function () {
+    if (cfg.counter) countVisit();
+    if (cfg.auth && acct && acct.token) return pullProgress().then(route, route);
+    route();
+  });
+  window.addEventListener('beforeunload', function () { if (pushTimer && acct && acct.token) { clearTimeout(pushTimer); try { fetch(API + '?a=progress', { method: 'PUT', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + acct.token }, body: JSON.stringify({ progress: prog }) }); } catch (e) {} } });
 })();
