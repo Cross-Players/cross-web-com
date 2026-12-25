@@ -1,6 +1,7 @@
 // Claude Cert Prep backend (served at /api/cc/?a=...).
 // Storage: Upstash Redis REST (env KV_REST_API_URL + KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN).
 // Email codes + marketing list: Brevo (optional; without it sign-in is email-only, no code) (env BREVO_API_KEY, optional BREVO_SENDER_EMAIL, BREVO_SENDER_NAME, BREVO_LIST_ID).
+// Google sign-in: env GOOGLE_CLIENT_ID (OAuth web client id, public). When set, sign-in is Google only.
 // Admin export of consented emails: env CC_ADMIN_KEY, GET ?a=export with header x-admin-key.
 // Every feature turns itself on only when its env vars exist, so the static site keeps working without them.
 'use strict';
@@ -13,6 +14,7 @@ const SENDER_EMAIL = process.env.BREVO_SENDER_EMAIL || 'contact@crosstechedu.com
 const SENDER_NAME = process.env.BREVO_SENDER_NAME || 'Cross Tech Edu';
 const LIST_ID = parseInt(process.env.BREVO_LIST_ID || '', 10) || null;
 const ADMIN_KEY = process.env.CC_ADMIN_KEY || '';
+const GOOGLE_ID = (process.env.GOOGLE_CLIENT_ID || '').trim();
 const SECRET = process.env.CC_SECRET || R_TOKEN || 'dev';
 const P = 'cc:';
 const SESSION_DAYS = 180;
@@ -20,7 +22,8 @@ const MAX_PROGRESS = 400 * 1024;
 
 const hasRedis = () => !!(R_URL && R_TOKEN);
 const hasAuth = () => hasRedis();
-const authMode = () => (BREVO_KEY ? 'code' : 'email'); // 'email' = email-only sign-in (no code) until Brevo is configured
+// 'google' when a Google client id is set; else 'code' with Brevo; else 'email' (email-only, no code)
+const authMode = () => (GOOGLE_ID ? 'google' : BREVO_KEY ? 'code' : 'email');
 
 async function redis(cmd) {
   const r = await fetch(R_URL, { method: 'POST', headers: { Authorization: 'Bearer ' + R_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify(cmd) });
@@ -70,12 +73,12 @@ async function brevo(path, payload) {
   return r.status === 204 ? {} : r.json().catch(() => ({}));
 }
 
-async function createSession(email, consent, lang) {
+async function createSession(email, consent, lang, extra) {
   const token = crypto.randomBytes(32).toString('base64url');
   const now = new Date().toISOString();
   const ukey = P + 'user:' + email;
   const prev = JSON.parse((await redis(['GET', ukey])) || 'null');
-  const user = Object.assign({ email, createdAt: now }, prev || {}, { lastLogin: now, lang });
+  const user = Object.assign({ email, createdAt: now }, prev || {}, { lastLogin: now, lang }, extra && extra.name ? { name: String(extra.name).slice(0, 120) } : {}, extra && extra.via ? { via: extra.via } : {});
   if (consent) { user.marketing = true; user.consentAt = now; }
   await pipeline([
     ['SET', P + 'sess:' + h(token), email, 'EX', String(SESSION_DAYS * 86400)],
@@ -89,10 +92,25 @@ async function createSession(email, consent, lang) {
   return { token, email, marketing: !!user.marketing };
 }
 
+// Verify a Google ID token with Google's tokeninfo endpoint (checks signature and expiry),
+// then check it was issued for this site and the email is verified.
+async function verifyGoogle(cred) {
+  const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred));
+  if (!r.ok) return null;
+  const t = await r.json();
+  const iss = t.iss === 'accounts.google.com' || t.iss === 'https://accounts.google.com';
+  const verified = t.email_verified === true || t.email_verified === 'true';
+  const fresh = Number(t.exp) * 1000 > Date.now();
+  if (!iss || t.aud !== GOOGLE_ID || !verified || !fresh) return null;
+  const email = normEmail(t.email);
+  if (!validEmail(email)) return null;
+  return { email, name: t.name || '' };
+}
+
 module.exports = async function handler(req, res) {
   const a = String((req.query && req.query.a) || new URL(req.url, 'http://x').searchParams.get('a') || '');
   try {
-    if (a === 'config') return send(res, 200, { counter: hasRedis(), auth: hasAuth(), mode: authMode() });
+    if (a === 'config') return send(res, 200, { counter: hasRedis(), auth: hasAuth(), mode: authMode(), googleClientId: GOOGLE_ID || null });
 
     if (!hasRedis()) return send(res, 503, { error: 'not_configured' });
 
@@ -130,9 +148,20 @@ module.exports = async function handler(req, res) {
       return send(res, 200, { ok: true });
     }
 
+    if (a === 'google' && req.method === 'POST') {
+      if (authMode() !== 'google') return send(res, 400, { error: 'google_off' });
+      const b = await body(req);
+      const cred = String(b.credential || '');
+      if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(cred) || cred.length > 4096) return send(res, 400, { error: 'bad_token' });
+      if (!(await limit('ipg:' + h(ip(req)).slice(0, 20), 60, 3600))) return send(res, 429, { error: 'too_many' });
+      const g = await verifyGoogle(cred);
+      if (!g) return send(res, 401, { error: 'bad_token' });
+      return send(res, 200, await createSession(g.email, !!b.consent, b.lang === 'en' ? 'en' : 'vi', { name: g.name, via: 'google' }));
+    }
+
     if (a === 'login' && req.method === 'POST') {
       // email-only sign-in, allowed only while no email provider is configured
-      if (authMode() !== 'email') return send(res, 400, { error: 'code_required' });
+      if (authMode() !== 'email') return send(res, 400, { error: authMode() === 'google' ? 'google_required' : 'code_required' });
       const b = await body(req);
       const email = normEmail(b.email);
       if (!validEmail(email)) return send(res, 400, { error: 'bad_email' });

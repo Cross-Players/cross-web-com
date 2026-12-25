@@ -283,3 +283,6 @@ details.acc>div{padding-bottom:16px}
 .spinner.sm{width:16px;height:16px;border-width:2px;border-top-color:currentColor}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.topbar,.foot,.quiz-actions,.toc{display:none}.card{box-shadow:none}}
+
+.gbtn{min-height:44px;display:flex;align-items:center;justify-content:center;width:100%;}
+.gbtn iframe{margin:0 auto!important;}

@@ -206,6 +206,11 @@
     errExpired: ['Mã đã hết hạn hoặc sai quá nhiều lần. Gửi lại mã mới nhé.', 'The code expired or had too many wrong tries. Request a new one.'],
     errServer: ['Máy chủ đang bận, thử lại sau ít phút.', 'The server is busy, try again in a few minutes.'],
     welcome: ['Đã đăng nhập, tiến độ đã được đồng bộ', 'Signed in, progress synced'],
+    gateLeadGoogle: ['Đăng nhập bằng tài khoản Google để lưu tiến độ học và học tiếp trên mọi thiết bị.', 'Sign in with your Google account to save your progress and continue on any device.'],
+    privacyGoogle: ['Trang chỉ lấy email và tên từ tài khoản Google để đăng nhập và đồng bộ tiến độ. Chỉ khi bạn tick ô trên, Cross Tech Edu mới gửi email tin tức, ưu đãi.', 'Only your email and name are taken from Google, to sign you in and sync progress. Cross Tech Edu sends news and offers only if you tick the box above.'],
+    signingIn: ['Đang đăng nhập…', 'Signing in…'],
+    errGoogle: ['Không đăng nhập được bằng Google, bạn thử lại nhé.', 'Google sign-in did not work, please try again.'],
+    errGoogleLoad: ['Không tải được nút đăng nhập Google. Kiểm tra kết nối mạng hoặc tắt trình chặn quảng cáo, rồi tải lại trang.', 'The Google sign-in button did not load. Check your connection or turn off your ad blocker, then reload the page.'],
     account: ['Tài khoản', 'Account'],
     signedInAs: ['Đăng nhập với', 'Signed in as'],
     lastSync: ['Đồng bộ lần cuối', 'Last synced'],
@@ -274,7 +279,7 @@
       if (j._status === 200) { prog = mergeProg(prog, j.progress); LS.set('cc.progress', prog); return pushProgress(); }
     }, function () {});
   }
-  function signedOut() { acct = null; localStorage.removeItem('cc.account'); prog = emptyProg(); LS.set('cc.progress', prog); }
+  function signedOut() { try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {} acct = null; localStorage.removeItem('cc.account'); prog = emptyProg(); LS.set('cc.progress', prog); }
   function countVisit() {
     var sid = localStorage.getItem('cc.sid');
     if (!sid) { sid = (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 24); localStorage.setItem('cc.sid', sid); }
@@ -1048,13 +1053,30 @@
   }
 
   // ---------- SIGN-IN GATE ----------
+  function loadGsi() {
+    if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+    if (loadGsi.p) return loadGsi.p;
+    loadGsi.p = new Promise(function (res, rej) {
+      var sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+      sc.onload = function () { (window.google && google.accounts) ? res() : rej(); }; sc.onerror = rej;
+      document.head.appendChild(sc);
+    });
+    return loadGsi.p;
+  }
   function viewGate() {
     var st = viewGate.st || (viewGate.st = { step: 'email', email: '', consent: false, err: '', info: '', until: 0, busy: false });
     current.rerender = viewGate;
     var h = '<div class="gate"><div class="card gate-card stack">';
     h += '<div class="logo big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
-    h += '<h1>' + esc(u('gateTitle')) + '</h1><p class="t2">' + esc(u(cfg.mode === 'email' ? 'gateLeadEmail' : 'gateLead')) + '</p>';
-    if (st.step === 'email') {
+    var G = cfg.mode === 'google' && cfg.googleClientId;
+    h += '<h1>' + esc(u('gateTitle')) + '</h1><p class="t2">' + esc(u(G ? 'gateLeadGoogle' : cfg.mode === 'email' ? 'gateLeadEmail' : 'gateLead')) + '</p>';
+    if (G) {
+      h += '<div class="stack">';
+      h += '<label class="switch small consent"><input type="checkbox" id="gC"' + (st.consent ? ' checked' : '') + '> <span>' + esc(u('consent')) + '</span></label>';
+      if (st.err) h += '<p class="gate-err" role="alert">' + esc(st.err) + '</p>';
+      h += st.busy ? '<p class="gate-info"><span class="spinner sm"></span> ' + esc(u('signingIn')) + '</p>' : '<div id="gBtn" class="gbtn"><span class="spinner sm"></span></div>';
+      h += '<p class="tiny muted">' + esc(u('privacyGoogle')) + '</p></div>';
+    } else if (st.step === 'email') {
       h += '<form id="gEmail" class="stack" novalidate><div class="field"><label for="gE">' + esc(u('email')) + '</label><input type="email" id="gE" autocomplete="email" inputmode="email" required placeholder="' + esc(u('emailPh')) + '" value="' + esc(st.email) + '"></div>';
       h += '<label class="switch small consent"><input type="checkbox" id="gC"' + (st.consent ? ' checked' : '') + '> <span>' + esc(u('consent')) + '</span></label>';
       if (st.err) h += '<p class="gate-err" role="alert">' + esc(st.err) + '</p>';
@@ -1095,10 +1117,33 @@
         st.busy = false;
         if (j.token) return done(j);
         if (j.error === 'code_required') { cfg.mode = 'code'; return start(email); }
+        if (j.error === 'google_required') { location.reload(); return; }
         st.err = errText(j); viewGate();
       }, function () { st.busy = false; st.err = u('errServer'); viewGate(); });
     }
     function tickResend() { clearInterval(viewGate.ti); viewGate.ti = setInterval(function () { var b = document.getElementById('gResend'); if (!b) return clearInterval(viewGate.ti); var left = Math.max(0, Math.ceil((st.until - Date.now()) / 1000)); b.disabled = !!left; b.textContent = left ? u('resendIn', { n: left }) : u('resend'); if (!left) clearInterval(viewGate.ti); }, 1000); }
+    if (G) {
+      document.getElementById('gC').onchange = function (e) { st.consent = e.target.checked; };
+      viewGate.onGoogle = function (r) {
+        if (!r || !r.credential) return;
+        st.busy = true; st.err = ''; viewGate();
+        api('google', { method: 'POST', body: { credential: r.credential, consent: st.consent, lang: lang() }, timeout: 15000 }).then(function (j) {
+          st.busy = false;
+          if (j.token) return done(j);
+          st.err = j.error === 'too_many' ? u('errTooMany') : u('errGoogle'); viewGate();
+        }, function () { st.busy = false; st.err = u('errServer'); viewGate(); });
+      };
+      if (!st.busy) loadGsi().then(function () {
+        if (viewGate.gInit !== cfg.googleClientId) {
+          google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: function (r) { if (viewGate.onGoogle) viewGate.onGoogle(r); }, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_button: true });
+          viewGate.gInit = cfg.googleClientId;
+        }
+        var el = document.getElementById('gBtn'); if (!el) return;
+        el.innerHTML = '';
+        var dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        google.accounts.id.renderButton(el, { type: 'standard', theme: dark ? 'filled_black' : 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'left', locale: lang() === 'en' ? 'en' : 'vi', width: Math.max(220, Math.min(380, el.clientWidth || 320)) });
+      }, function () { if (!st.gErr) { st.gErr = true; st.err = u('errGoogleLoad'); viewGate(); } });
+    }
     var fe = document.getElementById('gEmail');
     if (fe) {
       document.getElementById('gC').onchange = function (e) { st.consent = e.target.checked; };
@@ -1136,7 +1181,7 @@
 
   // ---------- boot ----------
   applyChrome();
-  api('config', { timeout: 4000 }).then(function (c) { cfg.counter = !!c.counter; cfg.auth = !!c.auth; cfg.mode = c.mode || 'code'; }, function () {}).then(function () {
+  api('config', { timeout: 4000 }).then(function (c) { cfg.counter = !!c.counter; cfg.auth = !!c.auth; cfg.mode = c.mode || 'code'; cfg.googleClientId = c.googleClientId || ''; if (cfg.mode === 'google' && !cfg.googleClientId) cfg.mode = 'code'; }, function () {}).then(function () {
     if (cfg.counter) countVisit();
     if (cfg.auth && acct && acct.token) return pullProgress().then(route, route);
     route();

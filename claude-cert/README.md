@@ -28,3 +28,6 @@ environment variables exist; without them the site works as before (no gate, no 
 
 Sign-in is a 6-digit code sent by email (10 minutes, 5 tries, rate-limited). Sessions last 180 days.
 Redeploy after adding environment variables.
+
+### Google sign-in
+Set `GOOGLE_CLIENT_ID` (an OAuth 2.0 *Web application* client id from Google Cloud, with `https://www.crosstechedu.com` and `https://crosstechedu.com` as Authorized JavaScript origins; no client secret needed) and redeploy. Sign-in then becomes Google only: the server checks each Google ID token with Google's tokeninfo endpoint (issuer, audience = this client id, verified email, expiry), and email-only login is refused.
