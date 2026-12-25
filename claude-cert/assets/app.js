@@ -1142,7 +1142,7 @@
         var el = document.getElementById('gBtn'); if (!el) return;
         el.innerHTML = '';
         var dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-        google.accounts.id.renderButton(el, { type: 'standard', theme: dark ? 'filled_black' : 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'left', locale: lang() === 'en' ? 'en' : 'vi', width: Math.max(220, Math.min(380, el.clientWidth || 320)) });
+        google.accounts.id.renderButton(el, { type: 'standard', theme: dark ? 'filled_blue' : 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'left', locale: lang() === 'en' ? 'en' : 'vi', width: Math.max(220, Math.min(380, el.clientWidth || 320)) });
       }, function () { if (!st.gErr) { st.gErr = true; st.err = u('errGoogleLoad'); viewGate(); } });
     }
     var fe = document.getElementById('gEmail');
