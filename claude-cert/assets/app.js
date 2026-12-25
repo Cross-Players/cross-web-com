@@ -209,6 +209,7 @@
     gateLeadGoogle: ['Đăng nhập bằng tài khoản Google để lưu tiến độ học và học tiếp trên mọi thiết bị.', 'Sign in with your Google account to save your progress and continue on any device.'],
     privacyGoogle: ['Trang chỉ lấy email và tên từ tài khoản Google để đăng nhập và đồng bộ tiến độ. Chỉ khi bạn tick ô trên, Cross Tech Edu mới gửi email tin tức, ưu đãi.', 'Only your email and name are taken from Google, to sign you in and sync progress. Cross Tech Edu sends news and offers only if you tick the box above.'],
     signingIn: ['Đang đăng nhập…', 'Signing in…'],
+    privacyLink: ['Chính sách bảo mật', 'Privacy policy'],
     errGoogle: ['Không đăng nhập được bằng Google, bạn thử lại nhé.', 'Google sign-in did not work, please try again.'],
     errGoogleLoad: ['Không tải được nút đăng nhập Google. Kiểm tra kết nối mạng hoặc tắt trình chặn quảng cáo, rồi tải lại trang.', 'The Google sign-in button did not load. Check your connection or turn off your ad blocker, then reload the page.'],
     account: ['Tài khoản', 'Account'],
@@ -1075,7 +1076,7 @@
       h += '<label class="switch small consent"><input type="checkbox" id="gC"' + (st.consent ? ' checked' : '') + '> <span>' + esc(u('consent')) + '</span></label>';
       if (st.err) h += '<p class="gate-err" role="alert">' + esc(st.err) + '</p>';
       h += st.busy ? '<p class="gate-info"><span class="spinner sm"></span> ' + esc(u('signingIn')) + '</p>' : '<div id="gBtn" class="gbtn"><span class="spinner sm"></span></div>';
-      h += '<p class="tiny muted">' + esc(u('privacyGoogle')) + '</p></div>';
+      h += '<p class="tiny muted">' + esc(u('privacyGoogle')) + ' <a href="privacy/">' + esc(u('privacyLink')) + '</a></p></div>';
     } else if (st.step === 'email') {
       h += '<form id="gEmail" class="stack" novalidate><div class="field"><label for="gE">' + esc(u('email')) + '</label><input type="email" id="gE" autocomplete="email" inputmode="email" required placeholder="' + esc(u('emailPh')) + '" value="' + esc(st.email) + '"></div>';
       h += '<label class="switch small consent"><input type="checkbox" id="gC"' + (st.consent ? ' checked' : '') + '> <span>' + esc(u('consent')) + '</span></label>';
