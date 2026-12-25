@@ -737,3 +737,15 @@ def test_tiktok_radar_topic_cluster(client, prefix, locale, pillar, slugs):
         graph = {node["@type"]: node for node in _jsonld(html)["@graph"]}
         assert "BlogPosting" in graph
         assert f'hreflang="{"en" if locale == "vi" else "vi"}"' in html
+
+
+def test_lid_german_landing_page(client):
+    """German landing page for the LiD app: served in German, linked by hreflang."""
+    r = client.get("/einbuergerungstest/")
+    assert r.status_code == 200
+    html = r.get_data(as_text=True)
+    assert '<html lang="de">' in html
+    assert 'hreflang="de"' in html and '/einbuergerungstest/"' in html
+    assert "Einbürgerungstest" in html
+    en = client.get("/en/products/lid/").get_data(as_text=True)
+    assert 'hreflang="de"' in en

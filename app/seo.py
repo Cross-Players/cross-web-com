@@ -9,7 +9,7 @@ from markupsafe import Markup
 
 from .content import Article, ContentRepository, Page
 
-OG_LOCALES = {"vi": "vi_VN", "en": "en_US"}
+OG_LOCALES = {"vi": "vi_VN", "en": "en_US", "de": "de_DE"}
 
 
 def page_path(locale: str, slug: str, default_locale: str) -> str:
@@ -50,7 +50,10 @@ def alternates(
         for p in repo.list_pages(loc):
             if p.translation_key == page.translation_key:
                 found[p.meta.get("lang", loc)] = page_path(loc, p.slug, default_locale)
-    return {loc: found[loc] for loc in locales if loc in found}
+    ordered = {loc: found[loc] for loc in locales if loc in found}
+    # Languages that exist only as meta.lang pages (e.g. a German landing page).
+    ordered.update({loc: path for loc, path in found.items() if loc not in ordered})
+    return ordered
 
 
 def _offers(page: Page, site_url: str, page_url: str) -> list[dict[str, Any]]:
@@ -146,7 +149,10 @@ def breadcrumbs(
         return []
     by_slug = {p.slug: p for p in repo.list_pages(page.locale)}
     lang = page.meta.get("lang", page.locale)
-    crumbs = [(site["brand"]["name"], page_path(lang, "", default_locale))]
+    # A meta.lang page in a language without its own home page links to the
+    # home page of the locale it is served under.
+    home_loc = lang if any(not p.slug for p in repo.list_pages(lang)) else page.locale
+    crumbs = [(site["brand"]["name"], page_path(home_loc, "", default_locale))]
     parts = page.slug.strip("/").split("/")
     for i in range(1, len(parts) + 1):
         slug = "/".join(parts[:i])

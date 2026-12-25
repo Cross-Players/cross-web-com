@@ -5,7 +5,7 @@
     "title": "German Citizenship Test (LiD): 297 Questions, 8 Languages | Cross Tech Edu",
     "description": "Practice app for the Einbürgerungstest / Leben in Deutschland: 297 official questions with translations and explanations in 8 languages, works offline. Coming soon.",
     "breadcrumb": "German citizenship test (LiD)",
-    "updated": "2026-12-15"
+    "updated": "2026-12-25"
   },
   "blocks": [
     {
@@ -150,7 +150,7 @@
           },
           {
             "q": "Will the app cost money?",
-            "a": "Pricing will be announced at launch, and this page will be updated."
+            "a": "Practising every question is free, and so are 3 mock exams. Pro unlocks unlimited mock exams as a one-time purchase with no subscription; the price is shown in the App Store and on Google Play."
           }
         ]
       }

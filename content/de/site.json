@@ -1,0 +1,68 @@
+{
+  "organization_description": "Softwarefirma aus Vietnam: Web- und Mobile-Apps, Backend, Cloud und KI, dazu eigene Lern-Apps wie die Einbürgerungstest-App LiD.",
+  "ui": {
+    "skip_to_content": "Zum Inhalt springen",
+    "menu_label": "Hauptnavigation",
+    "language_label": "Sprache",
+    "home_label": "Cross Tech Edu – Startseite",
+    "not_found_title": "Seite nicht gefunden",
+    "not_found_body": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben.",
+    "not_found_cta": "Zur Startseite",
+    "theme_toggle": "Helles / dunkles Design",
+    "xray_toggle": "X-Ray-Ansicht umschalten",
+    "search_label": "Schnellsuche (Cmd+K)",
+    "search_placeholder": "Produkte, Leistungen, Blog durchsuchen …",
+    "search_empty": "Keine passenden Ergebnisse."
+  },
+  "nav": [
+    {"label": "Funktionen", "href": "/einbuergerungstest/#funktionen"},
+    {"label": "So lernst du", "href": "/einbuergerungstest/#lernplan"},
+    {"label": "Fragen & Antworten", "href": "/einbuergerungstest/#faq"},
+    {"label": "Cross Tech Edu", "href": "/en/"}
+  ],
+  "blog": {
+    "meta_title": "Blog | Cross Tech Edu",
+    "meta_description": "Artikel von Cross Tech Edu.",
+    "kicker": "Blog",
+    "title": "Blog",
+    "intro": "",
+    "list_label": "Alle Artikel",
+    "breadcrumb_label": "Brotkrumen",
+    "minutes": "{n} Min. Lesezeit",
+    "updated": "aktualisiert",
+    "empty": "Noch keine Artikel.",
+    "cta_title": "",
+    "cta_body": "",
+    "cta_label": "Kontakt",
+    "back": "Alle Artikel",
+    "more": "Weitere Artikel"
+  },
+  "header_cta": {"label": "Benachrichtigen", "href": "/einbuergerungstest/#contact"},
+  "footer": {
+    "tagline": "Cross Tech Edu entwickelt Lern-Apps und Software.",
+    "columns": [
+      {
+        "title": "Einbürgerungstest-App",
+        "links": [
+          {"label": "Funktionen", "href": "/einbuergerungstest/#funktionen"},
+          {"label": "Fragen & Antworten", "href": "/einbuergerungstest/#faq"},
+          {"label": "Datenschutz", "href": "/products/lid/privacy/"}
+        ]
+      },
+      {
+        "title": "Unternehmen",
+        "links": [
+          {"label": "Cross Tech Edu (English)", "href": "/en/"},
+          {"label": "Unsere Produkte (English)", "href": "/en/products/"},
+          {"label": "Kontakt", "href": "/einbuergerungstest/#contact"}
+        ]
+      }
+    ],
+    "follow_title": "Cross Tech Edu folgen",
+    "share_title": "Seite teilen",
+    "share_on": "Auf {network} teilen",
+    "languages_title": "Sprachen",
+    "languages_text": "Deutsch · English · Tiếng Việt",
+    "copyright": "Cross Tech Edu. Alle Rechte vorbehalten."
+  }
+}

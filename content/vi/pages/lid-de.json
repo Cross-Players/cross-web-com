@@ -1,0 +1,105 @@
+{
+  "slug": "einbuergerungstest",
+  "translation_key": "lid",
+  "meta": {
+    "lang": "de",
+    "title": "Einbürgerungstest App 2027: Leben in Deutschland Test üben | LiD",
+    "description": "Einbürgerungstest üben: 297 Fragen aus dem amtlichen Fragenkatalog, Prüfungssimulation mit 33 Fragen, Erklärungen in 8 Sprachen. Offline, ohne Abo.",
+    "breadcrumb": "Einbürgerungstest-App (LiD)",
+    "updated": "2026-12-25"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "App · Einbürgerungstest / Leben in Deutschland · Bald verfügbar",
+        "title": "Einbürgerungstest üben – auf Deutsch und in deiner Sprache.",
+        "lead": "Mit der App LiD lernst du die Fragen für den Einbürgerungstest und den Test „Leben in Deutschland“: 297 Fragen aus dem amtlichen Fragenkatalog für dein Bundesland, jede Frage auf Deutsch wie in der Prüfung, darunter Übersetzung und kurze Erklärung.",
+        "sub": "Funktioniert offline, ohne Konto. Dein Lernfortschritt bleibt auf deinem Handy.",
+        "ctas": [
+          {"label": "Zum Start benachrichtigen", "href": "#contact", "style": "primary"},
+          {"label": "Funktionen ansehen", "href": "#funktionen", "style": "secondary"},
+          {"label": "Datenschutz", "href": "/products/lid/privacy/", "style": "secondary"}
+        ],
+        "rate": {
+          "label": "Status",
+          "amount": "Bald verfügbar",
+          "unit": "iPhone · iPad · Android",
+          "note": "Die App kommt bald in den App Store und zu Google Play. Sobald sie verfügbar ist, findest du hier die Links zum App Store und zu Google Play."
+        },
+        "stats": [
+          {"value": "297 Fragen", "label": "289 allgemeine + 8 für dein Bundesland"},
+          {"value": "8 Sprachen", "label": "Deutsch, Englisch, Türkisch, Arabisch, Russisch, Ukrainisch, Persisch, Vietnamesisch"},
+          {"value": "33 Fragen", "label": "Prüfungssimulation wie im echten Test, 60 Minuten"},
+          {"value": "Kein Abo", "label": "Üben kostenlos, Pro als Einmalkauf"}
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "funktionen",
+        "kicker": "Funktionen",
+        "title": "Alle Fragen üben und jede Antwort verstehen.",
+        "intro": "Die Fragen stammen wörtlich aus dem amtlichen Fragenkatalog (Anlage 1 der Einbürgerungstestverordnung). LiD ist eine unabhängige Lern-App und kein Angebot des BAMF oder einer anderen Behörde.",
+        "items": [
+          {"title": "Deutsch mit Übersetzung", "body": "Frage und Antworten stehen auf Deutsch, so wie im echten Test. Direkt darunter siehst du die Übersetzung in deiner Sprache und kannst sie jederzeit ausblenden."},
+          {"title": "Kurze, verständliche Erklärungen", "body": "Zu jeder Frage gibt es ein bis zwei einfache Sätze mit dem Gesetz oder der historischen Tatsache dahinter. So merkst du dir den Grund und nicht nur die Antwort."},
+          {"title": "Prüfungssimulation", "body": "33 Fragen, 30 allgemeine und 3 aus deinem Bundesland, 60 Minuten Zeit, bestanden ab 17 richtigen Antworten. Danach siehst du alle Antworten zum Nachlesen."},
+          {"title": "Dein Bundesland", "body": "Wähle eines der 16 Bundesländer, von Baden-Württemberg bis Thüringen, und übe genau die Fragen, die in deinem Test vorkommen können."},
+          {"title": "Meine Fehler", "body": "Falsch beantwortete Fragen landen automatisch in einer eigenen Liste. Schwierige Fragen kannst du zusätzlich markieren."},
+          {"title": "Für die ganze Familie", "body": "Oberfläche und Erklärungen auf Deutsch, Englisch, Türkisch, Arabisch, Russisch, Ukrainisch, Persisch und Vietnamesisch, auch von rechts nach links."}
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "lernplan",
+        "kicker": "So lernst du",
+        "title": "In vier Schritten zum Einbürgerungstest.",
+        "intro": "Ein Vorschlag für den Einstieg: jeden Tag ein paar Fragen und vor dem Termin mehrere Prüfungssimulationen.",
+        "steps": [
+          {"title": "Sprache und Bundesland wählen", "body": "Such dir die Sprache für Übersetzung und Erklärung aus und das Bundesland, in dem du wohnst.", "duration": "Start"},
+          {"title": "Alle Fragen üben", "body": "Lies die deutsche Frage, vergleiche mit der Übersetzung und lies die Erklärung.", "duration": "Üben"},
+          {"title": "Prüfung simulieren", "body": "Mach die Prüfungssimulation so oft, bis dein Ergebnis sicher über 17 richtigen Antworten liegt.", "duration": "Testen"},
+          {"title": "Fehler wiederholen", "body": "Geh vor dem Termin noch einmal alle Fragen aus „Meine Fehler“ durch.", "duration": "Wiederholen"}
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "faq",
+        "kicker": "Fragen & Antworten",
+        "title": "Was du vor dem Einbürgerungstest wissen solltest.",
+        "intro": "Häufige Fragen zur App und zum Test.",
+        "items": [
+          {"q": "Was ist der Einbürgerungstest?", "a": "Der Einbürgerungstest prüft Wissen über Rechtsordnung, Gesellschaft und Leben in Deutschland. Wer sich einbürgern lassen möchte, muss ihn bestehen. Es gibt 33 Fragen mit je vier Antworten, von denen genau eine richtig ist. Bestanden hast du ab 17 richtigen Antworten. Die Fragen kommen aus einem Katalog mit 300 allgemeinen Fragen und 10 Fragen je Bundesland."},
+          {"q": "Ist das derselbe Test wie „Leben in Deutschland“?", "a": "Ja, die Fragen sind dieselben. Der Test „Leben in Deutschland“ ist auch der Abschlusstest des Orientierungskurses im Integrationskurs."},
+          {"q": "Enthält die App alle Fragen?", "a": "Die App enthält 297 der 310 Fragen, die für dein Bundesland gelten. Die 13 Fragen mit Bildern fehlen noch und kommen mit einem späteren Update."},
+          {"q": "Was kostet die App?", "a": "Alle Fragen üben ist kostenlos, dazu 3 kostenlose Prüfungssimulationen. Mit Pro bekommst du unbegrenzte Prüfungssimulationen. Pro ist ein Einmalkauf ohne Abo, der Preis steht im App Store und bei Google Play."},
+          {"q": "Kann ich mit der Übersetzung den deutschen Text ersetzen?", "a": "Nein. Der echte Test ist auf Deutsch. Übersetzungen und Erklärungen helfen beim Verstehen, du solltest aber auch die deutschen Fragen lernen. Die Übersetzungen wurden noch nicht von Fachleuten geprüft. Im Zweifel gilt der deutsche Text."},
+          {"q": "Manche Fragen zur Politik sind veraltet. Was nun?", "a": "Einige Fragen, zum Beispiel wer die Regierung führt, ändern sich mit der Zeit. Die App weist in der Erklärung darauf hin. Prüfe solche Fragen vor deinem Termin auf der offiziellen Seite des BAMF."},
+          {"q": "Ist die App vom BAMF?", "a": "Nein. LiD ist eine unabhängige Lern-App von Cross Tech Edu und hat keine Verbindung zum Bundesamt für Migration und Flüchtlinge oder einer anderen Behörde."}
+        ]
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Möchtest du erfahren, wann die App startet?",
+        "body": "Schreib uns eine E-Mail, dann melden wir uns, sobald LiD im App Store und bei Google Play ist. Fragen und Feedback zur App kannst du ebenfalls an diese Adresse schicken.",
+        "email_label": "E-Mail",
+        "phone_label": "Telefon",
+        "zalo_label": "Zalo",
+        "zalo_cta": "Auf Zalo schreiben",
+        "zalo_hint": "QR-Code mit der Zalo-App scannen oder antippen, um den Chat zu öffnen.",
+        "zalo_qr_alt": "Zalo-QR-Code von Cross Tech Edu",
+        "office_label": "Büro",
+        "office_text": "Hanoi, Vietnam"
+      }
+    }
+  ]
+}
