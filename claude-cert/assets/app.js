@@ -810,6 +810,7 @@
       if (d.intro) h += '<p class="t2" style="margin-top:12px">' + T(d.intro) + '</p>';
       if (!isDeep) {
         h += '<p style="margin-top:12px">' + T(d.summary) + '</p>';
+        if (d.diagram) h += figure(d.diagram);
         h += '<div class="callout key"><div class="label">' + esc(u('keyPoints')) + '</div><ul>' + (d.keyPoints || []).map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
         (d.details || []).forEach(function (para) { h += '<p class="detail-para" style="margin-top:14px">' + T(para) + '</p>'; });
         if (d.pitfalls && d.pitfalls.length) h += '<div class="block callout pit"><div class="label">⚠ ' + esc(u('pitfalls')) + '</div><ul>' + d.pitfalls.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
