@@ -361,3 +361,13 @@ details.acc>div{padding-bottom:16px}
 .fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .fb.done{gap:4px}
 @media (max-width:640px){.rev-sum{grid-template-columns:1fr;gap:16px}}
+.fb{display:block;margin-top:12px}
+.fb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fb-v b{font-weight:600;margin-left:2px}
+.fb-v.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.fb-v[disabled]{opacity:.7;cursor:default}
+.fb-form{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.fb-notes{margin-top:10px;padding:4px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.fb-note{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.fb-note:last-child{border-bottom:0}
+.avatar.sm{width:32px;height:32px;font-size:.75rem}

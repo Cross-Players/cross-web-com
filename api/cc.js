@@ -271,8 +271,29 @@ module.exports = async function handler(req, res) {
       if (!EXAMS.has(exam) || !/^[\w.:-]{1,20}$/.test(lesson)) return send(res, 400, { error: 'bad_input' });
       if (!(await limit('fb:' + h(email).slice(0, 20), 40, 3600))) return send(res, 429, { error: 'too_many' });
       const rec = { exam, lesson, helpful: b.helpful === true ? 1 : b.helpful === false ? 0 : null, text: String(b.text || '').trim().slice(0, 1000), email, at: new Date().toISOString() };
-      await pipeline([['LPUSH', P + 'fb', JSON.stringify(rec)], ['LTRIM', P + 'fb', '0', '4999'], ['HINCRBY', P + 'fbc:' + exam + ':' + lesson, rec.helpful === 1 ? 'up' : rec.helpful === 0 ? 'down' : 'note', '1']]);
-      return send(res, 200, { ok: true });
+      const user = JSON.parse((await redis(['GET', P + 'user:' + email])) || 'null') || {};
+      // Public copy: one entry per learner per lesson (latest wins), shown under the lesson with a short name; email never leaves the server.
+      const pub = { lesson, helpful: rec.helpful, text: rec.text, name: displayName(user, email), at: rec.at, who: h('fbp:' + email).slice(0, 16) };
+      await pipeline([['LPUSH', P + 'fb', JSON.stringify(rec)], ['LTRIM', P + 'fb', '0', '4999'], ['HINCRBY', P + 'fbc:' + exam + ':' + lesson, rec.helpful === 1 ? 'up' : rec.helpful === 0 ? 'down' : 'note', '1'], ['HSET', P + 'fbp:' + exam, lesson + '|' + pub.who, JSON.stringify(pub)]]);
+      return send(res, 200, { ok: true, item: { name: pub.name, helpful: pub.helpful, text: pub.text, at: pub.at, mine: true } });
+    }
+    if (a === 'lesson_feedback') {
+      const exam = String((req.query && req.query.exam) || '');
+      if (!EXAMS.has(exam)) return send(res, 400, { error: 'bad_input' });
+      const email = await sessionEmail(req).catch(() => null);
+      const me = email ? h('fbp:' + email).slice(0, 16) : '';
+      const raw = (await redis(['HGETALL', P + 'fbp:' + exam])) || [];
+      const lessons = {};
+      for (let i = 0; i + 1 < raw.length; i += 2) {
+        let r; try { r = JSON.parse(raw[i + 1]); } catch (e) { continue; }
+        const L = lessons[r.lesson] || (lessons[r.lesson] = { up: 0, down: 0, notes: [], mine: null });
+        if (r.helpful === 1) L.up++; else if (r.helpful === 0) L.down++;
+        const item = { name: r.name, helpful: r.helpful, text: r.text, at: r.at };
+        if (r.who === me) { item.mine = true; L.mine = item; }
+        if (r.text) L.notes.push(item);
+      }
+      Object.values(lessons).forEach(L => { L.notes.sort((x, y) => (y.at > x.at ? 1 : -1)); L.notes = L.notes.slice(0, 50); });
+      return send(res, 200, { lessons });
     }
     if (a === 'feedback_export' || a === 'review_delete') {
       if (!ADMIN_KEY || req.headers['x-admin-key'] !== ADMIN_KEY) return send(res, 403, { error: 'forbidden' });

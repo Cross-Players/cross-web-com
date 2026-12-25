@@ -235,7 +235,11 @@
     fbAsk: ['Bài này có dễ hiểu không?', 'Was this lesson clear?'],
     fbYes: ['Dễ hiểu', 'Clear'],
     fbNo: ['Chưa rõ', 'Not clear'],
-    fbPh: ['Phần nào chưa rõ hoặc nên bổ sung? (không bắt buộc, chỉ Cross Tech Edu đọc)', 'What was unclear or missing? (optional, only Cross Tech Edu reads this)'],
+    fbPh: ['Phần nào chưa rõ hoặc nên bổ sung? Góp ý hiển thị công khai dưới bài học, kèm tên rút gọn của bạn.', 'What was unclear or missing? Your note is shown publicly under the lesson with your short name.'],
+    fbNotes: ['Góp ý ({n})', 'Notes ({n})'],
+    fbWrite: ['Viết góp ý', 'Write a note'],
+    fbEdit: ['Sửa góp ý của bạn', 'Edit your note'],
+    yourNote: ['Góp ý của bạn', 'Your note'],
     fbSend: ['Gửi góp ý', 'Send feedback'],
     fbThanks: ['Cảm ơn góp ý của bạn!', 'Thanks for the feedback!'],
     errGoogle: ['Không đăng nhập được bằng Google, bạn thử lại nhé.', 'Google sign-in did not work, please try again.'],
@@ -425,31 +429,62 @@
     });
   }
   function fbBlock(meta, lesson) {
-    var done = LS.get('cc.fb', {})[meta.slug + ':' + lesson];
-    if (!cfg.auth || !acct || !acct.token) return '';
-    if (done) return '<div class="fb done muted small">✓ ' + esc(u('fbThanks')) + '</div>';
-    return '<div class="fb" data-fb="' + esc(lesson) + '"><span class="small t2">' + esc(u('fbAsk')) + '</span><button class="btn sm ghost" data-fbv="1">👍 ' + esc(u('fbYes')) + '</button><button class="btn sm ghost" data-fbv="0">👎 ' + esc(u('fbNo')) + '</button></div>';
+    if (!cfg.auth) return '';
+    return '<div class="fb" data-fb="' + esc(lesson) + '"></div>';
   }
+  // Lesson feedback is public: counts, and notes with a short name, under each lesson. One entry per learner per lesson; sending again replaces it.
   function bindFb(meta) {
-    main.querySelectorAll('.fb[data-fb]').forEach(function (box) {
-      var lesson = box.dataset.fb;
+    var boxes = main.querySelectorAll('.fb[data-fb]');
+    if (!boxes.length) return;
+    var FB = {};
+    function draw(box) {
+      var lesson = box.dataset.fb, L = FB[lesson] || { up: 0, down: 0, notes: [], mine: null }, mine = L.mine;
+      var signed = !!(acct && acct.token);
+      var h = '<div class="fb-row"><span class="small t2">' + esc(u('fbAsk')) + '</span>' +
+        '<button class="btn sm ghost fb-v' + (mine && mine.helpful === 1 ? ' on' : '') + '" data-fbv="1"' + (signed ? '' : ' disabled') + '>👍 ' + esc(u('fbYes')) + ' <b>' + L.up + '</b></button>' +
+        '<button class="btn sm ghost fb-v' + (mine && mine.helpful === 0 ? ' on' : '') + '" data-fbv="0"' + (signed ? '' : ' disabled') + '>👎 ' + esc(u('fbNo')) + ' <b>' + L.down + '</b></button>';
+      if (L.notes.length) h += '<button class="btn sm ghost fb-toggle" aria-expanded="false">' + esc(u('fbNotes', { n: L.notes.length })) + '</button>';
+      if (signed) h += '<button class="btn sm ghost fb-write">' + esc(u(mine && mine.text ? 'fbEdit' : 'fbWrite')) + '</button>';
+      h += '</div><div class="fb-form" hidden></div>';
+      if (L.notes.length) h += '<div class="fb-notes" hidden>' + L.notes.map(function (r) {
+        var nm = r.name || '?';
+        return '<div class="fb-note"><span class="avatar sm" style="--h:' + avatarHue(nm) + '">' + esc(initials(nm)) + '</span><div><div class="rev-head"><b>' + esc(nm) + '</b><span>' + (r.helpful === 1 ? '👍' : r.helpful === 0 ? '👎' : '') + '</span><span class="muted small">' + dateStr(r.at) + '</span>' + (r.mine ? '<span class="pill gray">' + esc(u('yourNote')) + '</span>' : '') + '</div><p class="rev-text">' + esc(r.text).replace(/\n/g, '<br>') + '</p></div></div>';
+      }).join('') + '</div>';
+      box.innerHTML = h;
+      var form = box.querySelector('.fb-form');
+      function send(helpful, text, openAfter) {
+        return api('feedback', { method: 'POST', body: { exam: meta.slug, lesson: lesson, helpful: helpful, text: text } }).then(function (j) {
+          if (j.ok) {
+            var old = L.mine;
+            if (old && old.helpful === 1) L.up--; else if (old && old.helpful === 0) L.down--;
+            if (helpful === true) L.up++; else if (helpful === false) L.down++;
+            L.notes = L.notes.filter(function (n) { return !n.mine; });
+            L.mine = j.item; if (j.item.text) L.notes.unshift(j.item);
+            FB[lesson] = L; draw(box);
+            if (openAfter) box.querySelector('.fb-write').click();
+            if (text && !openAfter) { toast(u('fbThanks')); var nb = box.querySelector('.fb-notes'), tg = box.querySelector('.fb-toggle'); if (nb) { nb.hidden = false; tg.setAttribute('aria-expanded', 'true'); } }
+          } else if (j._status === 401) sessionLost();
+          else toast(j.error === 'too_many' ? u('errTooMany') : u('errServer'));
+        }, function () { toast(u('errServer')); });
+      }
+      function openForm(helpful) {
+        form.hidden = false;
+        form.innerHTML = '<textarea rows="2" maxlength="1000" placeholder="' + esc(u('fbPh')) + '">' + esc(mine && mine.text ? mine.text : '') + '</textarea><div class="row"><button class="btn sm primary">' + esc(u('fbSend')) + '</button><button class="btn sm ghost">' + esc(u('cancel')) + '</button></div>';
+        var bs = form.querySelectorAll('button');
+        bs[0].onclick = function () { send(helpful, form.querySelector('textarea').value); };
+        bs[1].onclick = function () { form.hidden = true; form.innerHTML = ''; };
+        try { form.querySelector('textarea').focus(); } catch (e) {}
+      }
       box.querySelectorAll('[data-fbv]').forEach(function (b) {
         b.onclick = function () {
           var helpful = b.dataset.fbv === '1';
-          box.innerHTML = '<textarea rows="2" maxlength="1000" placeholder="' + esc(u('fbPh')) + '"></textarea><div class="row"><button class="btn sm primary">' + esc(u('fbSend')) + '</button></div>';
-          var send = function () {
-            var text = box.querySelector('textarea').value;
-            api('feedback', { method: 'POST', body: { exam: meta.slug, lesson: lesson, helpful: helpful, text: text } }).then(function (j) {
-              if (j.ok) { var m = LS.get('cc.fb', {}); m[meta.slug + ':' + lesson] = helpful ? 1 : 0; LS.set('cc.fb', m); box.className = 'fb done muted small'; box.innerHTML = '✓ ' + esc(u('fbThanks')); }
-              else if (j._status === 401) sessionLost();
-              else toast(u('errServer'));
-            }, function () { toast(u('errServer')); });
-          };
-          box.querySelector('button').onclick = send;
-          if (helpful) send(); // a thumbs-up is sent at once; the note box is for "not clear"
+          send(helpful, mine && mine.text ? mine.text : '', !helpful);
         };
       });
-    });
+      var wr = box.querySelector('.fb-write'); if (wr) wr.onclick = function () { var m = L.mine; openForm(m ? (m.helpful === 1 ? true : m.helpful === 0 ? false : null) : null); };
+      var tg = box.querySelector('.fb-toggle'); if (tg) tg.onclick = function () { var nb = box.querySelector('.fb-notes'); nb.hidden = !nb.hidden; tg.setAttribute('aria-expanded', String(!nb.hidden)); };
+    }
+    api('lesson_feedback&exam=' + encodeURIComponent(meta.slug), { timeout: 8000 }).then(function (j) { FB = j.lessons || {}; boxes.forEach(draw); }, function () { boxes.forEach(draw); });
   }
 
   var DATA = { exams: null, byExam: {} };
