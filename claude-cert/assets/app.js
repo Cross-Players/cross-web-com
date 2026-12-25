@@ -106,7 +106,7 @@
     mockRules: ['Quy tắc bài thi thử', 'Mock exam rules'],
     mockRulesDeep: ['Giống cấu trúc đề thật: 4 scenario được bốc ngẫu nhiên từ 6, mỗi scenario 15 câu. Không hiện đáp án cho đến khi nộp bài. Câu chọn nhiều đáp án phải đúng hết mới được tính điểm.',
       'Mirrors the real structure: 4 scenarios drawn at random from 6, 15 questions each. Answers stay hidden until you submit. Multiple-response items score only if every pick is right.'],
-    mockRulesBasic: ['Không hiện đáp án cho đến khi nộp bài. Bản cơ bản này dùng toàn bộ ngân hàng câu của chứng chỉ.', 'Answers stay hidden until you submit. This essentials version uses the whole question bank for the certification.'],
+    mockRulesBasic: ['Không hiện đáp án cho đến khi nộp bài. Mỗi đề lấy ngẫu nhiên từ ngân hàng câu, giống số câu và thời gian của đề thật.', 'Answers stay hidden until you submit. Each attempt draws at random from the question bank, with the same item count and time as the real exam.'],
     minutes: ['phút', 'minutes'],
     scaled: ['Điểm quy đổi (ước tính)', 'Scaled score (estimate)'],
     scaledNote: ['Ước tính tuyến tính từ % câu đúng lên thang 100–1.000; ngưỡng đạt của đề thật là 720. Anthropic không công bố cách quy đổi chính xác.',
@@ -630,6 +630,10 @@
       if (!isDeep) {
         h += '<p style="margin-top:12px">' + T(d.summary) + '</p>';
         h += '<div class="callout key"><div class="label">' + esc(u('keyPoints')) + '</div><ul>' + (d.keyPoints || []).map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
+        (d.details || []).forEach(function (para) { h += '<p class="detail-para" style="margin-top:14px">' + T(para) + '</p>'; });
+        if (d.pitfalls && d.pitfalls.length) h += '<div class="block callout pit"><div class="label">⚠ ' + esc(u('pitfalls')) + '</div><ul>' + d.pitfalls.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
+        if (d.example) h += '<div class="block callout ex"><div class="label">' + esc(u('example')) + '</div>' + T(d.example) + '</div>';
+        if (d.examTip) h += '<div class="block callout tip"><div class="label">🎯 ' + esc(u('examTip')) + '</div>' + T(d.examTip) + '</div>';
         h += '<div class="row" style="margin-top:12px">' + learnedBox(meta.slug + ':d' + d.id) + '<a class="btn sm" href="' + base + '/practice?domain=' + d.id + '">' + esc(u('practiceDomain')) + '</a></div>';
       }
       (d.tasks || []).forEach(function (t) {

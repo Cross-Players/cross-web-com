@@ -1,6 +1,6 @@
 {
 "version": 1,
-"updated": "2026-12-24",
+"updated": "2026-12-25",
 "exams": [
 {
 "slug": "associate",
@@ -25,8 +25,8 @@
 "depth": "basic",
 "level": "foundations",
 "mock": {
-"count": 20,
-"minutes": 40
+"count": 70,
+"minutes": 120
 },
 "short": {
 "vi": "Associate Foundations",
@@ -85,9 +85,9 @@
 "num": 1,
 "stats": {
 "lessons": 6,
-"questions": 20,
-"cards": 0,
-"hours": 2,
+"questions": 100,
+"cards": 36,
+"hours": 8,
 "examItems": 70,
 "examMinutes": 120
 }
@@ -115,8 +115,8 @@
 "depth": "basic",
 "level": "foundations",
 "mock": {
-"count": 20,
-"minutes": 40
+"count": 70,
+"minutes": 120
 },
 "short": {
 "vi": "Developer Foundations",
@@ -191,9 +191,9 @@
 "num": 2,
 "stats": {
 "lessons": 8,
-"questions": 20,
-"cards": 0,
-"hours": 3,
+"questions": 100,
+"cards": 48,
+"hours": 9,
 "examItems": 70,
 "examMinutes": 120
 }
@@ -305,8 +305,8 @@
 "depth": "basic",
 "level": "professional",
 "mock": {
-"count": 20,
-"minutes": 40
+"count": 70,
+"minutes": 120
 },
 "short": {
 "vi": "Architect Professional",
@@ -373,9 +373,9 @@
 "num": 4,
 "stats": {
 "lessons": 7,
-"questions": 20,
-"cards": 0,
-"hours": 3,
+"questions": 100,
+"cards": 42,
+"hours": 8,
 "examItems": 70,
 "examMinutes": 120
 }
