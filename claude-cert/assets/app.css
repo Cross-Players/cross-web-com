@@ -287,3 +287,6 @@ details.acc>div{padding-bottom:16px}
 .gbtn{min-height:44px;display:flex;align-items:center;justify-content:center;width:100%;}
 .gbtn iframe{margin:0 auto!important;color-scheme:light;background:transparent!important;}
 .gbtn{color-scheme:light;}
+.acct-btn{height:36px;min-width:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+.acct-btn.on{padding:0;width:36px;background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.acct-btn[hidden]{display:none}

@@ -209,6 +209,8 @@
     gateLeadGoogle: ['Đăng nhập bằng tài khoản Google để lưu tiến độ học và học tiếp trên mọi thiết bị.', 'Sign in with your Google account to save your progress and continue on any device.'],
     privacyGoogle: ['Trang chỉ lấy email và tên từ tài khoản Google để đăng nhập và đồng bộ tiến độ. Chỉ khi bạn tick ô trên, Cross Tech Edu mới gửi email tin tức, ưu đãi.', 'Only your email and name are taken from Google, to sign you in and sync progress. Cross Tech Edu sends news and offers only if you tick the box above.'],
     signingIn: ['Đang đăng nhập…', 'Signing in…'],
+    signInBtn: ['Đăng nhập', 'Sign in'],
+    accountBtn: ['Tài khoản', 'Account'],
     privacyLink: ['Chính sách bảo mật', 'Privacy policy'],
     errGoogle: ['Không đăng nhập được bằng Google, bạn thử lại nhé.', 'Google sign-in did not work, please try again.'],
     errGoogleLoad: ['Không tải được nút đăng nhập Google. Kiểm tra kết nối mạng hoặc tắt trình chặn quảng cáo, rồi tải lại trang.', 'The Google sign-in button did not load. Check your connection or turn off your ad blocker, then reload the page.'],
@@ -268,7 +270,7 @@
     pushing = true;
     return api('progress', { method: 'PUT', body: { progress: prog } }).then(function (j) {
       pushing = false;
-      if (j._status === 401) { signedOut(); return false; }
+      if (j._status === 401) { sessionLost(); return false; }
       if (j.ok) { acct.syncedAt = Date.now(); LS.set('cc.account', acct); return true; }
       return false;
     }, function () { pushing = false; return false; });
@@ -276,9 +278,17 @@
   function pullProgress() {
     if (!acct || !acct.token) return Promise.resolve();
     return api('progress').then(function (j) {
-      if (j._status === 401) { signedOut(); return; }
+      if (j._status === 401) { sessionLost(); return; }
       if (j._status === 200) { prog = mergeProg(prog, j.progress); LS.set('cc.progress', prog); return pushProgress(); }
     }, function () {});
+  }
+  function sessionLost() { acct = null; localStorage.removeItem('cc.account'); applyAcct(); if (needGate()) route(); }
+  function applyAcct() {
+    var b = document.getElementById('acctBtn'); if (!b) return;
+    if (!cfg.auth) { b.hidden = true; return; }
+    b.hidden = false;
+    if (acct && acct.email) { b.textContent = acct.email.charAt(0).toUpperCase(); b.title = u('accountBtn') + ': ' + acct.email; b.setAttribute('aria-label', u('accountBtn')); b.className = 'acct-btn on'; }
+    else { b.textContent = u('signInBtn'); b.title = u('signInBtn'); b.setAttribute('aria-label', u('signInBtn')); b.className = 'acct-btn'; }
   }
   function signedOut() { try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {} acct = null; localStorage.removeItem('cc.account'); prog = emptyProg(); LS.set('cc.progress', prog); }
   function countVisit() {
@@ -417,6 +427,7 @@
 
   // ---------- chrome ----------
   function applyChrome() {
+    applyAcct();
     document.documentElement.lang = lang();
     document.documentElement.dataset.theme = settings.theme;
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang())); });
@@ -427,6 +438,7 @@
   document.querySelectorAll('[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { settings.lang = b.dataset.lang; saveSettings(); applyChrome(); rerender(); });
   });
+  document.getElementById('acctBtn').addEventListener('click', function () { if (acct && acct.token) { location.hash = '#/settings'; } else { location.hash = '#/'; route(); } });
   document.getElementById('biToggle').addEventListener('click', function () { settings.bi = !settings.bi; saveSettings(); applyChrome(); rerender(); });
   document.getElementById('themeToggle').addEventListener('click', function () {
     var isDark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -436,6 +448,7 @@
   // ---------- router ----------
   var current = { cleanup: null, rerender: null };
   function route() {
+    applyAcct();
     if (current.cleanup) { try { current.cleanup(); } catch (e) {} }
     current = { cleanup: null, rerender: null };
     var h = (location.hash || '#/').slice(1).split('?')[0];

@@ -54,7 +54,11 @@ async function limit(key, max, seconds) {
 async function sessionEmail(req) {
   const m = String(req.headers.authorization || '').match(/^Bearer\s+([A-Za-z0-9_-]{20,})$/);
   if (!m) return null;
-  return await redis(['GET', P + 'sess:' + h(m[1])]);
+  const v = await redis(['GET', P + 'sess:' + h(m[1])]);
+  if (!v) return null;
+  // Google sessions are stored as 'g|email'. Once Google sign-in is on, older email-only sessions stop working.
+  if (v.startsWith('g|')) return v.slice(2);
+  return authMode() === 'google' ? null : v;
 }
 
 function mailHtml(code, lang) {
@@ -81,7 +85,7 @@ async function createSession(email, consent, lang, extra) {
   const user = Object.assign({ email, createdAt: now }, prev || {}, { lastLogin: now, lang }, extra && extra.name ? { name: String(extra.name).slice(0, 120) } : {}, extra && extra.via ? { via: extra.via } : {});
   if (consent) { user.marketing = true; user.consentAt = now; }
   await pipeline([
-    ['SET', P + 'sess:' + h(token), email, 'EX', String(SESSION_DAYS * 86400)],
+    ['SET', P + 'sess:' + h(token), (extra && extra.via === 'google' ? 'g|' : '') + email, 'EX', String(SESSION_DAYS * 86400)],
     ['SET', ukey, JSON.stringify(user)],
     ['SADD', P + 'emails', email],
     ...(user.marketing ? [['SADD', P + 'marketing', email]] : [])
