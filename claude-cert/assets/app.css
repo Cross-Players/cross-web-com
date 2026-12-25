@@ -290,3 +290,35 @@ details.acc>div{padding-bottom:16px}
 .acct-btn{height:36px;min-width:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .acct-btn.on{padding:0;width:36px;background:var(--accent);color:var(--accent-ink);border-color:transparent}
 .acct-btn[hidden]{display:none}
+
+/* lesson diagrams */
+/* Diagram styles (shared by the site and the preview script). Colours come from the site's theme variables. */
+.dg{width:100%;height:auto;display:block;font-family:var(--font,system-ui,sans-serif)}
+.dg .box{fill:var(--surface,#fff);stroke:var(--border-2,#d6d0c2);stroke-width:1.5}
+.dg .box.acc{fill:var(--accent-soft,#fdeee4);stroke:var(--accent,#c2410c)}
+.dg .box.code{fill:var(--info-soft,#e6edfd);stroke:var(--info,#1d4ed8)}
+.dg .box.ok{fill:var(--ok-soft,#e3f4e8);stroke:var(--ok,#15803d)}
+.dg .box.bad{fill:var(--bad-soft,#fbe7e7);stroke:var(--bad,#b91c1c)}
+.dg .box.warn{fill:var(--warn-soft,#fbf1d6);stroke:var(--warn,#a16207)}
+.dg .box.muted{fill:var(--bg-2,#efece4);stroke:var(--border-2,#d6d0c2)}
+.dg .grp{fill:none;stroke:var(--border-2,#d6d0c2);stroke-width:1.2;stroke-dasharray:5 4}
+.dg .t{fill:var(--text,#1d1c1a);font-size:13px}
+.dg .th{fill:var(--text,#1d1c1a);font-size:13px;font-weight:700}
+.dg .ts{fill:var(--text-2,#55524b);font-size:11px}
+.dg .tc{fill:var(--text,#1d1c1a);font-size:12px;font-family:var(--mono,ui-monospace,monospace)}
+.dg .tl{fill:var(--text-2,#55524b);font-size:11px;font-style:italic}
+.dg .e{fill:none;stroke:var(--text-2,#55524b);stroke-width:1.6}
+.dg .e.acc{stroke:var(--accent,#c2410c)}
+.dg .e.bad{stroke:var(--bad,#b91c1c)}
+.dg .e.ok{stroke:var(--ok,#15803d)}
+.dg .e.dash{stroke-dasharray:5 4}
+.dg .ah{fill:var(--text-2,#55524b)}
+.dg .ah.acc{fill:var(--accent,#c2410c)}
+.dg .ah.bad{fill:var(--bad,#b91c1c)}
+.dg .ah.ok{fill:var(--ok,#15803d)}
+
+.dg-fig{margin:16px 0 4px;padding:14px 14px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);overflow-x:auto}
+.dg-fig .dg{min-width:520px}
+.dg-fig figcaption{margin-top:8px;font-size:.88rem;color:var(--text-2);line-height:1.5}
+.dg-fig .dg-src{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.dg-fig .dg-src a{color:var(--accent)}

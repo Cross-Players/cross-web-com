@@ -63,6 +63,7 @@
     home: ['Trang chủ', 'Home'],
     keyPoints: ['Ý chính', 'Key points'],
     pitfalls: ['Bẫy thường gặp', 'Common traps'],
+    dgSource: ['Sơ đồ do Cross Tech Edu vẽ lại dựa trên:', 'Diagram drawn by Cross Tech Edu, based on:'],
     example: ['Ví dụ', 'Example'],
     examTip: ['Mẹo làm bài', 'Exam tip'],
     markLearned: ['Đã học', 'Learned'],
@@ -641,6 +642,7 @@
         h += '<article class="task" id="t' + t.id.replace('.', '-') + '" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border)">';
         h += '<h3><span class="tid">' + esc(t.id) + '</span><span>' + T(t.title) + '</span></h3>';
         h += '<p>' + T(t.summary) + '</p>';
+        if (t.diagram) h += figure(t.diagram);
         h += '<div class="block callout key"><div class="label">' + esc(u('keyPoints')) + '</div><ul>' + t.keyPoints.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
         h += '<div class="block callout pit"><div class="label">⚠ ' + esc(u('pitfalls')) + '</div><ul>' + t.pitfalls.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
         if (t.example) h += '<div class="block callout ex"><div class="label">' + esc(u('example')) + '</div>' + T(t.example) + '</div>';
@@ -660,6 +662,10 @@
       a.addEventListener('click', function (ev) { ev.preventDefault(); var el = document.getElementById(a.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth' }); main.querySelectorAll('[data-jump]').forEach(function (x) { x.classList.toggle('on', x === a); }); history.replaceState(null, '', a.getAttribute('href')); });
     });
     if (focus) { var el = document.getElementById(focus); if (el) setTimeout(function () { el.scrollIntoView(); }, 30); }
+  }
+  function figure(dg) {
+    var src = dg.source || {};
+    return '<figure class="dg-fig">' + dg.svg + '<figcaption>' + T(dg.caption) + '<span class="dg-src">' + esc(u('dgSource')) + ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.label) + '</a></span></figcaption></figure>';
   }
   function shortTitle(s) { return s.length > 34 ? s.slice(0, 32) + '…' : s; }
   function learnedBox(key) { return '<label class="learned"><input type="checkbox" data-learn="' + esc(key) + '"' + (prog.learned[key] ? ' checked' : '') + '> ' + esc(u('markLearned')) + '</label>'; }
