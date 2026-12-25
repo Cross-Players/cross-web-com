@@ -1,0 +1,20 @@
+{
+  "slug": "einbuergerungstest/impressum",
+  "translation_key": "lid-impressum",
+  "meta": {
+    "lang": "de",
+    "title": "Impressum | Einbürgerungstest-App LiD | Cross Tech Edu",
+    "description": "Impressum / Legal notice: Anbieter der Einbürgerungstest-App LiD und der Website crosstechedu.com.",
+    "breadcrumb": "Impressum",
+    "updated": "2026-12-25"
+  },
+  "blocks": [
+    {
+      "type": "legal",
+      "data": {
+        "title": "Impressum / Legal notice",
+        "body": "## Angaben gemäß § 5 DDG\n\n**CÔNG TY TNHH CÔNG NGHỆ VÀ GIÁO DỤC CROSS**  \n(Cross Technology and Education Company Limited, „Cross Tech Edu“)  \nRechtsform: Gesellschaft mit beschränkter Haftung nach vietnamesischem Recht (Công ty TNHH)  \nNo. 24 - K7, Ciputra Urban Area, Phu Thuong Ward, Tay Ho District, Hanoi  \nVietnam\n\n**Vertreten durch:** Nguyen Quyen Anh\n\n**Kontakt**  \nE-Mail: [contact@crosstechedu.com](mailto:contact@crosstechedu.com)  \nTelefon: +84 338 305 895\n\n**Unternehmenskennzahl / Steuernummer (Mã số doanh nghiệp):** 0110912217\n\n**Verantwortlich für den Inhalt:** Nguyen Quyen Anh, Anschrift wie oben\n\n## Hinweise\n\nDie App „Einbürgerungstest – LiD“ ist ein unabhängiges Lernangebot von Cross Tech Edu. Sie ist kein Angebot des Bundesamts für Migration und Flüchtlinge (BAMF) oder einer anderen Behörde.\n\nWir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.\n\nDatenschutz: [Datenschutzerklärung](/products/lid/privacy/)\n\n---\n\n## Legal notice (English)\n\n**CÔNG TY TNHH CÔNG NGHỆ VÀ GIÁO DỤC CROSS** (Cross Technology and Education Company Limited, “Cross Tech Edu”), a limited liability company under Vietnamese law  \nNo. 24 - K7, Ciputra Urban Area, Phu Thuong Ward, Tay Ho District, Hanoi, Vietnam\n\n**Represented by:** Nguyen Quyen Anh  \n**Email:** [contact@crosstechedu.com](mailto:contact@crosstechedu.com) · **Phone:** +84 338 305 895  \n**Enterprise / tax code:** 0110912217\n\nThe app “Einbürgerungstest – LiD” is an independent study tool by Cross Tech Edu and is not affiliated with BAMF or any government authority."
+      }
+    }
+  ]
+}

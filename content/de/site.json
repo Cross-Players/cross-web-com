@@ -15,10 +15,22 @@
     "search_empty": "Keine passenden Ergebnisse."
   },
   "nav": [
-    {"label": "Funktionen", "href": "/einbuergerungstest/#funktionen"},
-    {"label": "So lernst du", "href": "/einbuergerungstest/#lernplan"},
-    {"label": "Fragen & Antworten", "href": "/einbuergerungstest/#faq"},
-    {"label": "Cross Tech Edu", "href": "/en/"}
+    {
+      "label": "Funktionen",
+      "href": "/einbuergerungstest/#funktionen"
+    },
+    {
+      "label": "So lernst du",
+      "href": "/einbuergerungstest/#lernplan"
+    },
+    {
+      "label": "Fragen & Antworten",
+      "href": "/einbuergerungstest/#faq"
+    },
+    {
+      "label": "Cross Tech Edu",
+      "href": "/en/"
+    }
   ],
   "blog": {
     "meta_title": "Blog | Cross Tech Edu",
@@ -37,24 +49,49 @@
     "back": "Alle Artikel",
     "more": "Weitere Artikel"
   },
-  "header_cta": {"label": "Benachrichtigen", "href": "/einbuergerungstest/#contact"},
+  "header_cta": {
+    "label": "Benachrichtigen",
+    "href": "/einbuergerungstest/#contact"
+  },
   "footer": {
     "tagline": "Cross Tech Edu entwickelt Lern-Apps und Software.",
     "columns": [
       {
         "title": "Einbürgerungstest-App",
         "links": [
-          {"label": "Funktionen", "href": "/einbuergerungstest/#funktionen"},
-          {"label": "Fragen & Antworten", "href": "/einbuergerungstest/#faq"},
-          {"label": "Datenschutz", "href": "/products/lid/privacy/"}
+          {
+            "label": "Funktionen",
+            "href": "/einbuergerungstest/#funktionen"
+          },
+          {
+            "label": "Fragen & Antworten",
+            "href": "/einbuergerungstest/#faq"
+          },
+          {
+            "label": "Datenschutz",
+            "href": "/products/lid/privacy/"
+          },
+          {
+            "label": "Impressum",
+            "href": "/einbuergerungstest/impressum/"
+          }
         ]
       },
       {
         "title": "Unternehmen",
         "links": [
-          {"label": "Cross Tech Edu (English)", "href": "/en/"},
-          {"label": "Unsere Produkte (English)", "href": "/en/products/"},
-          {"label": "Kontakt", "href": "/einbuergerungstest/#contact"}
+          {
+            "label": "Cross Tech Edu (English)",
+            "href": "/en/"
+          },
+          {
+            "label": "Unsere Produkte (English)",
+            "href": "/en/products/"
+          },
+          {
+            "label": "Kontakt",
+            "href": "/einbuergerungstest/#contact"
+          }
         ]
       }
     ],
