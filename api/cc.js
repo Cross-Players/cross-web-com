@@ -20,6 +20,16 @@ const P = 'cc:';
 const SESSION_DAYS = 180;
 const MAX_PROGRESS = 400 * 1024;
 
+const EXAMS = new Set(['associate', 'developer-f', 'ccar-f', 'architect-p']);
+// Public name on a review: first name + initial of the last word, e.g. "Hải Vũ" -> "Hải V."; no name -> "Học viên".
+function displayName(user) {
+  const g = String(user.given || '').trim(), f = String(user.family || '').trim();
+  if (g) return g.slice(0, 30) + (f ? ' ' + f.charAt(0).toUpperCase() + '.' : '');
+  const w = String(user.name || '').trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return 'Học viên';
+  if (w.length === 1) return w[0].slice(0, 30);
+  return (w[0].slice(0, 30) + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.');
+}
 const hasRedis = () => !!(R_URL && R_TOKEN);
 const hasAuth = () => hasRedis();
 // 'google' when a Google client id is set; else 'code' with Brevo; else 'email' (email-only, no code)
@@ -82,7 +92,7 @@ async function createSession(email, consent, lang, extra) {
   const now = new Date().toISOString();
   const ukey = P + 'user:' + email;
   const prev = JSON.parse((await redis(['GET', ukey])) || 'null');
-  const user = Object.assign({ email, createdAt: now }, prev || {}, { lastLogin: now, lang }, extra && extra.name ? { name: String(extra.name).slice(0, 120) } : {}, extra && extra.via ? { via: extra.via } : {});
+  const user = Object.assign({ email, createdAt: now }, prev || {}, { lastLogin: now, lang }, extra && extra.name ? { name: String(extra.name).slice(0, 120), given: String(extra.given || '').slice(0, 60), family: String(extra.family || '').slice(0, 60) } : {}, extra && extra.via ? { via: extra.via } : {});
   if (consent) { user.marketing = true; user.consentAt = now; }
   await pipeline([
     ['SET', P + 'sess:' + h(token), (extra && extra.via === 'google' ? 'g|' : '') + email, 'EX', String(SESSION_DAYS * 86400)],
@@ -108,7 +118,7 @@ async function verifyGoogle(cred) {
   if (!iss || t.aud !== GOOGLE_ID || !verified || !fresh) return null;
   const email = normEmail(t.email);
   if (!validEmail(email)) return null;
-  return { email, name: t.name || '' };
+  return { email, name: t.name || '', given: t.given_name || '', family: t.family_name || '' };
 }
 
 module.exports = async function handler(req, res) {
@@ -160,7 +170,7 @@ module.exports = async function handler(req, res) {
       if (!(await limit('ipg:' + h(ip(req)).slice(0, 20), 60, 3600))) return send(res, 429, { error: 'too_many' });
       const g = await verifyGoogle(cred);
       if (!g) return send(res, 401, { error: 'bad_token' });
-      return send(res, 200, await createSession(g.email, !!b.consent, b.lang === 'en' ? 'en' : 'vi', { name: g.name, via: 'google' }));
+      return send(res, 200, await createSession(g.email, !!b.consent, b.lang === 'en' ? 'en' : 'vi', { name: g.name, given: g.given, family: g.family, via: 'google' }));
     }
 
     if (a === 'login' && req.method === 'POST') {
@@ -208,6 +218,73 @@ module.exports = async function handler(req, res) {
       if (m) await redis(['DEL', P + 'sess:' + h(m[1])]);
       return send(res, 200, { ok: true });
     }
+    // ---- course reviews (public read, one per signed-in learner per exam) ----
+    if (a === 'ratings') {
+      const slugs = [...EXAMS];
+      const vals = await pipeline(slugs.map(x => ['HVALS', P + 'rev:' + x]));
+      const out = {};
+      slugs.forEach((x, i) => {
+        const rs = (vals[i] || []).map(v => { try { return JSON.parse(v).rating; } catch (e) { return 0; } }).filter(r => r >= 1 && r <= 5);
+        out[x] = { count: rs.length, avg: rs.length ? Math.round(rs.reduce((t, r) => t + r, 0) / rs.length * 10) / 10 : 0 };
+      });
+      return send(res, 200, { ratings: out });
+    }
+    if (a === 'reviews') {
+      const exam = String((req.query && req.query.exam) || '');
+      if (!EXAMS.has(exam)) return send(res, 400, { error: 'bad_exam' });
+      const raw = (await redis(['HGETALL', P + 'rev:' + exam])) || [];
+      const me = await sessionEmail(req);
+      const items = []; let mine = null; const dist = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      for (let i = 0; i < raw.length; i += 2) {
+        let r; try { r = JSON.parse(raw[i + 1]); } catch (e) { continue; }
+        if (!r || !(r.rating >= 1 && r.rating <= 5)) continue;
+        dist[r.rating]++;
+        const item = { name: r.name || '', rating: r.rating, text: r.text || '', at: r.at };
+        if (me && raw[i] === me) { mine = item; item.mine = true; }
+        items.push(item);
+      }
+      items.sort((x, y) => (y.at || '').localeCompare(x.at || ''));
+      const count = items.length, avg = count ? Math.round(items.reduce((t, x) => t + x.rating, 0) / count * 10) / 10 : 0;
+      return send(res, 200, { summary: { avg, count, dist }, items: items.slice(0, 100), mine });
+    }
+    if (a === 'review' && req.method === 'POST') {
+      const email = await sessionEmail(req);
+      if (!email) return send(res, 401, { error: 'unauthorized' });
+      const b = await body(req);
+      const exam = String(b.exam || ''), rating = parseInt(b.rating, 10);
+      const text = String(b.text || '').replace(/\s+\n/g, '\n').trim().slice(0, 1000);
+      if (!EXAMS.has(exam) || !(rating >= 1 && rating <= 5)) return send(res, 400, { error: 'bad_input' });
+      if (!(await limit('rv:' + h(email).slice(0, 20), 10, 3600))) return send(res, 429, { error: 'too_many' });
+      const user = JSON.parse((await redis(['GET', P + 'user:' + email])) || 'null') || {};
+      const name = displayName(user, email);
+      const prev = JSON.parse((await redis(['HGET', P + 'rev:' + exam, email])) || 'null');
+      const rec = { rating, text, name, at: new Date().toISOString(), first: (prev && prev.first) || new Date().toISOString() };
+      await redis(['HSET', P + 'rev:' + exam, email, JSON.stringify(rec)]);
+      return send(res, 200, { ok: true, review: { name, rating, text, at: rec.at, mine: true } });
+    }
+    // ---- private lesson feedback (only the site owner reads it) ----
+    if (a === 'feedback' && req.method === 'POST') {
+      const email = await sessionEmail(req);
+      if (!email) return send(res, 401, { error: 'unauthorized' });
+      const b = await body(req);
+      const exam = String(b.exam || ''), lesson = String(b.lesson || '').slice(0, 20);
+      if (!EXAMS.has(exam) || !/^[\w.:-]{1,20}$/.test(lesson)) return send(res, 400, { error: 'bad_input' });
+      if (!(await limit('fb:' + h(email).slice(0, 20), 40, 3600))) return send(res, 429, { error: 'too_many' });
+      const rec = { exam, lesson, helpful: b.helpful === true ? 1 : b.helpful === false ? 0 : null, text: String(b.text || '').trim().slice(0, 1000), email, at: new Date().toISOString() };
+      await pipeline([['LPUSH', P + 'fb', JSON.stringify(rec)], ['LTRIM', P + 'fb', '0', '4999'], ['HINCRBY', P + 'fbc:' + exam + ':' + lesson, rec.helpful === 1 ? 'up' : rec.helpful === 0 ? 'down' : 'note', '1']]);
+      return send(res, 200, { ok: true });
+    }
+    if (a === 'feedback_export' || a === 'review_delete') {
+      if (!ADMIN_KEY || req.headers['x-admin-key'] !== ADMIN_KEY) return send(res, 403, { error: 'forbidden' });
+      if (a === 'review_delete') {
+        const b = await body(req); const exam = String(b.exam || '');
+        if (!EXAMS.has(exam) || !b.email) return send(res, 400, { error: 'bad_input' });
+        return send(res, 200, { deleted: await redis(['HDEL', P + 'rev:' + exam, normEmail(b.email)]) });
+      }
+      const list = ((await redis(['LRANGE', P + 'fb', '0', '4999'])) || []).map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean);
+      return send(res, 200, { feedback: list });
+    }
+
     if (a === 'export') {
       if (!ADMIN_KEY || req.headers['x-admin-key'] !== ADMIN_KEY) return send(res, 403, { error: 'forbidden' });
       const which = (req.query && req.query.list) === 'all' ? 'emails' : 'marketing';

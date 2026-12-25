@@ -31,3 +31,6 @@ Redeploy after adding environment variables.
 
 ### Google sign-in
 Set `GOOGLE_CLIENT_ID` (an OAuth 2.0 *Web application* client id from Google Cloud, with `https://www.crosstechedu.com` and `https://crosstechedu.com` as Authorized JavaScript origins; no client secret needed) and redeploy. Sign-in then becomes Google only: the server checks each Google ID token with Google's tokeninfo endpoint (issuer, audience = this client id, verified email, expiry), and email-only login is refused.
+
+### Reviews and feedback
+Course reviews: `GET ?a=reviews&exam=<slug>` (public, newest first), `GET ?a=ratings` (average and count per exam), `POST ?a=review` (signed in; one review per learner per exam, editable). Lesson feedback: `POST ?a=feedback` (signed in; private). Admin, with header `x-admin-key: $CC_ADMIN_KEY`: `GET ?a=feedback_export` (JSON) and `POST ?a=review_delete` with `{exam, email}`. The site asks for a review after a finished mock exam, or after a practice session once 30+ questions of that exam are answered; 'Later' snoozes 7 days, at most 3 asks.

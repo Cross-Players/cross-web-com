@@ -213,6 +213,31 @@
     signInBtn: ['Đăng nhập', 'Sign in'],
     accountBtn: ['Tài khoản', 'Account'],
     privacyLink: ['Chính sách bảo mật', 'Privacy policy'],
+    reviewsTitle: ['Đánh giá', 'Reviews'],
+    reviewsN: ['{n} đánh giá', '{n} reviews'],
+    starsN: ['{n} sao', '{n} stars'],
+    noReviews: ['Chưa có đánh giá', 'No reviews yet'],
+    beFirst: ['Chưa có đánh giá nào. Bạn có thể là người đầu tiên.', 'No reviews yet. You could be the first.'],
+    onlyLearners: ['Chỉ học viên đã đăng nhập mới viết được đánh giá.', 'Only signed-in learners can write a review.'],
+    writeReview: ['Viết đánh giá', 'Write a review'],
+    editReview: ['Sửa đánh giá của bạn', 'Edit your review'],
+    yourRating: ['Bạn chấm mấy sao?', 'Your rating'],
+    reviewPh: ['Chia sẻ trải nghiệm: phần nào hữu ích, phần nào cần cải thiện (không bắt buộc)', 'Share what helped and what could be better (optional)'],
+    sendReview: ['Gửi đánh giá', 'Post review'],
+    cancel: ['Huỷ', 'Cancel'],
+    pickStars: ['Chọn số sao trước nhé.', 'Pick a star rating first.'],
+    reviewThanks: ['Cảm ơn bạn đã đánh giá!', 'Thanks for your review!'],
+    yourReviewTag: ['Đánh giá của bạn', 'Your review'],
+    showMore: ['Xem thêm', 'Show more'],
+    askTitle: ['Bạn thấy khoá ôn {x} thế nào?', 'How is the {x} prep going for you?'],
+    askLead: ['Đánh giá của bạn giúp người học sau chọn tài liệu, và giúp mình biết cần cải thiện gì.', 'Your review helps other learners and tells us what to improve.'],
+    later: ['Để sau', 'Later'],
+    fbAsk: ['Bài này có dễ hiểu không?', 'Was this lesson clear?'],
+    fbYes: ['Dễ hiểu', 'Clear'],
+    fbNo: ['Chưa rõ', 'Not clear'],
+    fbPh: ['Phần nào chưa rõ hoặc nên bổ sung? (không bắt buộc, chỉ Cross Tech Edu đọc)', 'What was unclear or missing? (optional, only Cross Tech Edu reads this)'],
+    fbSend: ['Gửi góp ý', 'Send feedback'],
+    fbThanks: ['Cảm ơn góp ý của bạn!', 'Thanks for the feedback!'],
     errGoogle: ['Không đăng nhập được bằng Google, bạn thử lại nhé.', 'Google sign-in did not work, please try again.'],
     errGoogleLoad: ['Không tải được nút đăng nhập Google. Kiểm tra kết nối mạng hoặc tắt trình chặn quảng cáo, rồi tải lại trang.', 'The Google sign-in button did not load. Check your connection or turn off your ad blocker, then reload the page.'],
     account: ['Tài khoản', 'Account'],
@@ -306,6 +331,126 @@
     el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>' + Number(el.dataset.n).toLocaleString(lang() === 'vi' ? 'vi-VN' : 'en-US') + '</b> ' + esc(u('visits'));
   }
   function needGate() { return cfg.auth && !(acct && acct.token); }
+  // ---------- ratings & reviews ----------
+  function starsHtml(v, cls) {
+    var h = '<span class="stars ' + (cls || '') + '" aria-label="' + v + '/5">';
+    for (var i = 1; i <= 5; i++) h += '<i class="' + (v >= i - 0.25 ? 'on' : v >= i - 0.75 ? 'half' : '') + '">★</i>';
+    return h + '</span>';
+  }
+  function num1(v) { return (Math.round(v * 10) / 10).toFixed(1).replace('.', lang() === 'vi' ? ',' : '.'); }
+  function ratingLine(slug) {
+    var r = DATA.ratings && DATA.ratings[slug];
+    if (!r) return '';
+    if (!r.count) return '<div class="rating-line muted small">' + starsHtml(0, 'sm') + ' ' + esc(u('noReviews')) + '</div>';
+    return '<div class="rating-line">' + starsHtml(r.avg, 'sm') + ' <b>' + num1(r.avg) + '</b> <span class="muted small">(' + esc(u('reviewsN', { n: r.count })) + ')</span></div>';
+  }
+  function loadRatings() {
+    if (!cfg.auth) return Promise.resolve();
+    return api('ratings', { timeout: 6000 }).then(function (j) { if (j.ratings) { DATA.ratings = j.ratings; if (current.rerender === viewHome) viewHome(); } }, function () {});
+  }
+  function dateStr(iso) { var d = new Date(iso); return isNaN(d) ? '' : String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); }
+  function initials(name) { var w = String(name || '?').replace(/\./g, '').trim().split(/\s+/); return ((w[0] || '?').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase(); }
+  function avatarHue(name) { var x = 0; for (var i = 0; i < name.length; i++) x = (x * 31 + name.charCodeAt(i)) % 360; return x; }
+  function reviewsSection(meta) { return '<section class="card reviews" id="revBox" data-exam="' + esc(meta.slug) + '"><h2>' + esc(u('reviewsTitle')) + '</h2><div class="loading"><div class="spinner"></div></div></section>'; }
+  function fillReviews(meta, openForm) {
+    var box = document.getElementById('revBox'); if (!box) return;
+    if (!cfg.auth) { box.remove(); return; }
+    api('reviews&exam=' + encodeURIComponent(meta.slug), { timeout: 8000 }).then(function (j) {
+      box = document.getElementById('revBox'); if (!box || !j.summary) return;
+      DATA.myReview = DATA.myReview || {}; DATA.myReview[meta.slug] = j.mine || null;
+      DATA.ratings = DATA.ratings || {}; DATA.ratings[meta.slug] = { avg: j.summary.avg, count: j.summary.count };
+      var sm = j.summary, max = Math.max(1, sm.dist[1], sm.dist[2], sm.dist[3], sm.dist[4], sm.dist[5]);
+      var h = '<h2>' + esc(u('reviewsTitle')) + '</h2><div class="rev-sum"><div class="rev-big"><b>' + (sm.count ? num1(sm.avg) : '–') + '</b>' + starsHtml(sm.avg) + '<span class="muted">' + esc(u('reviewsN', { n: sm.count })) + '</span></div><div class="rev-bars">';
+      for (var st = 5; st >= 1; st--) h += '<div class="rev-bar"><span>' + esc(u('starsN', { n: st })) + '</span><div class="bar gold"><i style="width:' + Math.round(sm.dist[st] * 100 / max) + '%"></i></div><b>' + sm.dist[st] + '</b></div>';
+      h += '</div></div><div class="spread rev-actions"><p class="muted small" style="margin:0">' + esc(u('onlyLearners')) + '</p>' + (acct && acct.token ? '<button class="btn primary sm" id="revWrite">' + esc(u(j.mine ? 'editReview' : 'writeReview')) + '</button>' : '') + '</div><div id="revForm"></div>';
+      if (!sm.count) h += '<p class="t2" style="margin-top:14px">' + esc(u('beFirst')) + '</p>';
+      h += '<div class="rev-list">' + j.items.map(function (r, i) {
+        var nm = r.name || '?', hue = avatarHue(nm);
+        return '<div class="rev-item' + (i >= 8 ? ' more' : '') + '"><span class="avatar" style="--h:' + hue + '">' + esc(initials(nm)) + '</span><div><div class="rev-head"><b>' + esc(nm) + '</b>' + starsHtml(r.rating, 'sm') + '<span class="muted small">' + dateStr(r.at) + '</span>' + (r.mine ? '<span class="pill gray">' + esc(u('yourReviewTag')) + '</span>' : '') + '</div>' + (r.text ? '<p class="rev-text">' + esc(r.text).replace(/\n/g, '<br>') + '</p>' : '') + '</div></div>';
+      }).join('') + '</div>';
+      if (j.items.length > 8) h += '<button class="btn ghost sm" id="revMore">' + esc(u('showMore')) + '</button>';
+      box.innerHTML = h;
+      var wb = document.getElementById('revWrite'); if (wb) wb.onclick = function () { reviewForm(meta, document.getElementById('revForm'), j.mine); };
+      var mb = document.getElementById('revMore'); if (mb) mb.onclick = function () { box.classList.add('show-all'); mb.remove(); };
+      if (openForm && acct && acct.token) { reviewForm(meta, document.getElementById('revForm'), j.mine, openForm); box.scrollIntoView({ behavior: 'smooth' }); }
+    }, function () { box.innerHTML = '<h2>' + esc(u('reviewsTitle')) + '</h2><p class="muted">' + esc(u('errServer')) + '</p>'; });
+  }
+  function reviewForm(meta, el, mine, preset, onDone) {
+    if (!el) return;
+    var rating = typeof preset === 'number' ? preset : (mine ? mine.rating : 0);
+    var h = '<div class="rev-form"><div class="label">' + esc(u('yourRating')) + '</div><div class="star-pick" role="radiogroup">';
+    for (var i = 1; i <= 5; i++) h += '<button type="button" role="radio" aria-label="' + i + '" data-star="' + i + '"' + (i <= rating ? ' class="on"' : '') + '>★</button>';
+    h += '</div><textarea id="revText" rows="4" maxlength="1000" placeholder="' + esc(u('reviewPh')) + '">' + esc(mine ? mine.text : '') + '</textarea><p class="gate-err" id="revErr" hidden></p><div class="row"><button class="btn primary sm" id="revSend">' + esc(u('sendReview')) + '</button><button class="btn ghost sm" id="revCancel">' + esc(u('cancel')) + '</button></div></div>';
+    el.innerHTML = h;
+    var btns = el.querySelectorAll('[data-star]');
+    function paint(v) { btns.forEach(function (b) { b.classList.toggle('on', Number(b.dataset.star) <= v); }); }
+    btns.forEach(function (b) { b.onclick = function () { rating = Number(b.dataset.star); paint(rating); }; b.onmouseenter = function () { paint(Number(b.dataset.star)); }; b.onmouseleave = function () { paint(rating); }; });
+    el.querySelector('#revCancel').onclick = function () { el.innerHTML = ''; if (onDone) onDone(false); };
+    el.querySelector('#revSend').onclick = function () {
+      var err = el.querySelector('#revErr');
+      if (!rating) { err.textContent = u('pickStars'); err.hidden = false; return; }
+      var sb = el.querySelector('#revSend'); sb.disabled = true;
+      api('review', { method: 'POST', body: { exam: meta.slug, rating: rating, text: el.querySelector('#revText').value } }).then(function (j) {
+        sb.disabled = false;
+        if (j.ok) { localStorage.setItem('cc.reviewed.' + meta.slug, '1'); toast(u('reviewThanks')); el.innerHTML = ''; if (onDone) onDone(true); else fillReviews(meta); loadRatings(); return; }
+        if (j._status === 401) { sessionLost(); return; }
+        err.textContent = j.error === 'too_many' ? u('errTooMany') : u('errServer'); err.hidden = false;
+      }, function () { sb.disabled = false; err.textContent = u('errServer'); err.hidden = false; });
+    };
+  }
+  // Ask for a review at a natural moment: after a finished mock exam, or after a practice session once
+  // the learner has answered at least 30 questions of this exam. Snooze 7 days after "Later", ask at most 3 times.
+  function askCard(meta, exam, afterMock) {
+    if (!cfg.auth || !acct || !acct.token) return '';
+    if (localStorage.getItem('cc.reviewed.' + meta.slug)) return '';
+    if (DATA.myReview && DATA.myReview[meta.slug]) return '';
+    var ask = LS.get('cc.revAsk.' + meta.slug, { n: 0, until: 0 });
+    if (ask.n >= 3 || Date.now() < ask.until) return '';
+    var answered = exam.questions.filter(function (q) { return prog.q[q.id]; }).length;
+    if (!afterMock && answered < 30) return '';
+    var h = '<div class="card ask-card" id="askCard"><div class="spread" style="align-items:flex-start"><div class="stack" style="gap:6px"><h3 style="margin:0">' + esc(u('askTitle', { x: pick(meta.short) })) + '</h3><p class="t2 small" style="margin:0">' + esc(u('askLead')) + '</p></div><button class="btn ghost sm" id="askLater">' + esc(u('later')) + '</button></div><div class="star-pick big" id="askStars">';
+    for (var i = 1; i <= 5; i++) h += '<button type="button" data-ask="' + i + '" aria-label="' + i + '">★</button>';
+    return h + '</div><div id="askForm"></div></div>';
+  }
+  function bindAsk(meta) {
+    var c = document.getElementById('askCard'); if (!c) return;
+    api('reviews&exam=' + encodeURIComponent(meta.slug), { timeout: 6000 }).then(function (j) { if (j && j.mine) { DATA.myReview = DATA.myReview || {}; DATA.myReview[meta.slug] = j.mine; localStorage.setItem('cc.reviewed.' + meta.slug, '1'); var cc = document.getElementById('askCard'); if (cc && !cc.querySelector('.rev-form')) cc.remove(); } }, function () {});
+    var ask = LS.get('cc.revAsk.' + meta.slug, { n: 0, until: 0 }); ask.n++; ask.until = Date.now() + 2 * 864e5; LS.set('cc.revAsk.' + meta.slug, ask);
+    document.getElementById('askLater').onclick = function () { ask.until = Date.now() + 7 * 864e5; LS.set('cc.revAsk.' + meta.slug, ask); c.remove(); };
+    c.querySelectorAll('[data-ask]').forEach(function (b) {
+      b.onclick = function () {
+        document.getElementById('askStars').remove();
+        reviewForm(meta, document.getElementById('askForm'), null, Number(b.dataset.ask), function (ok) { if (ok) c.innerHTML = '<p style="margin:0"><b>' + esc(u('reviewThanks')) + '</b></p>'; else c.remove(); });
+      };
+    });
+  }
+  function fbBlock(meta, lesson) {
+    var done = LS.get('cc.fb', {})[meta.slug + ':' + lesson];
+    if (!cfg.auth || !acct || !acct.token) return '';
+    if (done) return '<div class="fb done muted small">✓ ' + esc(u('fbThanks')) + '</div>';
+    return '<div class="fb" data-fb="' + esc(lesson) + '"><span class="small t2">' + esc(u('fbAsk')) + '</span><button class="btn sm ghost" data-fbv="1">👍 ' + esc(u('fbYes')) + '</button><button class="btn sm ghost" data-fbv="0">👎 ' + esc(u('fbNo')) + '</button></div>';
+  }
+  function bindFb(meta) {
+    main.querySelectorAll('.fb[data-fb]').forEach(function (box) {
+      var lesson = box.dataset.fb;
+      box.querySelectorAll('[data-fbv]').forEach(function (b) {
+        b.onclick = function () {
+          var helpful = b.dataset.fbv === '1';
+          box.innerHTML = '<textarea rows="2" maxlength="1000" placeholder="' + esc(u('fbPh')) + '"></textarea><div class="row"><button class="btn sm primary">' + esc(u('fbSend')) + '</button></div>';
+          var send = function () {
+            var text = box.querySelector('textarea').value;
+            api('feedback', { method: 'POST', body: { exam: meta.slug, lesson: lesson, helpful: helpful, text: text } }).then(function (j) {
+              if (j.ok) { var m = LS.get('cc.fb', {}); m[meta.slug + ':' + lesson] = helpful ? 1 : 0; LS.set('cc.fb', m); box.className = 'fb done muted small'; box.innerHTML = '✓ ' + esc(u('fbThanks')); }
+              else if (j._status === 401) sessionLost();
+              else toast(u('errServer'));
+            }, function () { toast(u('errServer')); });
+          };
+          box.querySelector('button').onclick = send;
+          if (helpful) send(); // a thumbs-up is sent at once; the note box is for "not clear"
+        };
+      });
+    });
+  }
 
   var DATA = { exams: null, byExam: {} };
   var main = document.getElementById('main');
@@ -522,7 +667,7 @@
       var isDeep = e.depth === 'deep';
       h += '<a class="card link exam-card' + (isDeep ? ' featured' : '') + '" href="#/exam/' + e.slug + '">';
       h += '<div class="spread"><span class="code">' + e.num + ' · ' + esc(e.code) + '</span><span class="pill ' + (isDeep ? '' : 'gray') + '">' + esc(u(isDeep ? 'deep' : 'basic')) + '</span></div>';
-      h += '<h3>' + P(e.name) + '</h3>';
+      h += '<h3>' + P(e.name) + '</h3>' + ratingLine(e.slug);
       h += '<p class="t2 small" style="margin:0">' + P(e.format) + '</p>';
       if (ex) { var s = examStats(ex); if (s.seen) h += '<div class="bar" style="margin-top:4px" title="' + s.seen + '/' + s.total + '"><i style="width:' + pct(s.seen, s.total) + '%"></i></div>'; }
       h += cardFoot(e);
@@ -557,7 +702,7 @@
     if (pending) h += '<div class="card" style="margin-bottom:16px;border-color:var(--warn)"><div class="spread"><b>⏳ ' + esc(u('resumeMock')) + '</b><div class="row"><a class="btn primary sm" href="#/exam/' + meta.slug + '/mock">' + esc(u('resume')) + '</a></div></div></div>';
     h += '<section class="hero"><div class="spread" style="align-items:flex-start"><div class="stack" style="flex:1;min-width:260px">';
     h += '<div class="row"><span class="pill">' + esc(meta.code) + '</span><span class="pill ' + (isDeep ? '' : 'gray') + '">' + esc(u(isDeep ? 'deep' : 'basic')) + '</span></div>';
-    h += '<h1 style="margin:0">' + P(meta.name) + '</h1>';
+    h += '<h1 style="margin:0">' + P(meta.name) + '</h1>' + ratingLine(meta.slug);
     h += '<p class="lead" style="margin:0">' + T(meta.format) + '</p>';
     h += '<div class="facts">' + (function (st) { return '<span>' + svg('bookmark') + '<b>' + (st.lessons || meta.domains.length) + '</b> ' + esc(u('lessonsN')) + '</span><span>' + svg('clock') + '<b>~' + (st.hours || 1) + '</b> ' + esc(u('hoursN')) + '</span><span>' + svg('list') + '<b>' + meta.domains.length + '</b> domain</span><span>' + svg('target') + '<b>' + exam.questions.length + '</b> ' + esc(u('questions')) + '</span>'; })(meta.stats || {}) + '</div>';
     h += '</div>';
@@ -635,7 +780,7 @@
         if (d.pitfalls && d.pitfalls.length) h += '<div class="block callout pit"><div class="label">⚠ ' + esc(u('pitfalls')) + '</div><ul>' + d.pitfalls.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
         if (d.example) h += '<div class="block callout ex"><div class="label">' + esc(u('example')) + '</div>' + T(d.example) + '</div>';
         if (d.examTip) h += '<div class="block callout tip"><div class="label">🎯 ' + esc(u('examTip')) + '</div>' + T(d.examTip) + '</div>';
-        h += '<div class="row" style="margin-top:12px">' + learnedBox(meta.slug + ':d' + d.id) + '<a class="btn sm" href="' + base + '/practice?domain=' + d.id + '">' + esc(u('practiceDomain')) + '</a></div>';
+        h += '<div class="row" style="margin-top:12px">' + learnedBox(meta.slug + ':d' + d.id) + '<a class="btn sm" href="' + base + '/practice?domain=' + d.id + '">' + esc(u('practiceDomain')) + '</a></div>' + fbBlock(meta, 'd' + d.id);
       }
       (d.tasks || []).forEach(function (t) {
         var n = exam.questions.filter(function (q) { return q.task === t.id; }).length;
@@ -647,14 +792,14 @@
         h += '<div class="block callout pit"><div class="label">⚠ ' + esc(u('pitfalls')) + '</div><ul>' + t.pitfalls.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
         if (t.example) h += '<div class="block callout ex"><div class="label">' + esc(u('example')) + '</div>' + T(t.example) + '</div>';
         if (t.examTip) h += '<div class="block callout tip"><div class="label">🎯 ' + esc(u('examTip')) + '</div>' + T(t.examTip) + '</div>';
-        h += '<div class="row" style="margin-top:12px">' + learnedBox(meta.slug + ':' + t.id) + (n ? '<a class="btn sm" href="' + base + '/practice?task=' + t.id + '">' + esc(u('practiceThis')) + ' (' + n + ')</a>' : '') + '</div>';
+        h += '<div class="row" style="margin-top:12px">' + learnedBox(meta.slug + ':' + t.id) + (n ? '<a class="btn sm" href="' + base + '/practice?task=' + t.id + '">' + esc(u('practiceThis')) + ' (' + n + ')</a>' : '') + '</div>' + fbBlock(meta, t.id);
         h += '</article>';
       });
       if (isDeep) h += '<div style="margin-top:18px"><a class="btn" href="' + base + '/practice?domain=' + d.id + '">' + svg('target') + esc(u('practiceDomain')) + '</a></div>';
       h += '</section>';
     });
-    h += '</div></div>';
-    render(h);
+    h += reviewsSection(meta) + '</div></div>';
+    render(h); bindFb(meta); fillReviews(meta);
     main.querySelectorAll('input[data-learn]').forEach(function (cb) {
       cb.addEventListener('change', function () { if (cb.checked) prog.learned[cb.dataset.learn] = 1; else delete prog.learned[cb.dataset.learn]; saveProg(); });
     });
@@ -870,8 +1015,9 @@
       var cor = rows.filter(function (r) { return r.ok; }).length;
       current.rerender = finishPractice;
       var h = '<div class="card"><div class="result-hero">' + ring(pct(cor, rows.length), cor + '/' + rows.length, u('correct'), pct(cor, rows.length) >= 72 ? 'var(--ok)' : 'var(--warn)') + '<div class="stack" style="flex:1"><h2 style="margin:0">' + esc(u('sessionDone')) + '</h2><p class="t2">' + esc(recommendation(meta, exam)) + '</p><div class="row"><a class="btn primary" href="#/exam/' + meta.slug + '/practice?smart=1&r=' + Date.now() + '">' + esc(u('practiceAgain')) + '</a><a class="btn" href="#/exam/' + meta.slug + '">' + esc(u('backToExam')) + '</a></div></div></div></div>';
+      h += askCard(meta, exam, false);
       h += '<div class="card" style="margin-top:16px"><h3>' + esc(u('reviewAnswers')) + '</h3>' + rows.map(function (r, k) { return reviewItem(r.q, S.ans[r.q.id] || [], letterMap(r.q.id), k); }).join('') + '</div>';
-      render(h); bindReviewItems();
+      render(h); bindReviewItems(); bindAsk(meta);
     }
     function keys(e) {
       if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
@@ -963,6 +1109,7 @@
     h += '<div class="stack" style="flex:1;min-width:240px"><div class="row"><span class="pill ' + (passed ? 'ok' : 'bad') + '" style="font-size:.9rem">' + esc(u(passed ? 'pass' : 'fail')) + '</span><span class="muted">' + r.correct + '/' + r.total + ' (' + r.pct + '%) · ' + esc(u('timeUsed')) + ' ' + Math.round(r.dur / 60000) + ' ' + esc(u('minutes')) + '</span></div>';
     h += '<p class="small muted" style="margin:0">' + esc(u('scaledNote')) + '</p>';
     h += '<div class="row"><a class="btn primary" href="' + base + '/mock">' + esc(u('retry')) + '</a><a class="btn" href="' + base + '/practice?ids=' + r.qs.filter(function (q) { var e = exam.qById[q]; return e && !sameAns(e, r.ans[q]); }).join(',') + '&title=' + encodeURIComponent(u('practiceMissed')) + '">' + esc(u('practiceMissed')) + '</a><a class="btn ghost" href="' + base + '">' + esc(u('backToExam')) + '</a></div></div></div></div>';
+    h += askCard(meta, exam, true);
     h += '<div class="card" style="margin-top:16px"><h3>' + esc(u('byDomainResult')) + '</h3>';
     meta.domains.forEach(function (d) {
       var x = r.dom[d.id]; if (!x) return; var p = pct(x[0], x[1]);
@@ -972,7 +1119,7 @@
     h += '<div class="card" style="margin-top:16px"><div class="spread"><h3 style="margin:0">' + esc(u('reviewAnswers')) + '</h3><label class="switch small"><input type="checkbox" id="onlyWrongCb"> ' + esc(u('onlyWrong')) + '</label></div><div style="margin-top:12px">';
     r.qs.forEach(function (qid, k) { var q = exam.qById[qid]; if (!q) return; var lm = {}; (r.opt[qid] || q.options.map(function (o) { return o.id; })).forEach(function (oid, i) { lm[oid] = 'ABCDEFG'[i]; }); h += reviewItem(q, r.ans[qid] || [], lm, k); });
     h += '</div></div>';
-    render(h); bindReviewItems();
+    render(h); bindReviewItems(); bindAsk(meta);
   }
   function sameAns(q, a) { a = (a || []).slice().sort(); var b = q.answer.slice().sort(); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
 
@@ -1206,6 +1353,7 @@
   // ---------- boot ----------
   applyChrome();
   api('config', { timeout: 4000 }).then(function (c) { cfg.counter = !!c.counter; cfg.auth = !!c.auth; cfg.mode = c.mode || 'code'; cfg.googleClientId = c.googleClientId || ''; if (cfg.mode === 'google' && !cfg.googleClientId) cfg.mode = 'code'; }, function () {}).then(function () {
+    loadRatings();
     if (cfg.counter) countVisit();
     if (cfg.auth && acct && acct.token) return pullProgress().then(route, route);
     route();
