@@ -5,7 +5,7 @@
     "title": "Leaflog : suivi de lecture privé et carnet de livres",
     "description": "Leaflog est un suivi de lecture privé : notez vos pages en une ligne, scannez les codes ISBN, suivez votre rythme et importez Goodreads. Fonctionne hors ligne.",
     "breadcrumb": "Leaflog",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "app": {
       "type": "MobileApplication",
       "name": "Leaflog",
@@ -24,7 +24,7 @@
         "kicker": "Application · Suivi de lecture · Bêta",
         "title": "Leaflog : un suivi de lecture qui garde vos livres sur votre téléphone.",
         "lead": "Leaflog est un carnet de lecture pour ceux qui lisent quelques pages par jour. Tapez une ligne comme « +20 30m » pour noter vos pages, scannez le code ISBN d'un livre pour l'ajouter, puis consultez votre série de jours, votre rythme et la date à laquelle vous aurez fini. Tout est calculé sur votre appareil.",
-        "sub": "Pas de publicité, pas d'analyse de vos habitudes, aucun compte requis. Votre bibliothèque reste sur votre téléphone, sauf si vous activez la synchronisation.",
+        "sub": "Pas de publicité, pas d'analyse de vos habitudes, aucun compte. Votre bibliothèque reste sur votre téléphone et n'est jamais envoyée.",
         "ctas": [
           {
             "label": "Rejoindre la bêta",
@@ -54,8 +54,8 @@
             "label": "Pour noter des pages, des minutes, une citation ou un livre terminé"
           },
           {
-            "value": "3 thèmes",
-            "label": "Sunrise, Matcha et un thème sombre Midnight"
+            "value": "5 thèmes",
+            "label": "Sunrise est gratuit ; Matcha, Midnight, Paper et Ocean sont inclus dans Pro"
           },
           {
             "value": "Hors ligne",
@@ -97,8 +97,8 @@
             "body": "Reprenez votre bibliothèque depuis un export CSV de Goodreads, et exportez toutes vos données en JSON quand vous voulez une sauvegarde."
           },
           {
-            "title": "Synchronisation facultative",
-            "body": "La synchronisation est désactivée par défaut. Pour retrouver votre bibliothèque sur plusieurs appareils, créez un compte et synchronisez via Google Firebase. Votre téléphone reste la copie principale."
+            "title": "Leaflog Pro, un achat pour la vie",
+            "body": "Un seul paiement, sans abonnement : widget d'écran d'accueil, statistiques avancées avec une carte Bilan de l'année à partager, scan de citations depuis une photo et tous les thèmes. 3,99 $ aux États-Unis, au Royaume-Uni et dans l'UE, 0,99 $ ailleurs."
           }
         ]
       }
@@ -112,7 +112,7 @@
         "body": "Laissez votre e-mail et nous vous enverrons une invitation à la bêta de Leaflog sur iPhone ou Android.",
         "perks": [
           "Accès anticipé à la bêta sur TestFlight et Google Play",
-          "Un code promo pour un abonnement Pro à vie au lancement de Pro",
+          "Un code promo gratuit pour Pro à vie (valeur 3,99 $)",
           "Vos retours façonnent l'application"
         ],
         "email_label": "Votre e-mail",
@@ -174,15 +174,15 @@
           },
           {
             "q": "Comment devenir testeur et recevoir le code promo Pro ?",
-            "a": "Remplissez le formulaire testeur de cette page avec votre e-mail et votre type de téléphone. Nous vous enverrons une invitation TestFlight ou Google Play. Au lancement de l'offre Pro, les testeurs reçoivent un code promo pour un abonnement Pro à vie."
+            "a": "Remplissez le formulaire testeur de cette page avec votre e-mail et votre type de téléphone. Nous vous enverrons une invitation TestFlight ou Google Play. Les testeurs reçoivent par e-mail un code promo pour Pro à vie."
           },
           {
             "q": "Ai-je besoin d'un compte ?",
-            "a": "Non. Toutes les fonctions marchent sans compte. Un compte n'est nécessaire que si vous activez la synchronisation facultative entre appareils."
+            "a": "Non. Leaflog n'a ni compte ni connexion. Tout fonctionne sur votre téléphone."
           },
           {
             "q": "Où sont stockées mes données de lecture ?",
-            "a": "Sur votre appareil, dans une base locale. Rien n'est envoyé sauf si vous activez la synchronisation. Quand vous scannez ou cherchez un livre, l'ISBN ou le texte de recherche est envoyé à Open Library pour récupérer le titre et l'auteur. Consultez la politique de confidentialité pour le détail."
+            "a": "Sur votre appareil, dans une base locale. Rien n'est envoyé. Quand vous scannez ou cherchez un livre, l'ISBN ou le texte de recherche est envoyé à Open Library pour récupérer le titre et l'auteur. Consultez la politique de confidentialité pour le détail."
           },
           {
             "q": "Puis-je importer ma bibliothèque Goodreads ?",
@@ -195,6 +195,10 @@
           {
             "q": "Quelles langues Leaflog prend-elle en charge ?",
             "a": "L'application est en anglais pour le moment. Cette page existe aussi en vietnamien, anglais, italien et hindi."
+          },
+          {
+            "q": "Que comprend Leaflog Pro et combien coûte-t-il ?",
+            "a": "Pro est un achat unique, sans abonnement. Il ajoute un widget d'écran d'accueil, des statistiques avancées avec une carte Bilan de l'année à partager, le scan de citations depuis une photo (le texte est lu sur votre appareil) et tous les thèmes. Il coûte 3,99 $ aux États-Unis, au Royaume-Uni et dans l'UE, et 0,99 $ dans les autres pays. Livres illimités, saisie rapide, scan ISBN, import Goodreads et export JSON restent gratuits."
           }
         ]
       }
