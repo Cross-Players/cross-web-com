@@ -1,0 +1,105 @@
+{
+  "organization_description": "वियतनाम की सॉफ़्टवेयर कंपनी: वेब और मोबाइल ऐप, बैकएंड, क्लाउड और AI, साथ ही Leaflog जैसे अपने ऐप।",
+  "ui": {
+    "skip_to_content": "सामग्री पर जाएँ",
+    "menu_label": "मुख्य नेविगेशन",
+    "language_label": "भाषा",
+    "home_label": "Cross Tech Edu – होम",
+    "not_found_title": "पेज नहीं मिला",
+    "not_found_body": "आप जो पेज ढूँढ रहे हैं वह मौजूद नहीं है या हटा दिया गया है।",
+    "not_found_cta": "होम पर लौटें",
+    "theme_toggle": "हल्की / गहरी थीम",
+    "xray_toggle": "X-Ray व्यू बदलें",
+    "search_label": "त्वरित खोज (Cmd+K)",
+    "search_placeholder": "उत्पाद, सेवाएँ, ब्लॉग खोजें …",
+    "search_empty": "कोई परिणाम नहीं।"
+  },
+  "nav": [
+    {
+      "label": "सुविधाएँ",
+      "href": "/hi/products/leaflog/#features"
+    },
+    {
+      "label": "बीटा टेस्टर",
+      "href": "/hi/products/leaflog/#tester"
+    },
+    {
+      "label": "सामान्य प्रश्न",
+      "href": "/hi/products/leaflog/#faq"
+    },
+    {
+      "label": "Cross Tech Edu",
+      "href": "/en/"
+    }
+  ],
+  "blog": {
+    "meta_title": "ब्लॉग | Cross Tech Edu",
+    "meta_description": "Cross Tech Edu.",
+    "kicker": "ब्लॉग",
+    "title": "ब्लॉग",
+    "intro": "",
+    "list_label": "सभी लेख",
+    "breadcrumb_label": "ब्रेडक्रम्ब",
+    "minutes": "{n} मिनट में पढ़ें",
+    "updated": "अपडेट किया गया",
+    "empty": "अभी कोई लेख नहीं।",
+    "cta_title": "",
+    "cta_body": "",
+    "cta_label": "संपर्क",
+    "back": "सभी लेख",
+    "more": "और लेख"
+  },
+  "header_cta": {
+    "label": "टेस्टर बनें",
+    "href": "/hi/products/leaflog/#tester"
+  },
+  "footer": {
+    "tagline": "Cross Tech Edu ऐप और सॉफ़्टवेयर बनाती है।",
+    "columns": [
+      {
+        "title": "Leaflog",
+        "links": [
+          {
+            "label": "Leaflog की खूबियाँ",
+            "href": "/hi/products/leaflog/#features"
+          },
+          {
+            "label": "बीटा के लिए साइन-अप",
+            "href": "/hi/products/leaflog/#tester"
+          },
+          {
+            "label": "मदद और जवाब",
+            "href": "/hi/products/leaflog/#faq"
+          },
+          {
+            "label": "गोपनीयता",
+            "href": "/products/leaflog/privacy/"
+          }
+        ]
+      },
+      {
+        "title": "कंपनी",
+        "links": [
+          {
+            "label": "Cross Tech Edu (English)",
+            "href": "/en/"
+          },
+          {
+            "label": "हमारे उत्पाद (English)",
+            "href": "/en/products/"
+          },
+          {
+            "label": "संपर्क करें",
+            "href": "/hi/products/leaflog/#contact"
+          }
+        ]
+      }
+    ],
+    "follow_title": "Cross Tech Edu को फ़ॉलो करें",
+    "share_title": "पेज साझा करें",
+    "share_on": "{network} पर साझा करें",
+    "languages_title": "भाषाएँ",
+    "languages_text": "Tiếng Việt · English · Français · Italiano · हिन्दी",
+    "copyright": "Cross Tech Edu. सर्वाधिकार सुरक्षित।"
+  }
+}

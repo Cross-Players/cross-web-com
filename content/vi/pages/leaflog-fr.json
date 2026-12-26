@@ -1,0 +1,219 @@
+{
+  "slug": "fr/products/leaflog",
+  "translation_key": "leaflog",
+  "meta": {
+    "title": "Leaflog : suivi de lecture privé et carnet de livres",
+    "description": "Leaflog est un suivi de lecture privé : notez vos pages en une ligne, scannez les codes ISBN, suivez votre rythme et importez Goodreads. Fonctionne hors ligne.",
+    "breadcrumb": "Leaflog",
+    "updated": "2026-12-27",
+    "app": {
+      "type": "MobileApplication",
+      "name": "Leaflog",
+      "alternate_name": "Leaflog: Reading Log & Pace",
+      "description": "Suivi de lecture privé, hors ligne d'abord : saisie rapide en une ligne, scan ISBN, rythme de lecture et date de fin estimée, import CSV Goodreads.",
+      "url": "https://www.crosstechedu.com/fr/products/leaflog/",
+      "category": "BooksApplication",
+      "operating_system": "iOS, Android"
+    },
+    "lang": "fr"
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "data": {
+        "kicker": "Application · Suivi de lecture · Bêta",
+        "title": "Leaflog : un suivi de lecture qui garde vos livres sur votre téléphone.",
+        "lead": "Leaflog est un carnet de lecture pour ceux qui lisent quelques pages par jour. Tapez une ligne comme « +20 30m » pour noter vos pages, scannez le code ISBN d'un livre pour l'ajouter, puis consultez votre série de jours, votre rythme et la date à laquelle vous aurez fini. Tout est calculé sur votre appareil.",
+        "sub": "Pas de publicité, pas d'analyse de vos habitudes, aucun compte requis. Votre bibliothèque reste sur votre téléphone, sauf si vous activez la synchronisation.",
+        "ctas": [
+          {
+            "label": "Rejoindre la bêta",
+            "href": "#tester",
+            "style": "primary"
+          },
+          {
+            "label": "Voir les fonctionnalités",
+            "href": "#features",
+            "style": "secondary"
+          },
+          {
+            "label": "Politique de confidentialité",
+            "href": "/products/leaflog/privacy/",
+            "style": "secondary"
+          }
+        ],
+        "rate": {
+          "label": "Statut",
+          "amount": "Bêta",
+          "unit": "iPhone · iPad · Android",
+          "note": "Leaflog est en phase de test et n'est pas encore sur l'App Store ni sur Google Play. Inscrivez-vous comme testeur ci-dessous pour recevoir une invitation."
+        },
+        "stats": [
+          {
+            "value": "1 ligne",
+            "label": "Pour noter des pages, des minutes, une citation ou un livre terminé"
+          },
+          {
+            "value": "3 thèmes",
+            "label": "Sunrise, Matcha et un thème sombre Midnight"
+          },
+          {
+            "value": "Hors ligne",
+            "label": "Livres, journaux et statistiques stockés sur votre appareil"
+          },
+          {
+            "value": "0 pub",
+            "label": "Aucune publicité ni outil d'analyse tiers"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "data": {
+        "id": "features",
+        "kicker": "Fonctionnalités",
+        "title": "Notez une séance de lecture en quelques secondes.",
+        "intro": "Leaflog est conçu pour rester discret : une zone de saisie rapide, des statistiques honnêtes sur votre propre lecture, et aucune pression pour partager quoi que ce soit.",
+        "items": [
+          {
+            "title": "Saisie rapide en une ligne",
+            "body": "Tapez 142, p 142, 142/350, +20, +20 30m, 45 % ou done. Leaflog comprend la ligne sur votre appareil et met le livre à jour. Pour garder une citation, écrivez quote: suivi du texte."
+          },
+          {
+            "title": "Un coach de lecture sur votre appareil",
+            "body": "Voyez votre série de jours, vos pages par jour, votre jour de lecture préféré, l'avancement de votre objectif annuel et la date estimée de fin du livre en cours. Ce sont des statistiques sur vos propres données, pas un chatbot, et rien n'est envoyé."
+          },
+          {
+            "title": "Ajoutez vos livres à votre façon",
+            "body": "Scannez le code ISBN avec l'appareil photo, cherchez par titre ou auteur, ou saisissez le livre à la main hors ligne. Les recherches utilisent Open Library et ne se lancent que si vous le demandez."
+          },
+          {
+            "title": "Des couvertures toujours affichées",
+            "body": "Leaflog dessine une couverture pour chaque livre aux couleurs de votre thème : votre étagère reste belle hors ligne, sans télécharger d'images."
+          },
+          {
+            "title": "Import depuis Goodreads",
+            "body": "Reprenez votre bibliothèque depuis un export CSV de Goodreads, et exportez toutes vos données en JSON quand vous voulez une sauvegarde."
+          },
+          {
+            "title": "Synchronisation facultative",
+            "body": "La synchronisation est désactivée par défaut. Pour retrouver votre bibliothèque sur plusieurs appareils, créez un compte et synchronisez via Google Firebase. Votre téléphone reste la copie principale."
+          }
+        ]
+      }
+    },
+    {
+      "type": "signup",
+      "data": {
+        "id": "tester",
+        "kicker": "Testeurs recherchés",
+        "title": "Testez Leaflog en avant-première et gagnez le Pro à vie.",
+        "body": "Laissez votre e-mail et nous vous enverrons une invitation à la bêta de Leaflog sur iPhone ou Android.",
+        "perks": [
+          "Accès anticipé à la bêta sur TestFlight et Google Play",
+          "Un code promo pour un abonnement Pro à vie au lancement de Pro",
+          "Vos retours façonnent l'application"
+        ],
+        "email_label": "Votre e-mail",
+        "email_placeholder": "vous@exemple.fr",
+        "device_label": "Votre téléphone",
+        "device_ios": "iPhone / iPad",
+        "device_android": "Android",
+        "consent": "J'accepte que Cross Tech Edu utilise mon e-mail pour m'envoyer l'invitation à la bêta et le code promo.",
+        "privacy_label": "Comment nous utilisons votre e-mail",
+        "submit": "Devenir testeur"
+      }
+    },
+    {
+      "type": "process",
+      "data": {
+        "id": "how-it-works",
+        "kicker": "Comment ça marche",
+        "title": "Suivez vos lectures en quatre étapes.",
+        "intro": "Une routine simple qui tient dans un trajet ou dans un chapitre avant de dormir.",
+        "steps": [
+          {
+            "title": "Ajoutez un livre",
+            "body": "Scannez le code-barres, cherchez, importez un CSV Goodreads ou saisissez-le.",
+            "duration": "Ajouter"
+          },
+          {
+            "title": "Notez votre lecture",
+            "body": "Tapez une ligne comme +20 30m après chaque séance.",
+            "duration": "Noter"
+          },
+          {
+            "title": "Suivez votre rythme",
+            "body": "Consultez votre série, vos pages par jour et la date de fin estimée dans les onglets Today et Stats.",
+            "duration": "Suivre"
+          },
+          {
+            "title": "Fixez un objectif annuel",
+            "body": "Choisissez combien de livres terminer et regardez l'objectif se remplir.",
+            "duration": "Objectif"
+          }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "id": "faq",
+        "kicker": "FAQ",
+        "title": "Ce qu'il faut savoir sur Leaflog avant de le télécharger.",
+        "intro": "Les questions fréquentes sur le suivi de lecture Leaflog.",
+        "items": [
+          {
+            "q": "Qu'est-ce que Leaflog ?",
+            "a": "Leaflog est une application de suivi de lecture et de carnet de livres pour iPhone et Android, créée par Cross Tech Edu. Elle permet de noter ses pages en une ligne, d'ajouter des livres en scannant le code ISBN et de suivre sa série de jours, son rythme et une date de fin estimée."
+          },
+          {
+            "q": "Leaflog est-elle disponible sur l'App Store ou Google Play ?",
+            "a": "Pas encore. L'application est en bêta. Laissez votre e-mail dans le formulaire testeur et nous vous enverrons une invitation. Les liens des boutiques apparaîtront sur cette page au lancement."
+          },
+          {
+            "q": "Comment devenir testeur et recevoir le code promo Pro ?",
+            "a": "Remplissez le formulaire testeur de cette page avec votre e-mail et votre type de téléphone. Nous vous enverrons une invitation TestFlight ou Google Play. Au lancement de l'offre Pro, les testeurs reçoivent un code promo pour un abonnement Pro à vie."
+          },
+          {
+            "q": "Ai-je besoin d'un compte ?",
+            "a": "Non. Toutes les fonctions marchent sans compte. Un compte n'est nécessaire que si vous activez la synchronisation facultative entre appareils."
+          },
+          {
+            "q": "Où sont stockées mes données de lecture ?",
+            "a": "Sur votre appareil, dans une base locale. Rien n'est envoyé sauf si vous activez la synchronisation. Quand vous scannez ou cherchez un livre, l'ISBN ou le texte de recherche est envoyé à Open Library pour récupérer le titre et l'auteur. Consultez la politique de confidentialité pour le détail."
+          },
+          {
+            "q": "Puis-je importer ma bibliothèque Goodreads ?",
+            "a": "Oui. Exportez votre bibliothèque Goodreads en CSV et importez-la depuis les Réglages de Leaflog. Vous pouvez aussi exporter toutes vos données en JSON pour une sauvegarde."
+          },
+          {
+            "q": "Le coach de lecture est-il un chatbot IA ?",
+            "a": "Non. Il calcule des statistiques comme votre série, vos pages par jour et la date de fin estimée à partir de vos propres journaux de lecture, sur votre appareil. Il n'utilise pas de modèle de langage."
+          },
+          {
+            "q": "Quelles langues Leaflog prend-elle en charge ?",
+            "a": "L'application est en anglais pour le moment. Cette page existe aussi en vietnamien, anglais, italien et hindi."
+          }
+        ]
+      }
+    },
+    {
+      "type": "contact",
+      "data": {
+        "id": "contact",
+        "title": "Une question sur Leaflog, ou envie de votre propre application de lecture ?",
+        "body": "Écrivez-nous pour signaler un bug ou suggérer une fonction. Si vous voulez une application de suivi sur mesure pour votre école, bibliothèque ou club de lecture, nous répondons avec un périmètre et un devis sous 48 heures.",
+        "email_label": "E-mail",
+        "phone_label": "Téléphone",
+        "zalo_label": "Zalo de l'entreprise",
+        "zalo_cta": "Écrivez-nous sur Zalo",
+        "zalo_hint": "Scannez le QR code avec l'application Zalo, ou touchez pour ouvrir la discussion.",
+        "zalo_qr_alt": "QR code Zalo de Cross Tech Edu",
+        "office_label": "Bureau",
+        "office_text": "Hanoï, Viêt Nam"
+      }
+    }
+  ]
+}

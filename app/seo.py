@@ -9,7 +9,7 @@ from markupsafe import Markup
 
 from .content import Article, ContentRepository, Page
 
-OG_LOCALES = {"vi": "vi_VN", "en": "en_US", "de": "de_DE"}
+OG_LOCALES = {"vi": "vi_VN", "en": "en_US", "de": "de_DE", "fr": "fr_FR", "it": "it_IT", "hi": "hi_IN"}
 
 
 def page_path(locale: str, slug: str, default_locale: str) -> str:
