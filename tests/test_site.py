@@ -394,7 +394,7 @@ def test_projects_hub(client, path, lang, other, app_path, app_name, hidden_name
         "https://punch-calm.crosstechedu.com/",
     ):
         assert f'<a class="product__link" href="{web_app}" target="_blank" rel="noopener">' in html, web_app
-    assert html.count('<li class="product') == 16
+    assert html.count('<li class="product') == 17
     bandberserk_path = ('/en' if lang == 'en' else '') + '/products/bandberserk/'
     assert f'href="{bandberserk_path}"' in html
     detail = client.get(bandberserk_path)

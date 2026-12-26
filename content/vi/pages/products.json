@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Sản phẩm của Cross Tech Edu",
-        "title": "Mười sáu sản phẩm do chính đội Cross Tech Edu làm ra.",
-        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, chín web app đang chạy, một web app pilot và hai ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến nghiên cứu affiliate TikTok Shop, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
+        "title": "Mười bảy sản phẩm do chính đội Cross Tech Edu làm ra.",
+        "lead": "Bốn ứng dụng đã có trên App Store và Google Play, chín web app đang chạy, một web app pilot và ba ứng dụng sắp ra mắt. Từ app học tiếng Anh qua cổ tích Việt cho bé đến nghiên cứu affiliate TikTok Shop, mỗi sản phẩm đều do đội ngũ của chúng tôi thiết kế và lập trình.",
         "sub": "Bấm vào từng sản phẩm để xem chi tiết hoặc tải về. Nếu bạn cần một ứng dụng tương tự, hãy trao đổi với chúng tôi.",
         "ctas": [
           {
-            "label": "Xem mười sáu sản phẩm",
+            "label": "Xem mười bảy sản phẩm",
             "href": "#products",
             "style": "primary"
           },
@@ -29,8 +29,8 @@
         ],
         "rate": {
           "label": "Trạng thái",
-          "amount": "16 sản phẩm",
-          "unit": "4 ứng dụng trên store · 9 web app · 1 pilot · 2 sắp ra mắt",
+          "amount": "17 sản phẩm",
+          "unit": "4 ứng dụng trên store · 9 web app · 1 pilot · 3 sắp ra mắt",
           "note": "Kigo English có trên Web, App Store và Google Play; Fast Notes, Kigo và GPLX có trên App Store và Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn và Punch Calm đang chạy trên web; TikTok Radar đang chạy pilot, cần cấp quyền; Trồng Cây và Ôn thi quốc tịch Đức (LiD) sắp ra mắt."
         },
         "stats": [
@@ -363,6 +363,18 @@
                 "tags": [
                   "Sắp ra mắt",
                   "App Store · Google Play"
+                ]
+              },
+              {
+                "name": "Leaflog",
+                "page": "/products/leaflog/",
+                "tagline": "App theo dõi đọc sách riêng tư, ghi trang bằng một dòng",
+                "publisher": "Cross Tech Edu",
+                "body": "Ghi số trang đã đọc bằng một dòng chữ, quét mã ISBN, xem chuỗi ngày đọc, tốc độ và ngày đọc xong, nhập thư viện Goodreads. Dữ liệu nằm trên máy của bạn.",
+                "tags": [
+                  "Sắp ra mắt",
+                  "App Store · Google Play",
+                  "Giao diện tiếng Anh"
                 ]
               }
             ]
