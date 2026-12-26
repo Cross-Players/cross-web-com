@@ -377,14 +377,14 @@
               },
               {
                 "name": "Leaflog",
-                "page": "/products/leaflog/",
+                "page": "/en/products/leaflog/",
                 "tagline": "A private reading tracker: log pages in one line",
                 "publisher": "Cross Tech Edu",
                 "body": "Log pages with one line of text, scan ISBN barcodes, see your streak, pace and finish date, and import Goodreads. Your library stays on your device.",
                 "tags": [
-                  "Coming soon",
+                  "Beta · join the testers",
                   "App Store · Google Play",
-                  "English"
+                  "English app"
                 ]
               }
             ]

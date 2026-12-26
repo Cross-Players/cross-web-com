@@ -98,6 +98,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/products/leaflog/admin/",
+      "destination": "/api/leaflog_admin"
+    },
+    {
+      "source": "/api/leaflog-subscribe/",
+      "destination": "/api/leaflog_subscribe"
+    }
+  ],
   "headers": [
     {
       "source": "/static/(.*)",

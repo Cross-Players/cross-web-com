@@ -1,0 +1,28 @@
+{# Tester sign-up: a plain HTML form (the site ships no JS) posted to the
+   api/leaflog_subscribe.py function. Honeypot field "website" is hidden. #}
+{% set d = block.data %}
+<section id="{{ d.id }}" class="signup" aria-labelledby="{{ d.id }}-title" data-xray="Block::Signup">
+  <div class="signup__pitch">
+    <p class="signup__kicker">{{ d.kicker }}</p>
+    <h2 id="{{ d.id }}-title">{{ d.title }}</h2>
+    <p>{{ d.body }}</p>
+    <ul class="signup__perks">
+      {% for perk in d.perks %}
+      <li>{{ perk }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <form class="signup__form" method="post" action="/api/leaflog-subscribe/" accept-charset="utf-8">
+    <input type="hidden" name="lang" value="{{ locale }}">
+    <div class="signup__hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="signup__label" for="{{ d.id }}-email">{{ d.email_label }}</label>
+    <input class="signup__input" id="{{ d.id }}-email" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="{{ d.email_placeholder }}">
+    <fieldset class="signup__devices">
+      <legend class="signup__label">{{ d.device_label }}</legend>
+      <label><input type="radio" name="device" value="ios" checked> {{ d.device_ios }}</label>
+      <label><input type="radio" name="device" value="android"> {{ d.device_android }}</label>
+    </fieldset>
+    <label class="signup__consent"><input type="checkbox" name="consent" value="1" required> <span>{{ d.consent }} <a href="/products/leaflog/privacy/">{{ d.privacy_label }}</a></span></label>
+    <button class="btn btn-primary signup__submit" type="submit">{{ d.submit }}</button>
+  </form>
+</section>

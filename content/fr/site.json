@@ -1,0 +1,105 @@
+{
+  "organization_description": "Société de logiciels du Viêt Nam : applications web et mobiles, backend, cloud et IA, ainsi que ses propres applications comme Leaflog.",
+  "ui": {
+    "skip_to_content": "Aller au contenu",
+    "menu_label": "Navigation principale",
+    "language_label": "Langue",
+    "home_label": "Cross Tech Edu – Accueil",
+    "not_found_title": "Page introuvable",
+    "not_found_body": "La page demandée n'existe pas ou a été déplacée.",
+    "not_found_cta": "Retour à l'accueil",
+    "theme_toggle": "Thème clair / sombre",
+    "xray_toggle": "Activer la vue X-Ray",
+    "search_label": "Recherche rapide (Cmd+K)",
+    "search_placeholder": "Rechercher produits, services, blog …",
+    "search_empty": "Aucun résultat."
+  },
+  "nav": [
+    {
+      "label": "Fonctionnalités",
+      "href": "/fr/products/leaflog/#features"
+    },
+    {
+      "label": "Bêta testeurs",
+      "href": "/fr/products/leaflog/#tester"
+    },
+    {
+      "label": "Questions fréquentes",
+      "href": "/fr/products/leaflog/#faq"
+    },
+    {
+      "label": "Cross Tech Edu",
+      "href": "/en/"
+    }
+  ],
+  "blog": {
+    "meta_title": "Blog | Cross Tech Edu",
+    "meta_description": "Cross Tech Edu.",
+    "kicker": "Blog",
+    "title": "Blog",
+    "intro": "",
+    "list_label": "Tous les articles",
+    "breadcrumb_label": "Fil d'Ariane",
+    "minutes": "{n} min de lecture",
+    "updated": "mis à jour",
+    "empty": "Aucun article pour le moment.",
+    "cta_title": "",
+    "cta_body": "",
+    "cta_label": "Contact",
+    "back": "Tous les articles",
+    "more": "Plus d'articles"
+  },
+  "header_cta": {
+    "label": "Devenir testeur",
+    "href": "/fr/products/leaflog/#tester"
+  },
+  "footer": {
+    "tagline": "Cross Tech Edu crée des applications et des logiciels.",
+    "columns": [
+      {
+        "title": "Leaflog",
+        "links": [
+          {
+            "label": "Fonctions de Leaflog",
+            "href": "/fr/products/leaflog/#features"
+          },
+          {
+            "label": "Inscription bêta",
+            "href": "/fr/products/leaflog/#tester"
+          },
+          {
+            "label": "Aide et réponses",
+            "href": "/fr/products/leaflog/#faq"
+          },
+          {
+            "label": "Confidentialité",
+            "href": "/products/leaflog/privacy/"
+          }
+        ]
+      },
+      {
+        "title": "Entreprise",
+        "links": [
+          {
+            "label": "Cross Tech Edu (English)",
+            "href": "/en/"
+          },
+          {
+            "label": "Nos produits (English)",
+            "href": "/en/products/"
+          },
+          {
+            "label": "Nous contacter",
+            "href": "/fr/products/leaflog/#contact"
+          }
+        ]
+      }
+    ],
+    "follow_title": "Suivre Cross Tech Edu",
+    "share_title": "Partager la page",
+    "share_on": "Partager sur {network}",
+    "languages_title": "Langues",
+    "languages_text": "Tiếng Việt · English · Français · Italiano · हिन्दी",
+    "copyright": "Cross Tech Edu. Tous droits réservés."
+  }
+}
