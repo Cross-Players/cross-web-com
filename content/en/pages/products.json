@@ -12,12 +12,12 @@
       "type": "hero",
       "data": {
         "kicker": "Products by Cross Tech Edu",
-        "title": "Sixteen products built by the Cross Tech Edu team.",
-        "lead": "Four apps on the App Store and Google Play, nine live web apps, one web app pilot and two more apps on the way. From Kigo English for children to TikTok Shop affiliate research, our own team designed and built each of these.",
+        "title": "Seventeen products built by the Cross Tech Edu team.",
+        "lead": "Four apps on the App Store and Google Play, nine live web apps, one web app pilot and three more apps on the way. From Kigo English for children to TikTok Shop affiliate research, our own team designed and built each of these.",
         "sub": "Open a product for the details or the download. If you need something similar, tell us about it.",
         "ctas": [
           {
-            "label": "See the sixteen products",
+            "label": "See the seventeen products",
             "href": "#products",
             "style": "primary"
           },
@@ -29,9 +29,9 @@
         ],
         "rate": {
           "label": "Status",
-          "amount": "16 products",
-          "unit": "4 store apps · 9 web apps · 1 pilot · 2 coming soon",
-          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; TikTok Radar is an access-controlled pilot; Plant Trees and the German Citizenship Test app (LiD) are coming soon."
+          "amount": "17 products",
+          "unit": "4 store apps · 9 web apps · 1 pilot · 3 coming soon",
+          "note": "Kigo English is live on the Web, App Store and Google Play; Fast Notes, FamHub and GPLX are on the App Store and Google Play; FaceFind, Event Games, Lingo Sings, BandBerserk, One Post, Gia Phả Việt, Jobs Analysis, Random Ăn and Punch Calm are live on the web; TikTok Radar is an access-controlled pilot; Plant Trees, Leaflog and the German Citizenship Test app (LiD) are coming soon."
         },
         "stats": [
           {
@@ -373,6 +373,18 @@
                 "tags": [
                   "Coming soon",
                   "App Store · Google Play"
+                ]
+              },
+              {
+                "name": "Leaflog",
+                "page": "/products/leaflog/",
+                "tagline": "A private reading tracker: log pages in one line",
+                "publisher": "Cross Tech Edu",
+                "body": "Log pages with one line of text, scan ISBN barcodes, see your streak, pace and finish date, and import Goodreads. Your library stays on your device.",
+                "tags": [
+                  "Coming soon",
+                  "App Store · Google Play",
+                  "English"
                 ]
               }
             ]
