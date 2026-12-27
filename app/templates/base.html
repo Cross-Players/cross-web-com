@@ -16,6 +16,9 @@
 <link rel="preload" href="{{ url_for('static', filename='fonts/archivo-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <style>{{ critical_css() }}</style>
 <script>(function(){try{var t=localStorage.getItem("cross_theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark");}catch(e){}})();</script>
+{# Vercel Web Analytics: counts page views per page. The script is added from
+   inline code (no blocking <script src>) and skipped on localhost. #}
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};(function(){var h=location.hostname;if(h==="localhost"||h==="127.0.0.1")return;var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();</script>
 {% block head %}{% endblock %}
 </head>
 <body>
