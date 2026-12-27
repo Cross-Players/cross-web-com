@@ -18,6 +18,7 @@
     "dense-vs-sparse-retrieval",
     "hyde-rag",
     "cross-encoder-rerank",
+    "rag-vs-fine-tuning",
     "ml-to-rag-ladder"
   ],
   "chatbot": [
