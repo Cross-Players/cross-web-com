@@ -108,8 +108,13 @@ def _render_article(locale: str, slug: str) -> str:
         meta["og_image_url"] = cfg["SITE_URL"] + url_for("static", filename=article.cover)
     image_url = meta.get("og_image_url") or cfg["SITE_URL"] + url_for("static", filename=site["og_image"])
     blog_url = cfg["SITE_URL"] + seo.blog_path(locale, default)
+    # A topic can carry its own call to action (e.g. RAG posts point to the RAG build service).
+    blog = site["blog"]
+    cta = {"title": blog["cta_title"], "body": blog["cta_body"], "label": blog["cta_label"]}
+    cta.update(blog.get("cta_topics", {}).get(repo.topic_of(article) or "", {}))
     return render_template(
         "article.html",
+        cta=cta,
         site=site,
         meta=meta,
         og_type="article",

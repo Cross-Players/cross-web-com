@@ -35,6 +35,16 @@
     "cta_title": "Need a tool built for your business?",
     "cta_body": "Cross Tech Edu builds websites, apps and AI integrations for small and medium businesses. Free 30-minute consultation.",
     "cta_label": "Book a call",
+    "cta_topics": {
+      "rag": {
+        "title": "Need a RAG system built on your documents?",
+        "body": "Cross Tech Edu designs, builds and runs RAG systems and document chatbots for small and medium businesses. Free 30-minute consultation."
+      },
+      "chatbot": {
+        "title": "Want a chatbot that answers from your documents?",
+        "body": "Cross Tech Edu builds AI chatbots that answer from company documents and cite their sources, for small and medium businesses. Free 30-minute consultation."
+      }
+    },
     "related": "Related articles",
     "back": "All articles",
     "more": "Read more articles"

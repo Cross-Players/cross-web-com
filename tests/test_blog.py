@@ -117,3 +117,11 @@ def test_every_article_links_to_related_articles_and_none_is_an_orphan(client):
         assert linked == {a.slug for a in articles}
     html = client.get("/en/blog/software-outsourcing-vietnam-guide/").get_data(as_text=True)
     assert "Related articles" in html
+
+
+def test_topic_articles_get_their_own_call_to_action(client):
+    vi = json.loads((Path(__file__).parent.parent / "content/vi/site.json").read_text("utf-8"))["blog"]
+    rag = client.get("/blog/rag-la-gi/").get_data(as_text=True)
+    assert vi["cta_topics"]["rag"]["title"] in rag
+    other = client.get("/blog/huong-dan-dung-canva-cho-nguoi-khong-biet-thiet-ke/").get_data(as_text=True)
+    assert vi["cta_title"] in other and vi["cta_topics"]["rag"]["title"] not in other

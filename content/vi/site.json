@@ -35,6 +35,16 @@
     "cta_title": "Cần một công cụ riêng cho doanh nghiệp của bạn?",
     "cta_body": "Cross Tech Edu làm web, app và tích hợp AI cho doanh nghiệp vừa và nhỏ. Tư vấn 30 phút miễn phí.",
     "cta_label": "Đặt lịch tư vấn",
+    "cta_topics": {
+      "rag": {
+        "title": "Cần dựng hệ thống RAG cho tài liệu của bạn?",
+        "body": "Cross Tech Edu thiết kế, xây dựng và vận hành hệ thống RAG, chatbot trả lời theo tài liệu công ty cho doanh nghiệp vừa và nhỏ. Tư vấn 30 phút miễn phí."
+      },
+      "chatbot": {
+        "title": "Muốn có chatbot trả lời khách theo tài liệu của bạn?",
+        "body": "Cross Tech Edu làm chatbot AI trả lời theo tài liệu công ty, có dẫn nguồn, cho doanh nghiệp vừa và nhỏ. Tư vấn 30 phút miễn phí."
+      }
+    },
     "related": "Bài viết liên quan",
     "back": "Tất cả bài viết",
     "more": "Đọc bài viết khác"

@@ -96,6 +96,9 @@ class ContentRepository(Protocol):
     def related_articles(self, article: Article, limit: int = 4) -> list[Article]:
         """Articles to link to from ``article``, closest topic first."""
 
+    def topic_of(self, article: Article) -> str | None:
+        """The ``content/topics.json`` topic an article belongs to, if any."""
+
 
 class JsonFileRepository:
     """Reads ``content/site.json``, ``content/<locale>/site.json`` and
@@ -154,6 +157,11 @@ class JsonFileRepository:
         groups = [[by_key.pop(k) for k in keys if k in by_key] for keys in topics.values()]
         groups.append(list(by_key.values()))
         return [g for g in groups if g]
+
+    def topic_of(self, article: Article) -> str | None:
+        path = self.root / "topics.json"
+        topics = self._load(path) if path.exists() else {}
+        return next((t for t, keys in topics.items() if article.translation_key in keys), None)
 
     def related_articles(self, article: Article, limit: int = 4) -> list[Article]:
         # Walk the article's own topic as a ring, starting after the article, so
