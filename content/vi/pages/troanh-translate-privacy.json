@@ -1,0 +1,19 @@
+{
+  "slug": "products/troanh-translate/privacy",
+  "translation_key": "troanh-translate-privacy",
+  "meta": {
+    "title": "Chính sách bảo mật ứng dụng Troanh (Luyện Dịch) | Cross Tech Edu",
+    "description": "Troanh lưu bản ghi âm luyện dịch để AI chấm và để bạn nghe lại. Xem dữ liệu được thu thập, dịch vụ bên thứ ba và cách xoá tài khoản.",
+    "breadcrumb": "Chính sách bảo mật Troanh",
+    "updated": "2026-12-28"
+  },
+  "blocks": [
+    {
+      "type": "legal",
+      "data": {
+        "title": "Chính sách bảo mật Troanh (Luyện Dịch)",
+        "body": "*Có hiệu lực từ ngày 28 tháng 12 năm 2026*\n\nTroanh (tên hiển thị trên máy là Luyện Dịch) là ứng dụng luyện phiên dịch Việt – Anh do Cross Tech & Edu (\"chúng tôi\") cung cấp. Trang này cho biết ứng dụng thu thập dữ liệu gì, dùng để làm gì và cách bạn xoá dữ liệu.\n\n## Tài khoản\n\n- Lần đầu mở ứng dụng, chúng tôi tạo một tài khoản ẩn danh và lưu mã đăng nhập trên máy của bạn. Bạn không cần cung cấp tên hay email.\n- Nếu bạn chọn **Đăng nhập với Apple**, chúng tôi chỉ lưu mã định danh mà Apple cấp riêng cho ứng dụng này để giữ lịch sử khi bạn cài lại hoặc đổi máy. Chúng tôi không yêu cầu email từ Apple.\n\n## Bản ghi âm và kết quả chấm\n\n- Khi bạn luyện dịch đuổi, dịch song song hoặc shadowing, ứng dụng ghi âm phần nói của bạn và gửi lên máy chủ của chúng tôi để chấm. Bản ghi được lưu trên máy chủ để bạn nghe lại trong mục Lịch sử.\n- Chúng tôi lưu kèm bản chép lời, điểm, góp ý, câu gốc của đoạn luyện và thời gian luyện.\n- Micro chỉ được dùng khi bạn bắt đầu ghi âm. Ứng dụng không ghi âm ngầm.\n\n## Tài liệu và bài luyện bạn tạo\n\nKhi bạn tạo bài từ file (Word, PDF, TXT, SRT, ảnh chụp), từ link Google Docs công khai hoặc từ văn bản dán vào, nội dung đó được gửi lên máy chủ để chia đoạn và lập bảng thuật ngữ. Bài luyện tạo ra được lưu trong tài khoản của bạn. Đừng dùng tài liệu có thông tin mật hoặc thông tin cá nhân của người khác.\n\n## Dịch vụ bên thứ ba\n\n- **Google Gemini API:** bản ghi âm, câu gốc và tài liệu bạn tải lên được gửi tới Gemini để chép lời, chấm điểm, góp ý và soạn bài. Google xử lý dữ liệu này theo [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms) và [chính sách quyền riêng tư của Google](https://policies.google.com/privacy).\n- **Google Cloud Text-to-Speech:** câu cần đọc mẫu được gửi tới Google để tạo giọng đọc. Khi dịch vụ này không dùng được, ứng dụng đọc bằng giọng có sẵn trên iPhone.\n- **Cloudflare:** lưu lượng tới máy chủ đi qua Cloudflare. Địa chỉ IP của bạn được dùng tạm thời để chống lạm dụng và giới hạn số lượt gửi.\n- **Apple:** chỉ khi bạn chọn Đăng nhập với Apple.\n\nChúng tôi không dùng quảng cáo, không dùng công cụ phân tích hành vi và không bán dữ liệu của bạn.\n\n## Email khi bạn đăng ký nhận ưu đãi\n\nNếu bạn nhập email trong mục gói Pro hoặc trên trang giới thiệu, chúng tôi chỉ dùng email đó để báo tin về gói Pro và ưu đãi. Bạn có thể yêu cầu xoá bất cứ lúc nào qua email liên hệ bên dưới.\n\n## Đánh giá góp ý\n\nKhi bạn bấm 👍 hoặc 👎 dưới một lần chấm, chúng tôi lưu lựa chọn đó để cải thiện cách chấm.\n\n## Lưu trữ và xoá dữ liệu\n\n- Dữ liệu được lưu trên máy chủ do chúng tôi quản lý cho tới khi bạn xoá.\n- Bạn có thể xoá từng lần luyện hoặc từng bài luyện trong ứng dụng.\n- Trong ứng dụng, chọn **Xoá tài khoản** để xoá vĩnh viễn tài khoản cùng toàn bộ bản ghi âm, kết quả chấm, bài luyện, thẻ ôn tập, liên kết Apple và email đăng ký ưu đãi gắn với tài khoản.\n- Gỡ ứng dụng chỉ xoá mã đăng nhập trên máy. Hãy xoá tài khoản trước nếu bạn muốn xoá dữ liệu trên máy chủ.\n\n## Trẻ em\n\nỨng dụng không hướng đến trẻ em dưới 13 tuổi.\n\n## Thay đổi\n\nNếu thay đổi chính sách này, chúng tôi sẽ cập nhật trang này và ngày có hiệu lực.\n\n## Liên hệ\n\nCross Tech & Edu · [support@crosstechedu.com](mailto:support@crosstechedu.com)\n"
+      }
+    }
+  ]
+}
