@@ -251,7 +251,7 @@ def test_fast_notes_store_pages(client):
     vi = client.get(FAST_NOTES_PRIVACY_VI_PATH).get_data(as_text=True)
     assert '<html lang="vi">' in vi and f'href="{FAST_NOTES_PRIVACY_PATH}"' in vi
     terms = client.get(FAST_NOTES_TERMS_PATH).get_data(as_text=True)
-    assert "stdeula" in terms and "3 months" in terms
+    assert "stdeula" in terms and "30 days" in terms
     assert f'href="{FAST_NOTES_PRIVACY_VI_PATH}"' in client.get(FAST_NOTES_PATH).get_data(as_text=True)
     assert f'href="{FAST_NOTES_PRIVACY_PATH}"' in client.get(FAST_NOTES_SUPPORT_PATH).get_data(as_text=True)
 
