@@ -29,11 +29,11 @@ RATE_LIMIT = 10  # sign-ups per IP per hour
 EMAIL_RE = re.compile(r"^[^@\s<>\"',;]{1,64}@[^@\s<>\"',;]{1,190}\.[^@\s<>\"',;]{2,24}$")
 
 TEXT = {
-    "en": ("Thank you!", "You are on the Leaflog tester list. We will email you an invitation, and a lifetime Pro promo code when Pro launches.", "Back to Leaflog", "Something went wrong", "Please check your email address and tick the consent box, then try again."),
-    "vi": ("Cảm ơn bạn!", "Bạn đã có tên trong danh sách tester Leaflog. Chúng tôi sẽ gửi lời mời qua email, và mã khuyến mãi Pro trọn đời khi gói Pro ra mắt.", "Quay lại Leaflog", "Có lỗi xảy ra", "Hãy kiểm tra địa chỉ email và tích vào ô đồng ý, rồi thử lại."),
-    "fr": ("Merci !", "Vous êtes sur la liste des testeurs de Leaflog. Nous vous enverrons une invitation par e-mail, ainsi qu'un code promo Pro à vie lors du lancement de Pro.", "Retour à Leaflog", "Une erreur est survenue", "Vérifiez votre adresse e-mail et cochez la case de consentement, puis réessayez."),
-    "it": ("Grazie!", "Sei nella lista dei tester di Leaflog. Ti invieremo un invito via e-mail e un codice promo Pro a vita al lancio di Pro.", "Torna a Leaflog", "Qualcosa è andato storto", "Controlla l'indirizzo e-mail e spunta la casella del consenso, poi riprova."),
-    "hi": ("धन्यवाद!", "आप Leaflog टेस्टर सूची में हैं। हम आपको ईमेल से आमंत्रण भेजेंगे, और Pro लॉन्च होने पर लाइफटाइम Pro प्रोमो कोड भी।", "Leaflog पर वापस जाएँ", "कुछ गलत हो गया", "कृपया अपना ईमेल पता जाँचें और सहमति बॉक्स चुनें, फिर दोबारा कोशिश करें।"),
+    "en": ("Thank you!", "You are on the Leaflog tester list. We will email you an invitation, and a lifetime Pro promo code.", "Back to Leaflog", "Something went wrong", "Please check your email address and tick the consent box, then try again."),
+    "vi": ("Cảm ơn bạn!", "Bạn đã có tên trong danh sách tester Leaflog. Chúng tôi sẽ gửi lời mời qua email, và mã khuyến mãi Pro trọn đời.", "Quay lại Leaflog", "Có lỗi xảy ra", "Hãy kiểm tra địa chỉ email và tích vào ô đồng ý, rồi thử lại."),
+    "fr": ("Merci !", "Vous êtes sur la liste des testeurs de Leaflog. Nous vous enverrons une invitation par e-mail, ainsi qu'un code promo Pro à vie.", "Retour à Leaflog", "Une erreur est survenue", "Vérifiez votre adresse e-mail et cochez la case de consentement, puis réessayez."),
+    "it": ("Grazie!", "Sei nella lista dei tester di Leaflog. Ti invieremo un invito via e-mail e un codice promo Pro a vita.", "Torna a Leaflog", "Qualcosa è andato storto", "Controlla l'indirizzo e-mail e spunta la casella del consenso, poi riprova."),
+    "hi": ("धन्यवाद!", "आप Leaflog टेस्टर सूची में हैं। हम आपको ईमेल से आमंत्रण भेजेंगे, और लाइफटाइम Pro प्रोमो कोड भी।", "Leaflog पर वापस जाएँ", "कुछ गलत हो गया", "कृपया अपना ईमेल पता जाँचें और सहमति बॉक्स चुनें, फिर दोबारा कोशिश करें।"),
 }
 BACK = {"en": "/en/products/leaflog/", "vi": "/products/leaflog/", "fr": "/fr/products/leaflog/", "it": "/it/products/leaflog/", "hi": "/hi/products/leaflog/"}
 

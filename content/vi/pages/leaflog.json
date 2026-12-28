@@ -5,7 +5,7 @@
     "title": "Leaflog: App theo dõi đọc sách riêng tư | Cross Tech Edu",
     "description": "Leaflog là app theo dõi đọc sách riêng tư: ghi trang bằng một dòng, quét mã ISBN, xem tốc độ và ngày đọc xong, nhập Goodreads. Dùng được khi offline.",
     "breadcrumb": "Leaflog",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "app": {
       "type": "MobileApplication",
       "name": "Leaflog",
@@ -23,7 +23,7 @@
         "kicker": "App · Theo dõi đọc sách · Bản thử nghiệm",
         "title": "Leaflog: app theo dõi đọc sách, dữ liệu nằm ngay trên điện thoại của bạn.",
         "lead": "Leaflog là sổ ghi đọc sách cho những ai đọc vài trang mỗi ngày. Gõ một dòng như \"+20 30m\" để ghi số trang, quét mã ISBN để thêm sách, rồi xem chuỗi ngày đọc, tốc độ đọc và ngày bạn sẽ đọc xong. Mọi phép tính đều chạy ngay trên máy.",
-        "sub": "Không quảng cáo, không phân tích hành vi, không cần tài khoản. Thư viện sách nằm trên điện thoại của bạn, trừ khi bạn tự bật đồng bộ.",
+        "sub": "Không quảng cáo, không phân tích hành vi, không tài khoản. Thư viện sách nằm trên điện thoại của bạn và không bao giờ được tải lên.",
         "ctas": [
           {
             "label": "Tham gia bản thử",
@@ -53,8 +53,8 @@
             "label": "Để ghi số trang, số phút, một câu trích hoặc khi đọc xong"
           },
           {
-            "value": "3 giao diện",
-            "label": "Sunrise, Matcha và giao diện tối Midnight"
+            "value": "5 giao diện",
+            "label": "Sunrise miễn phí; Matcha, Midnight, Paper và Ocean đi kèm Pro"
           },
           {
             "value": "Offline",
@@ -96,8 +96,8 @@
             "body": "Chuyển thư viện từ file CSV xuất ra từ Goodreads, và xuất toàn bộ dữ liệu ra file JSON bất cứ lúc nào để sao lưu."
           },
           {
-            "title": "Đồng bộ tùy chọn",
-            "body": "Đồng bộ mặc định tắt. Nếu muốn dùng thư viện trên nhiều thiết bị, hãy tạo tài khoản để đồng bộ qua Google Firebase. Bản trên điện thoại vẫn là bản chính."
+            "title": "Leaflog Pro, trả một lần dùng mãi mãi",
+            "body": "Một lần thanh toán, không đăng ký tháng: widget màn hình chính, thống kê nâng cao kèm thẻ Tổng kết năm để chia sẻ, quét trích dẫn từ ảnh chụp và toàn bộ giao diện. 3,99 USD ở Mỹ, Anh và EU, 0,99 USD ở các nước khác."
           }
         ]
       }
@@ -111,7 +111,7 @@
         "body": "Để lại email, chúng tôi sẽ gửi lời mời tham gia bản thử Leaflog trên iPhone hoặc Android.",
         "perks": [
           "Dùng sớm bản thử trên TestFlight và Google Play",
-          "Mã khuyến mãi gói Pro trọn đời khi gói Pro ra mắt",
+          "Mã khuyến mãi Pro trọn đời miễn phí (trị giá 3,99 USD)",
           "Góp ý của bạn quyết định hướng đi của app"
         ],
         "email_label": "Email của bạn",
@@ -173,15 +173,15 @@
           },
           {
             "q": "Làm sao để làm tester và nhận mã khuyến mãi Pro?",
-            "a": "Điền email và loại điện thoại vào form tester trên trang này. Chúng tôi sẽ gửi lời mời TestFlight hoặc Google Play qua email. Khi gói Pro ra mắt, tester sẽ nhận mã khuyến mãi để dùng Pro trọn đời."
+            "a": "Điền email và loại điện thoại vào form tester trên trang này. Chúng tôi sẽ gửi lời mời TestFlight hoặc Google Play qua email. Tester sẽ nhận mã khuyến mãi để dùng Pro trọn đời qua email."
           },
           {
             "q": "Tôi có cần tài khoản không?",
-            "a": "Không. Bạn dùng được mọi tính năng mà không cần tài khoản. Chỉ khi bật đồng bộ giữa các thiết bị bạn mới cần tạo tài khoản."
+            "a": "Không. Leaflog không có tài khoản hay đăng nhập. Mọi thứ chạy ngay trên điện thoại của bạn."
           },
           {
             "q": "Dữ liệu đọc sách của tôi lưu ở đâu?",
-            "a": "Trên thiết bị của bạn, trong cơ sở dữ liệu cục bộ. Không có gì được tải lên trừ khi bạn bật đồng bộ. Khi quét hoặc tìm một cuốn sách, mã ISBN hoặc từ khóa tìm kiếm được gửi tới Open Library để lấy tên sách và tác giả. Xem chính sách bảo mật để biết chi tiết."
+            "a": "Trên thiết bị của bạn, trong cơ sở dữ liệu cục bộ. Không có gì được tải lên. Khi quét hoặc tìm một cuốn sách, mã ISBN hoặc từ khóa tìm kiếm được gửi tới Open Library để lấy tên sách và tác giả. Xem chính sách bảo mật để biết chi tiết."
           },
           {
             "q": "Tôi có nhập được thư viện Goodreads không?",
@@ -194,6 +194,10 @@
           {
             "q": "Leaflog hỗ trợ ngôn ngữ nào?",
             "a": "Hiện giao diện app là tiếng Anh. Trang này có thêm bản tiếng Anh, Pháp, Ý và Hindi."
+          },
+          {
+            "q": "Leaflog Pro gồm những gì và giá bao nhiêu?",
+            "a": "Pro là gói mua một lần, không đăng ký tháng. Pro thêm widget màn hình chính, thống kê nâng cao kèm thẻ Tổng kết năm để chia sẻ, quét trích dẫn từ ảnh chụp (văn bản được đọc ngay trên máy) và toàn bộ giao diện. Giá 3,99 USD ở Mỹ, Anh và EU, 0,99 USD ở các nước khác. Số sách không giới hạn, ghi nhanh, quét ISBN, nhập Goodreads và xuất JSON vẫn miễn phí."
           }
         ]
       }
