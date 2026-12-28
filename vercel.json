@@ -7,6 +7,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/fastnotes/privacy/",
+      "destination": "/products/fast-notes/privacy/",
+      "permanent": false
+    },
+    {
+      "source": "/fastnotes/terms/",
+      "destination": "/products/fast-notes/terms/",
+      "permanent": false
+    },
+    {
       "source": "/gplx/apps/gplx/",
       "destination": "/products/gplx/",
       "permanent": true

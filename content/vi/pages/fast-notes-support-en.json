@@ -6,7 +6,7 @@
     "title": "Fast Notes support | Cross Tech Edu",
     "description": "Paste a chat message, snap a notice or just speak. Fast Notes pulls out events, reminders, notes and phone numbers and adds them to your Calendar and Conta",
     "breadcrumb": "Fast Notes",
-    "updated": "2026-11-09"
+    "updated": "2026-12-28"
   },
   "blocks": [
     {
@@ -15,7 +15,7 @@
         "kicker": "Fast Notes · Support",
         "title": "Fast Notes support",
         "lead": "Paste a chat message, snap a notice or just speak. Fast Notes pulls out events, reminders, notes and phone numbers and adds them to your Calendar and Contacts.",
-        "sub": "On-device AI, works offline, understands the lunar calendar. Free for 3 months.",
+        "sub": "On-device AI, works offline, understands the lunar calendar. Free for 30 days, then a free plan.",
         "ctas": [
           {
             "label": "Email support",
@@ -58,7 +58,7 @@
           },
           {
             "title": "How long is the free trial?",
-            "body": "3 months, with no payment details. After that Premium costs USD 9.99 per month (local prices vary). Cancel anytime in the App Store or Google Play."
+            "body": "30 days, with no payment details. After that you can stay on the free plan (up to 200 notes, with monthly AI and voice limits) or subscribe to Premium for USD 3.99 per month (local prices vary). Cancel anytime in the App Store or Google Play."
           },
           {
             "title": "How do I get a refund?",
