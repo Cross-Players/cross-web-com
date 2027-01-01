@@ -5,7 +5,7 @@
     "title": "Hỗ trợ ứng dụng Trồng Cây | Cross Tech Edu",
     "description": "Trang hỗ trợ ứng dụng Trồng Cây: liên hệ qua email support@crosstechedu.com, giải đáp các câu hỏi thường gặp về chăm cây, quảng cáo, mua trong ứng dụng và dữ liệu.",
     "breadcrumb": "Hỗ trợ ứng dụng Trồng Cây",
-    "updated": "2026-11-07"
+    "updated": "2027-01-01"
   },
   "blocks": [
     {
@@ -14,7 +14,7 @@
         "kicker": "Hỗ trợ · Ứng dụng Trồng Cây",
         "title": "Hỗ trợ Trồng Cây: gặp lỗi, cần giúp đỡ?",
         "lead": "Trang hỗ trợ chính thức của ứng dụng Trồng Cây. Gửi email mô tả vấn đề bạn gặp, chúng tôi sẽ trả lời sớm nhất có thể.",
-        "sub": "Trồng Cây là ứng dụng chăm cây ảo để thư giãn vài phút mỗi ngày. Việc đưa cây ra rừng hiện là mô phỏng: chưa có cây thật nào được trồng.",
+        "sub": "Trồng Cây là ứng dụng chăm cây ảo để thư giãn vài phút mỗi ngày. Cây và khu rừng trong ứng dụng đều là ảo: chưa có cây thật nào được trồng.",
         "ctas": [
           {
             "label": "Gửi email hỗ trợ",
@@ -57,7 +57,7 @@
           },
           {
             "title": "Cây thật có được trồng không?",
-            "body": "Chưa. Việc đưa cây ra rừng, đối tác và sự kiện hiện là mô phỏng. Chưa có cây thật nào được trồng."
+            "body": "Chưa. Cây và khu rừng trong ứng dụng đều là ảo. Xem quảng cáo hay mua vật phẩm hiện chưa góp vào việc trồng cây thật."
           },
           {
             "title": "Tôi muốn hoàn tiền khoản mua trong ứng dụng thì làm sao?",

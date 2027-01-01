@@ -5,7 +5,7 @@
     "title": "Trồng Cây: chăm cây ảo, thư giãn vài phút | Cross Tech Edu",
     "description": "Trồng Cây là ứng dụng chăm cây ảo để thư giãn vài phút mỗi ngày: tưới nước, bón phân, bắt sâu, nghe âm thanh thiên nhiên. Không cần tài khoản.",
     "breadcrumb": "Trồng Cây",
-    "updated": "2026-11-09",
+    "updated": "2027-01-01",
     "og_image": "img/products/plant-trees/cover.jpg",
     "app": {
       "type": "MobileApplication",
@@ -24,7 +24,7 @@
         "kicker": "Ứng dụng · Trồng Cây",
         "title": "Trồng Cây: vài phút chăm cây thay vì lướt mạng xã hội.",
         "lead": "Thay vì lướt mạng xã hội, hãy dành vài phút tưới nước, bón phân, bắt sâu và nhìn cây ảo lớn dần qua 6 giai đoạn. Mở ứng dụng là chăm cây được ngay.",
-        "sub": "Cây trong ứng dụng là cây ảo. Việc đưa cây ra rừng, đối tác và sự kiện hiện là mô phỏng: chưa có cây thật nào được trồng.",
+        "sub": "Cây và khu rừng trong ứng dụng đều là ảo: chưa có cây thật nào được trồng.",
         "ctas": [
           {"label": "Xem ảnh màn hình", "href": "#anh-man-hinh", "style": "primary"},
           {"label": "Trang hỗ trợ", "href": "/products/plant-trees/support/", "style": "secondary"}
@@ -80,9 +80,9 @@
           },
           {
             "image": "img/products/plant-trees/05_forest.webp",
-            "alt": "Màn hình Rừng thật có ghi chú bản thử nghiệm, dữ liệu mô phỏng, liệt kê các sự kiện cộng đồng mẫu",
-            "title": "Khu rừng (mô phỏng)",
-            "body": "Sự kiện và khu rừng ở đây là dữ liệu mẫu, chưa có cây thật nào được trồng."
+            "alt": "Màn hình Khu rừng của tôi với bốn cây ảo đã chăm lớn, mỗi cây có tên, loài và khu rừng đã chọn",
+            "title": "Khu rừng ảo của bạn",
+            "body": "Cây lớn được đưa vào khu rừng ảo của riêng bạn để ngắm lại."
           }
         ]
       }
